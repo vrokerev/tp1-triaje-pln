@@ -5,6 +5,7 @@ import type { ContentRecord } from './content-api'
 import UrlRegistration from './UrlRegistration'
 import FileRegistration from './FileRegistration'
 import ContentContextFields, { contextPayload, contextError, emptyContext } from './ContentContextFields'
+import AnalysisIdentity from './AnalysisIdentity'
 
 export default function TextRegistration() {
   const [mode, setMode] = useState<'text' | 'url' | 'file'>('text')
@@ -62,10 +63,11 @@ export default function TextRegistration() {
     </section>
     {saved && mode === 'text' && <section className="surface registration-success" aria-label="Confirmación de registro">
       <p role="status">Contenido registrado correctamente. Análisis de PLN pendiente.</p>
+      <AnalysisIdentity record={saved} />
       <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl>
       <div className="record-actions"><Link className="text-link" to={`/contenidos/${saved.content_id}`}>Abrir contenido registrado</Link><Link className="text-link" to={`/procesamiento?contenido=${saved.content_id}`}>Continuar al procesamiento</Link>
         <button type="button" className="secondary-button" onClick={() => { setSaved(null); setText(''); setContext(emptyContext()); setError(''); request.current = null; document.getElementById('raw-text')?.focus() }}>Registrar otro contenido</button></div>
-      <p className="helper-text">No se ejecutó PLN ni se generó una recomendación. Los identificadores son referencias técnicas, no la codificación formal de HU-11.</p>
+      <p className="helper-text">No se ejecutó PLN ni se generó una recomendación. Los UUID son referencias técnicas; el código del análisis es su identificación formal.</p>
     </section>}
   </section>
 }

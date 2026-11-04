@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { contentRequest, MAX_TEXT_CHARACTERS } from './content-api'
 import type { ContentRecord } from './content-api'
 import ContentContextFields, { contextPayload, contextError, emptyContext } from './ContentContextFields'
+import AnalysisIdentity from './AnalysisIdentity'
 
 interface Extraction { status: 'READY' | 'NO_TEXT' | 'FAILED'; message: string; text: string | null; extraction_receipt: string | null }
 export function validWebUrl(value: string) {
@@ -86,6 +87,6 @@ export default function UrlRegistration() {
       {error && <p role="alert" className="admin-error">{error}</p>}
       <button type="submit" disabled={saving || recovering || !!saved}>{saving ? 'Registrando enlace…' : 'Registrar enlace'}</button>
     </form>
-    {saved && <section className="registration-success" aria-label="Confirmación de enlace"><p role="status">Enlace registrado correctamente. Caso PENDING; análisis de PLN pendiente.</p><p>Procedencia: {saved.text_origin === 'AUTOMATIC' ? 'recuperado automáticamente' : 'texto manual; no se afirma extracción automática'}.</p><dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl><div className="record-actions"><Link to={`/contenidos/${saved.content_id}`}>Abrir enlace registrado</Link><button type="button" className="secondary-button" onClick={() => { setSaved(null); setContext(emptyContext()); setUrl(''); setText(''); setPreview(null); setOrigin('MANUAL'); setNotice(''); setError(''); pending.current = null }}>Registrar otro enlace</button></div></section>}
+    {saved && <section className="registration-success" aria-label="Confirmación de enlace"><p role="status">Enlace registrado correctamente. Caso PENDING; análisis de PLN pendiente.</p><AnalysisIdentity record={saved} /><p>Procedencia: {saved.text_origin === 'AUTOMATIC' ? 'recuperado automáticamente' : 'texto manual; no se afirma extracción automática'}.</p><dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl><div className="record-actions"><Link to={`/contenidos/${saved.content_id}`}>Abrir enlace registrado</Link><button type="button" className="secondary-button" onClick={() => { setSaved(null); setContext(emptyContext()); setUrl(''); setText(''); setPreview(null); setOrigin('MANUAL'); setNotice(''); setError(''); pending.current = null }}>Registrar otro enlace</button></div></section>}
   </div>
 }

@@ -225,3 +225,12 @@ El repositorio permanece local. El commit de esta entrega identifica HU-06 como 
 
 
 **Actualización HU-10:** los tres formularios incorporan Origen, Autor, Canal y Motivo opcionales, persistidos y consultables/recargables en el detalle. Las acciones reales se verificaron en cinco anchos y con teclado. HU-06 sigue **PARCIAL** por Bandeja/Historial y vistas posteriores; HU-09 sigue **PARCIAL** por Azure cloud. Véase [ENTREGA_HU10.md](ENTREGA_HU10.md).
+
+
+**Actualización HU-11:** CA02 incorpora código formal y fecha de creación del análisis en confirmación, detalle y procesamiento pendiente, y consulta individual privada por código desde Bandeja. Se verificó en 360/390/768/1280/1440 px. La consulta recupera valores reales y permite abrir el detalle; el listado general, filtros, asignaciones e Historial siguen pendientes. No se cierra E3 completo ni se declara completa HU-06. HU-06 y HU-09 conservan estado **PARCIAL**. Véase [ENTREGA_HU11.md](ENTREGA_HU11.md).
+
+| Alcance responsive tras HU-11 | Estado |
+|---|---|
+| Identidad y fecha en confirmación/detalle/procesamiento pendiente | Verificado, cinco anchos |
+| Consulta de código propio desde Bandeja y apertura de detalle | Verificado, cinco anchos |
+| Bandeja con listado, filtros, asignaciones e Historial funcional | Pendiente; HU-06 PARCIAL |

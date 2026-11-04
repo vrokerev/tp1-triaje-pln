@@ -11,6 +11,7 @@ from app.admin.router import router as admin_router
 from app.auth.router import LoginLimiter, router
 from app.contents.extraction import LinkExtractor
 from app.contents.file_router import router as file_router
+from app.contents.identity_router import router as identity_router
 from app.contents.limits import TextBodyLimitMiddleware
 from app.contents.receipts import ExtractionReceipts
 from app.contents.router import router as content_router
@@ -60,7 +61,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 revision = connection.execute(
                     text("SELECT version_num FROM alembic_version")
                 ).scalar_one()
-            if revision != "0004_file_metadata":
+            if revision != "0005_analysis_identity":
                 return JSONResponse(status_code=503, content={"status": "not_ready"})
         except SQLAlchemyError:
             return JSONResponse(status_code=503, content={"status": "not_ready"})
@@ -85,4 +86,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(admin_router)
     app.include_router(file_router)
     app.include_router(content_router)
+    app.include_router(identity_router)
     return app

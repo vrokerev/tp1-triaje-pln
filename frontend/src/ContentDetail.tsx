@@ -4,6 +4,7 @@ import { contentRequest } from './content-api'
 import type { ContentRecord } from './content-api'
 import { downloadAttachment } from './file-api'
 import { CONTEXT_FIELDS } from './ContentContextFields'
+import AnalysisIdentity from './AnalysisIdentity'
 
 export default function ContentDetail({ contentId, processing = false }: { contentId: string; processing?: boolean }) {
   const [record, setRecord] = useState<ContentRecord | null>(null)
@@ -26,7 +27,9 @@ export default function ContentDetail({ contentId, processing = false }: { conte
     {error && <div className="surface"><p role="alert" className="admin-error">{error}</p><button onClick={() => setAttempt(value => value + 1)}>Volver a consultar</button></div>}
     {record && <section className="surface"><h2>{processing ? (record.analysis_status === 'PENDING' ? 'Caso registrado, PLN pendiente' : 'Estado del caso registrado') : 'Registro recuperado'}</h2>
       <p className="admin-success">{record.analysis_status === 'PENDING' ? 'Contenido registrado correctamente. Análisis de PLN pendiente.' : 'Contenido recuperado. Se muestra el texto y su estado almacenado.'}</p>
-      <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{record.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{record.analysis_id}</dd></div><div><dt>Estado almacenado del caso</dt><dd>{record.analysis_status}</dd></div><div><dt>Registro técnico</dt><dd>{new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'America/Lima' }).format(new Date(record.created_at))} (hora de Perú)</dd></div></dl>
+      <AnalysisIdentity record={record} showStatus={false} />
+      <dl className="record-metadata"><div><dt>Tipo de contenido</dt><dd>{({ TEXT: 'Texto', URL: 'Enlace', FILE: 'Documento', IMAGE: 'Imagen' } as Record<string, string>)[record.content_type ?? ''] ?? 'No disponible'}</dd></div></dl>
+      <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{record.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{record.analysis_id}</dd></div><div><dt>Estado almacenado del caso</dt><dd>{record.analysis_status}</dd></div><div><dt>Fecha y hora de registro del contenido</dt><dd>{new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'America/Lima' }).format(new Date(record.created_at))} (hora de Perú)</dd></div></dl>
       <section aria-labelledby="context-detail-title"><h3 id="context-detail-title">Información de contexto</h3><dl className="record-metadata context-metadata">{CONTEXT_FIELDS.map(field => <div key={field.key}><dt>{field.label}</dt><dd data-testid={`stored-${field.key}`}>{record[field.key] ?? 'No especificado'}</dd></div>)}</dl></section>
       {processing && <p className="pending-banner">Funcionalidad pendiente de implementación: ejecución y seguimiento del análisis de PLN. Esta pantalla no envía contenido a un modelo ni calcula prioridad o score.</p>}
       {record.source_url && <dl className="record-metadata"><div><dt>URL original</dt><dd data-testid="source-url">{record.source_url}</dd></div><div><dt>Procedencia del texto</dt><dd>{record.text_origin === 'AUTOMATIC' ? 'Recuperado automáticamente' : 'Proporcionado manualmente'}</dd></div><div><dt>Extracción almacenada</dt><dd>{record.extraction_status === 'READY' ? 'Texto recuperado' : 'No se afirma extracción automática'}</dd></div></dl>}

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="74" failures="0" errors="0" time="7.4483419">
+    <testsuite name="tests/Administration.test.tsx" timestamp="2026-11-04T18:27:27.469Z" hostname="DESKTOP-66FVSEK" tests="5" failures="0" errors="0" skipped="0" time="0.6556366">
+        <testcase classname="tests/Administration.test.tsx" name="HU-04 CA01: lista usuarios reales recibidos y desactiva guardar sin cambios" time="0.2882565">
+        </testcase>
+        <testcase classname="tests/Administration.test.tsx" name="HU-04 CA02: permite cancelar antes de enviar el cambio" time="0.1412316">
+        </testcase>
+        <testcase classname="tests/Administration.test.tsx" name="HU-04 CA02: confirmación, petición única y aviso de éxito" time="0.1081935">
+        </testcase>
+        <testcase classname="tests/Administration.test.tsx" name="HU-04: muestra conflicto claro sin anunciar éxito" time="0.0884582">
+        </testcase>
+        <testcase classname="tests/Administration.test.tsx" name="HU-04 CA05: limpia datos y revalida identidad al perder autorización" time="0.0273381">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/App.test.tsx" timestamp="2026-11-04T18:27:27.471Z" hostname="DESKTOP-66FVSEK" tests="3" failures="0" errors="0" skipped="0" time="0.1413428">
+        <testcase classname="tests/App.test.tsx" name="HU-01: estado real solicitado a API &gt; muestra conectado cuando ambas respuestas son válidas" time="0.0856488">
+        </testcase>
+        <testcase classname="tests/App.test.tsx" name="HU-01: estado real solicitado a API &gt; no inventa éxito si la API no responde" time="0.0259805">
+        </testcase>
+        <testcase classname="tests/App.test.tsx" name="HU-01: estado real solicitado a API &gt; distingue BD caída de API viva" time="0.0268079">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/auth.test.tsx" timestamp="2026-11-04T18:27:27.472Z" hostname="DESKTOP-66FVSEK" tests="3" failures="0" errors="0" skipped="0" time="0.5709529">
+        <testcase classname="tests/auth.test.tsx" name="HU-03 CA01: exige correo y contraseña antes de enviar" time="0.3478447">
+        </testcase>
+        <testcase classname="tests/auth.test.tsx" name="HU-03 CA03: error genérico y contraseña vaciada tras rechazo" time="0.1400156">
+        </testcase>
+        <testcase classname="tests/auth.test.tsx" name="HU-03 CA04: URL directa protegida redirige al inicio sin sesión" time="0.0800769">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/config.test.ts" timestamp="2026-11-04T18:27:27.473Z" hostname="DESKTOP-66FVSEK" tests="1" failures="0" errors="0" skipped="0" time="0.5172464">
+        <testcase classname="tests/config.test.ts" name="HU-01 E2: el build rechaza URL de API ausente sin imprimir valores privados" time="0.5150475">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ContentContext.test.tsx" timestamp="2026-11-04T18:27:27.473Z" hostname="DESKTOP-66FVSEK" tests="14" failures="0" errors="0" skipped="0" time="1.305127">
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10 CA01/02: campos libres etiquetados, opcionales y valores Unicode conservados" time="0.1211891">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10: límite &apos;context_origin&apos; impide envío sin borrar texto ni contexto" time="0.3139046">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10: límite &apos;context_author&apos; impide envío sin borrar texto ni contexto" time="0.1005712">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10: límite &apos;context_channel&apos; impide envío sin borrar texto ni contexto" time="0.0746648">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10: límite &apos;context_reason&apos; impide envío sin borrar texto ni contexto" time="0.0589654">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10 texto: fallo/doble clic/reintento mantiene contexto y clave; nuevo registro limpia campos" time="0.1662949">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10: modificar contexto tras un envío fallido genera una nueva intención sin sobrescribir" time="0.0983523">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10 E2: contexto parcial conserva origen/motivo y envía null para ausencias" time="0.0609801">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10 enlace: recuperación READY mantiene contexto; automático/manual conserva procedencia" time="0.071083">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10 enlace: recuperación FAILED mantiene contexto; automático/manual conserva procedencia" time="0.0656679">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10 archivo: FormData conserva selección/contexto en fallo y reintento usa misma clave" time="0.0795776">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10: cambiar de modalidad conserva contextos independientes" time="0.0556243">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10 CA04: detalle seguro y ausencia histórica sin valores inventados (true)" time="0.0224274">
+        </testcase>
+        <testcase classname="tests/ContentContext.test.tsx" name="HU-10 CA04: detalle seguro y ausencia histórica sin valores inventados (false)" time="0.0133567">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/FileRegistration.test.tsx" timestamp="2026-11-04T18:27:27.477Z" hostname="DESKTOP-66FVSEK" tests="9" failures="0" errors="0" skipped="0" time="0.8777767">
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09 CA01/05: empty.pdf se rechaza en UI" time="0.3342806">
+        </testcase>
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09 CA01/05: no.txt se rechaza en UI" time="0.0750032">
+        </testcase>
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09 CA01/05: large.pdf se rechaza en UI" time="0.0617942">
+        </testcase>
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09: archivo obligatorio antes de enviar" time="0.0612637">
+        </testcase>
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09: multipart real, evita doble clic y confirma únicamente después de respuesta" time="0.0943923">
+        </testcase>
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09: fallo de red preserva selección y clave para reintentar" time="0.0920714">
+        </testcase>
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09 CA04: NO_TEXT conserva referencia sin inventar texto" time="0.0768575">
+        </testcase>
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09 CA04: FAILED conserva referencia sin inventar texto" time="0.0320791">
+        </testcase>
+        <testcase classname="tests/FileRegistration.test.tsx" name="HU-09: muestra rechazo seguro de formato del backend" time="0.0466391">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/responsive.test.tsx" timestamp="2026-11-04T18:27:27.479Z" hostname="DESKTOP-66FVSEK" tests="11" failures="0" errors="0" skipped="0" time="0.7616787">
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: bandeja identifica su alcance pendiente sin operaciones simuladas" time="0.1711386">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: procesamiento identifica su alcance pendiente sin operaciones simuladas" time="0.0192544">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: resultado identifica su alcance pendiente sin operaciones simuladas" time="0.0201708">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: historial identifica su alcance pendiente sin operaciones simuladas" time="0.0274929">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: supervision identifica su alcance pendiente sin operaciones simuladas" time="0.0219308">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06/07: Nuevo análisis habilita texto y mantiene otras modalidades pendientes" time="0.1793151">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: navegación VERIFIER distingue vistas y operaciones restringidas" time="0.1365879">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: navegación SUPERVISOR distingue vistas y operaciones restringidas" time="0.0880276">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: navegación ADMIN distingue vistas y operaciones restringidas" time="0.0647772">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: confirmación tiene descripción accesible y permite cancelar" time="0.0211658">
+        </testcase>
+        <testcase classname="tests/responsive.test.tsx" name="HU-06: no permite cancelar ni repetir una confirmación que está guardando" time="0.0092345">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/Supervision.test.tsx" timestamp="2026-11-04T18:27:27.481Z" hostname="DESKTOP-66FVSEK" tests="6" failures="0" errors="0" skipped="0" time="0.637892">
+        <testcase classname="tests/Supervision.test.tsx" name="HU-05 CA01/02: distingue sin supervisor y ofrece únicamente los candidatos del backend" time="0.237992">
+        </testcase>
+        <testcase classname="tests/Supervision.test.tsx" name="HU-05: no permite guardar cuando no hay supervisores disponibles" time="0.0455645">
+        </testcase>
+        <testcase classname="tests/Supervision.test.tsx" name="HU-05: cancelar no envía PATCH" time="0.1203319">
+        </testcase>
+        <testcase classname="tests/Supervision.test.tsx" name="HU-05 E1: confirma y evita solicitudes de escritura duplicadas" time="0.1092272">
+        </testcase>
+        <testcase classname="tests/Supervision.test.tsx" name="HU-05/06: comunica un conflicto largo completo y permite actualizar" time="0.094354">
+        </testcase>
+        <testcase classname="tests/Supervision.test.tsx" name="HU-05 CA05: retira la jerarquía y revalida sesión ante un 403" time="0.0278224">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/TextRegistration.test.tsx" timestamp="2026-11-04T18:27:27.482Z" hostname="DESKTOP-66FVSEK" tests="10" failures="0" errors="0" skipped="0" time="0.9945462">
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07 CA02: rechaza entrada inválida antes de enviar (0)" time="0.3294786">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07 CA02: rechaza entrada inválida antes de enviar (1)" time="0.1073532">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07 CA02: rechaza entrada inválida antes de enviar (2)" time="0.0964659">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07 CA02: rechaza entrada inválida antes de enviar (3)" time="0.0688307">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07: conserva texto, limita clics y confirma únicamente al recibir respuesta" time="0.0924934">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07: un fallo de red conserva el texto y el reintento utiliza la misma clave" time="0.092539">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07: otro registro intencional genera una nueva clave aunque el texto sea idéntico" time="0.1171698">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07: conserva el formulario ante un 503 de presentación" time="0.0511949">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07: la consulta recupera el texto desde HTTP y lo presenta sin interpretar HTML" time="0.0182957">
+        </testcase>
+        <testcase classname="tests/TextRegistration.test.tsx" name="HU-07: 404 no muestra texto y permite volver a consultar" time="0.018329">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/UrlRegistration.test.tsx" timestamp="2026-11-04T18:27:27.485Z" hostname="DESKTOP-66FVSEK" tests="12" failures="0" errors="0" skipped="0" time="0.9861426">
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08 CA01/05: rechaza URL inválida antes de enviar (0)" time="0.2968619">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08 CA01/05: rechaza URL inválida antes de enviar (1)" time="0.0652377">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08 CA01/05: rechaza URL inválida antes de enviar (2)" time="0.0528612">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08 CA01/05: rechaza URL inválida antes de enviar (3)" time="0.0583267">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08 CA01/05: rechaza URL inválida antes de enviar (4)" time="0.058353">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08 CA01/05: rechaza URL inválida antes de enviar (5)" time="0.0316906">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08: acepta HTTP/HTTPS Unicode y valida texto obligatorio" time="0.0475893">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08: una recuperación tardía nunca reemplaza texto manual; adopción explícita" time="0.0940562">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08: cambiar URL aborta e invalida respuesta tardía conservando texto manual" time="0.0450242">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08 CA04: FAILED permite fallback sin borrar el texto" time="0.068573">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08 CA04: NO_TEXT permite fallback sin borrar el texto" time="0.0695261">
+        </testcase>
+        <testcase classname="tests/UrlRegistration.test.tsx" name="HU-08: edición transforma automático en manual; doble clic y reintento conservan clave" time="0.0942154">
+        </testcase>
+    </testsuite>
+</testsuites>

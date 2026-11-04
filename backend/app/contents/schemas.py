@@ -33,6 +33,8 @@ class ContentRecord(BaseModel):
     raw_text: str
     created_at: datetime
     analysis_status: str
+    analysis_code: str
+    analysis_created_at: datetime
     source_url: str | None = None
     text_origin: str | None = None
     extraction_status: str = "NOT_REQUESTED"
@@ -51,6 +53,15 @@ class ContentRecord(BaseModel):
 
 class RegistrationResult(ContentRecord):
     replayed: bool
+
+
+class AnalysisReference(BaseModel):
+    content_id: UUID
+    analysis_id: UUID
+    analysis_code: str
+    analysis_created_at: datetime
+    analysis_status: str
+    content_type: str
 
 
 class UrlInput(BaseModel):

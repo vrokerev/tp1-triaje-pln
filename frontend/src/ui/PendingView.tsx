@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import type { ReactNode } from 'react'
 
 export const pendingViews = {
   bandeja: { title: 'Bandeja de análisis', detail: 'Consulta, búsqueda y priorización de los análisis registrados.', section: 'Análisis de la organización', columns: ['Código', 'Prioridad', 'Contenido', 'Asignado', 'Estado'] },
@@ -9,11 +10,12 @@ export const pendingViews = {
 } as const
 export type PendingViewKey = keyof typeof pendingViews
 
-export default function PendingView({ view, secondaryHeading = false }: { view: PendingViewKey; secondaryHeading?: boolean }) {
+export default function PendingView({ view, secondaryHeading = false, children }: { view: PendingViewKey; secondaryHeading?: boolean; children?: ReactNode }) {
   const info = pendingViews[view]
   return <section className="future-view" aria-label={info.title}>
     <div className="page-intro"><p className="access-caption">ESPACIO DE TRABAJO</p>{secondaryHeading ? <h2>{info.title}</h2> : <h1>{info.title}</h1>}<p>{info.detail}</p></div>
-    <div className="pending-banner" role="note"><span className="pending-badge">Pendiente</span><div><strong>Funcionalidad pendiente de implementación</strong><p>Esta vista prepara la presentación y navegación. Las operaciones se incorporarán en sus historias de usuario; no hay solicitudes ni resultados de análisis disponibles aquí.</p></div></div>
+    {children}
+    <div className="pending-banner" role="note"><span className="pending-badge">Pendiente</span><div><strong>Funcionalidad pendiente de implementación</strong><p>{view === 'bandeja' ? 'Listado general, filtros y asignaciones pendientes. El Verificador dispone de consulta individual por código.' : 'Esta vista prepara la presentación y navegación. Las operaciones se incorporarán en sus historias de usuario; no hay solicitudes ni resultados de análisis disponibles aquí.'}</p></div></div>
     <section className="surface"><h2>{info.section}</h2>
       {info.columns.length > 0 ? <><p className="helper-text">Estructura prevista de columnas. La consulta de registros y acciones aún no está implementada.</p>
           <div className="admin-table-scroll" tabIndex={0} role="region" aria-label={`Estructura prevista de ${info.title}, desplazamiento horizontal`}><table className="admin-table"><caption className="sr-only">Presentación futura, sin registros consultados</caption><thead><tr>{info.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead><tbody><tr><td colSpan={info.columns.length}>Consulta pendiente de implementación. No se han cargado registros.</td></tr></tbody></table></div></> :

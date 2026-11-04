@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-11-04T19:19:35.522673+00:00",
+  "original_columns_and_rows_unchanged": true,
+  "private_credentials_file_unchanged": true,
+  "original_row_counts": {
+    "contents": 11,
+    "users": 4,
+    "audit_logs": 0,
+    "analyses": 11,
+    "analysis_assignments": 0,
+    "feedbacks": 0,
+    "risk_indicators": 0,
+    "feedback_responses": 0
+  },
+  "excluded_mutable_tables": [
+    "auth_sessions",
+    "alembic_version"
+  ],
+  "method": "SHA-256 of each original row across all pre-migration columns; comparison against private pre-migration baseline"
+}

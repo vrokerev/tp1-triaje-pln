@@ -16,6 +16,15 @@ from app.models import User
 router = APIRouter(prefix="/api/v1/contents", tags=["HU-09"])
 
 
+async def strict_upload_fields(request: Request):
+    form = await request.form()
+    if set(form.keys()) - {"file", "idempotency_key", "context_json"}:
+        raise HTTPException(
+            422,
+            "La carga admite archivo, clave y contexto. El código y las fechas los genera el servidor.",
+        )
+
+
 def file_context(
     context_json: str | None = Form(default=None, max_length=50000),
 ):
@@ -46,7 +55,7 @@ def file_options(request: Request, user: User = Depends(require_verifier)):
     response_model=RegistrationResult,
     status_code=201,
     responses={200: {"model": RegistrationResult}},
-    dependencies=[Depends(check_origin)],
+    dependencies=[Depends(check_origin), Depends(strict_upload_fields)],
 )
 def create_file(
     request: Request,

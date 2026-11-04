@@ -1,3 +1,4 @@
+from datetime import UTC
 from uuid import UUID, uuid4
 
 from fastapi import HTTPException
@@ -17,6 +18,8 @@ def record_data(content: Content, analysis: Analysis):
         raw_text=content.raw_text or "",
         created_at=content.created_at,
         analysis_status=analysis.request_status,
+        analysis_code=analysis.formal_code,
+        analysis_created_at=analysis.created_at.astimezone(UTC),
         source_url=content.source_url,
         text_origin=content.text_origin,
         extraction_status=content.extraction_status,
@@ -99,7 +102,7 @@ def register_text(
         session.add(content)
         session.flush()
         case_id = uuid4()
-        # Identificador técnico requerido por el modelo. No es la codificación HU-11.
+        # Legacy technical code remains intact; formal_code defaults in PostgreSQL.
         analysis = Analysis(
             id=case_id,
             code="internal/" + case_id.hex,

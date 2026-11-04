@@ -103,6 +103,7 @@ class Content(Identity, Base):
 class Analysis(Identity, Base):
     __tablename__ = "analyses"
     __table_args__ = (
+        CheckConstraint("formal_code ~ '^AN-[0-9]{12}$'", name="formal_code_domain"),
         CheckConstraint("length(btrim(code)) > 0", name="code_not_empty"),
         CheckConstraint(
             "request_status IN ('RECEIVED','NORMALIZING','REQUESTED','VALIDATED','PERSISTED','PENDING','FAILED')",
@@ -126,8 +127,15 @@ class Analysis(Identity, Base):
         ),
         CheckConstraint("attempt_count >= 0", name="nonnegative_attempts"),
     )
-    # No generador de códigos de negocio ni endpoint de análisis antes de HU-11.
+    # Preserve the legacy technical code; formal identity is independent and DB-generated.
     code: Mapped[str] = mapped_column(String(64), unique=True)
+    formal_code: Mapped[str] = mapped_column(
+        String(15),
+        unique=True,
+        server_default=text(
+            "'AN-' || lpad(nextval('analysis_formal_number_seq'::regclass)::text, 12, '0')"
+        ),
+    )
     idempotency_key: Mapped[UUID] = mapped_column(unique=True)
     content_id: Mapped[UUID] = mapped_column(
         ForeignKey("contents.id", ondelete="RESTRICT"), index=True

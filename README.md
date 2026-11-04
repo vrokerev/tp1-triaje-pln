@@ -1,6 +1,6 @@
-# TP1 ISW · Fundamentos, autenticación y administración
+# TP1 ISW · Registro, contexto e identificación de análisis
 
-HU-01 a HU-05 y **HU-07 funcionales**; **HU-06 continúa PARCIAL**. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye autenticación, roles, jerarquía y registro de texto con caso pendiente, confirmación y consulta privada después de recargar. Las funciones posteriores siguen identificadas como pendientes; no se ejecuta ni simula PLN. Véase la [entrega HU-07](docs/ENTREGA_HU07.md) y la [matriz HU-06 actualizada](docs/ENTREGA_HU06.md). HU-08 no se inició. El diagnóstico se conserva en `/estado`.
+HU-01 a HU-05, HU-07, HU-08, HU-10 y **HU-11 completadas**. **HU-06 sigue PARCIAL** por Bandeja/Historial y acciones futuras; **HU-09 sigue PARCIAL** exclusivamente por Azure Blob Storage cloud. Texto, Enlace y Archivo/imagen reciben un código formal persistente `AN-000000000001` y fecha de creación automática. Confirmación, detalle y consulta privada por código desde Bandeja recuperan los valores de PostgreSQL; se conservan al recargar y reintentar. No se ejecuta PLN. Véanse [entrega HU-11](docs/ENTREGA_HU11.md), [matriz HU-06](docs/ENTREGA_HU06.md) y [entrega HU-09](docs/ENTREGA_HU09.md). `/estado` conserva el diagnóstico.
 
 ## Requisitos en Windows
 
@@ -35,7 +35,7 @@ docker compose up -d --wait
 
 `setup-local.ps1` genera `.env` privado con secretos aleatorios exclusivamente locales y `frontend/.env` con URL pública de API. Conserva archivos existentes; no imprime secretos. `.env.example` y `frontend/.env.example` son plantillas sin credenciales reales. No copiar secretos a Git, frontend, capturas o informes. No borrar/regenerar `.env` si ya existe un volumen PostgreSQL: la contraseña inicial del volumen no cambia por editar la variable.
 
-PostgreSQL escucha solo en `127.0.0.1:55432`; Azurite Blob solo en `127.0.0.1:10000`. Son servicios locales con volúmenes persistentes de Compose. Azurite emula la API de objetos, no es Azure cloud. Solo se utiliza para probar HU-02 CA03/E3; no hay una función de subida de archivos de HU-09.
+PostgreSQL escucha solo en `127.0.0.1:55432`; Azurite Blob solo en `127.0.0.1:10000`. Son servicios locales con volúmenes persistentes de Compose. Azurite emula la API de objetos, no es Azure cloud. Se utiliza para los archivos reales de HU-09 y para pruebas de almacenamiento; la comprobación de Azure cloud de HU-09 permanece pendiente.
 
 ## Iniciar y detener
 
@@ -92,7 +92,7 @@ Pruebas E2E con ambos servidores encendidos; Chromium se descarga en `.local/pla
 
 El test E2E de fundamentos ejecuta escritorio y móvil contra API/BD reales, sin interceptar respuestas. Los tests unitarios React que usan dobles HTTP verifican interacciones/mensajes, no acreditan persistencia o autenticación real.
 
-Pruebas HU-03 a HU-07 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
+Pruebas HU-03 a HU-11 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py
@@ -162,7 +162,7 @@ Dentro de Administración se incluye **Supervisores y verificadores**. Muestra c
 
 El backend valida existencia y roles de ambos usuarios, rechaza autoasignación, usuarios incompatibles y permisos insuficientes. Reutiliza `users.supervisor_id`, su FK y el bloqueo transaccional compartido con HU-04; relación y evento técnico se guardan juntos. No modifica contenido, análisis ni asignaciones de casos. Se conserva la revisión `0002_auth_sessions`, sin migración nueva. No hay desasignación/eliminación automática de relaciones.
 
-Demostración: Administrador → Administración → Supervisores y verificadores → elegir `demo.editor@tp1.invalid` → Guardar supervisor → Confirmar asignación → recargar → elegir `demo.editor2@tp1.invalid` → guardar y recargar. Cerrar sesión e ingresar como Verificador: no puede administrar la jerarquía. Un rol incompatible se prueba mediante la prueba automatizada/API; la UI ofrece solo candidatos válidos. La conservación de análisis se acredita en PostgreSQL mediante fixtures aisladas; HU-07 y la pantalla de casos aún no existen.
+Demostración: Administrador → Administración → Supervisores y verificadores → elegir `demo.editor@tp1.invalid` → Guardar supervisor → Confirmar asignación → recargar → elegir `demo.editor2@tp1.invalid` → guardar y recargar. Cerrar sesión e ingresar como Verificador: no puede administrar la jerarquía. Un rol incompatible se prueba mediante la prueba automatizada/API; la UI ofrece solo candidatos válidos. La conservación de análisis se acredita en PostgreSQL mediante pruebas aisladas y comparaciones de datos previos; el registro y detalle privados de HU-07 a HU-11 ya funcionan.
 
 ## HU-06: interfaz adaptable y límites funcionales
 
@@ -179,18 +179,18 @@ Layout, sidebar de escritorio, encabezado, menú móvil y controles de sesión c
 | `/supervision` | Área exclusiva Supervisor/Editor; gestión de casos pendiente |
 | `/administracion` | Solo ADMIN; usuarios, roles, historial de roles y supervisores reales |
 
-Las restricciones existentes siguen comprobándose en FastAPI. HU-07 habilita únicamente texto en Nuevo análisis; Enlace, Archivo/imagen y contexto adicional siguen pendientes. Procesamiento no muestra progreso ficticio y Resultado no muestra score ni prioridad inventados. Bandeja/Historial mantienen estructuras sin consulta real de registros. La matriz original HU-06 se actualizó con el formulario y consulta de texto funcionales; todavía no está DONE.
+Las restricciones siguen comprobándose en FastAPI. Nuevo análisis habilita Texto, Enlace y Archivo/imagen con contexto opcional; HU-11 muestra código y fecha persistentes. Procesamiento conserva el estado pendiente y Resultado sigue pendiente. Bandeja permite consultar individualmente un código propio; listado, filtros e Historial general siguen pendientes. La matriz HU-06 continúa PARCIAL.
 
 HU-06 **no está DONE**: E3 exige consultar registros/acciones de una Bandeja o Historial real. Esa evidencia y las acciones esenciales de vistas futuras siguen dependiendo de las siguientes HU. Las pruebas de tablas administrativas acreditan su adaptación actual, pero no sustituyen el escenario original.
 
-HU-06 se entregó con 156 pruebas aprobadas. HU-07 eleva la verificación a **200 aprobadas** (105 backend, 39 frontend y 56 E2E). Se conserva la matriz de cinco anchos y reflujo equivalente a 200 %; no se presenta como zoom nativo. Las 10 E2E nuevas registran/recuperan texto real y prueban permisos, red e idempotencia en 360, 390, 768, 1280 y 1440 px. Se añaden ocho capturas de registro/confirmación/detalle/estado pendiente a 390/1280 px.
+HU-06 se entregó con 156 pruebas aprobadas. HU-07 elevó históricamente la verificación a **200 aprobadas** (105 backend, 39 frontend y 56 E2E). Se conserva la matriz de cinco anchos y reflujo equivalente a 200 %; no se presenta como zoom nativo. Las 10 E2E nuevas registran/recuperan texto real y prueban permisos, red e idempotencia en 360, 390, 768, 1280 y 1440 px. Se añaden ocho capturas de registro/confirmación/detalle/estado pendiente a 390/1280 px.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/verify-hu07-preservation.py
 .\.venv\Scripts\python.exe scripts/verify-hu07-delivery.py
 ```
 
-Los comandos actuales HU-07 comparan registros preexistentes y credenciales con firmas privadas, permitiendo nuevas altas de contenido; excluyen sesiones creadas/revocadas por las comprobaciones. Si cambia legítimamente roles o relaciones, la comparación detectará esos cambios y no debe interpretarse como una regresión automática. El segundo consolida evidencias actuales y revisa secretos. No restablecen cuentas ni datos; los verificadores HU-06 anteriores quedan como herramientas de la entrega histórica.
+Los comandos históricos HU-07 comparan registros preexistentes y credenciales con firmas privadas, permitiendo nuevas altas de contenido; excluyen sesiones creadas/revocadas por las comprobaciones. Si cambia legítimamente roles o relaciones, la comparación detectará esos cambios y no debe interpretarse como una regresión automática. El segundo corresponde a conteos de la entrega HU-07. Para la batería actual usar verify-hu11-delivery.py al final de este README. No restablecen cuentas ni datos; los verificadores HU-06 anteriores quedan como herramientas de la entrega histórica.
 
 ## HU-07: registrar y recuperar texto
 
@@ -203,7 +203,7 @@ Máximo 100 000 caracteres Unicode; el límite de transporte es 1 500 000 bytes,
 
 Una clave UUID se conserva en memoria mientras se reintenta el mismo texto. UNIQUE en `Analysis.idempotency_key` evita duplicados incluso concurrentes; cambiar el texto o iniciar explícitamente **Registrar otro contenido** crea una acción nueva. No se deduplican globalmente textos iguales. Al fallar se conserva el formulario; no se guardan borradores ni textos en localStorage/sessionStorage. Una recarga completa pierde un borrador o clave todavía no confirmados: copie el texto antes de abandonar un envío incierto.
 
-Se reutilizan las tablas existentes. El caso tiene estado `PENDING`, sin prioridad/score/modelo; `internal/<UUID>` satisface el campo técnico obligatorio existente, sin implementar la codificación de HU-11. No hay migración nueva. El detalle mínimo no implementa Bandeja, búsqueda, Historial ni asignación de casos.
+Se reutilizan las tablas existentes. El caso tiene estado `PENDING`, sin prioridad/score/modelo; `internal/<UUID>` conserva su función técnica. HU-11 añade por migración un `formal_code` independiente y muestra su fecha de creación. El detalle y la consulta individual desde Bandeja no implementan listados, búsqueda avanzada, Historial ni asignación de casos.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/verify-hu07-preservation.py
@@ -322,3 +322,20 @@ La idempotencia compara también el contexto: 200 para solicitud equivalente, 40
 [Entrega completa y guion](docs/ENTREGA_HU10.md), [evidencias](docs/evidencias/hu10-verificacion.json). Verificación vigente: **456 pruebas** (291 backend, 74 frontend, 91 Chromium), incluyendo las anteriores. La preparación crea cinco casos ficticios idempotentes, reutiliza el PDF HU-09 y verifica SQL/Azurite; no modifica cuentas, contraseñas, jerarquías ni contenidos históricos. No se regeneran archivos de muestra.
 
 **HU-06 y HU-09 siguen PARCIALES** por sus pendientes anteriores; Azure cloud no fue verificado. No se implementa HU-11. Las entregas anteriores conservan resultados históricos y los originales regenerados están en `docs/evidencias/baseline-hu09/`. Use la aplicación principal para HU-10; la demo histórica HU-08 conserva su proceso anterior y no se usa para esta entrega. Git no incluye secretos ni se publica el repositorio.
+
+
+## HU-11: identidad formal y demostración
+
+Migración aditiva `0005_analysis_identity`: secuencia PostgreSQL, nuevo `formal_code` único e inmutable; conserva `code` técnico, UUID, fechas y relaciones. `Analysis.created_at` representa la creación del análisis (UTC); la interfaz muestra America/Lima. Los saltos de secuencia son válidos. Las fechas de inicio/final del PLN siguen sin asignar. La migración no admite eliminar automáticamente la identidad persistida mediante downgrade.
+
+Las respuestas existentes de registro y detalle añaden `analysis_code` y `analysis_created_at`. `GET /api/v1/analyses/by-code/{code}` permite exclusivamente a un Verificador recuperar un caso propio; se accede desde Bandeja → Consultar análisis por código. El listado, filtros y el historial general permanecen pendientes.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run-auth-e2e.py --identity
+.\.venv\Scripts\python.exe scripts/verify-hu11-demo.py
+.\.venv\Scripts\python.exe scripts/verify-hu11-migration.py
+.\.venv\Scripts\python.exe scripts/verify-hu11-preservation.py
+.\.venv\Scripts\python.exe scripts/verify-hu11-delivery.py
+```
+
+El preparador HU-11 crea o recupera cuatro casos ficticios mediante la API con claves de idempotencia fijas por cuenta; no cambia credenciales. Las verificaciones de conservación requieren las firmas privadas `.local` capturadas antes de la migración en este equipo: no se distribuyen ni sirven como línea base reconstruida en otro equipo. Para una instalación limpia, las pruebas automatizadas de migración crean su propio esquema histórico aislado. Consulte [el guion, matriz y comandos de regresión completos](docs/ENTREGA_HU11.md).

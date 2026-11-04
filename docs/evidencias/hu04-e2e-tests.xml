@@ -1,18 +1,18 @@
-<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="13.549038999999999">
-<testsuite name="admin.spec.ts" timestamp="2026-11-04T18:30:26.147Z" hostname="admin-desktop" tests="3" failures="0" skipped="0" time="5.656" errors="0">
-<testcase name="HU-04 CA01/02/04 E1: cambio real, auditoría, permisos de sesión y restauración" classname="admin.spec.ts" time="2.673">
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="12.882592">
+<testsuite name="admin.spec.ts" timestamp="2026-11-04T19:12:40.819Z" hostname="admin-desktop" tests="3" failures="0" skipped="0" time="5.498" errors="0">
+<testcase name="HU-04 CA01/02/04 E1: cambio real, auditoría, permisos de sesión y restauración" classname="admin.spec.ts" time="2.545">
 </testcase>
-<testcase name="HU-04 CA03/05 E2: verificador y supervisor reciben rechazo real" classname="admin.spec.ts" time="1.909">
+<testcase name="HU-04 CA03/05 E2: verificador y supervisor reciben rechazo real" classname="admin.spec.ts" time="1.933">
 </testcase>
-<testcase name="HU-04 E3 y protección complementaria del último administrador" classname="admin.spec.ts" time="1.074">
+<testcase name="HU-04 E3 y protección complementaria del último administrador" classname="admin.spec.ts" time="1.02">
 </testcase>
 </testsuite>
-<testsuite name="admin.spec.ts" timestamp="2026-11-04T18:30:26.147Z" hostname="admin-mobile" tests="3" failures="0" skipped="0" time="5.52" errors="0">
-<testcase name="HU-04 CA01/02/04 E1: cambio real, auditoría, permisos de sesión y restauración" classname="admin.spec.ts" time="2.538">
+<testsuite name="admin.spec.ts" timestamp="2026-11-04T19:12:40.819Z" hostname="admin-mobile" tests="3" failures="0" skipped="0" time="5.301" errors="0">
+<testcase name="HU-04 CA01/02/04 E1: cambio real, auditoría, permisos de sesión y restauración" classname="admin.spec.ts" time="2.455">
 </testcase>
-<testcase name="HU-04 CA03/05 E2: verificador y supervisor reciben rechazo real" classname="admin.spec.ts" time="1.959">
+<testcase name="HU-04 CA03/05 E2: verificador y supervisor reciben rechazo real" classname="admin.spec.ts" time="1.929">
 </testcase>
-<testcase name="HU-04 E3 y protección complementaria del último administrador" classname="admin.spec.ts" time="1.023">
+<testcase name="HU-04 E3 y protección complementaria del último administrador" classname="admin.spec.ts" time="0.917">
 </testcase>
 </testsuite>
 </testsuites>

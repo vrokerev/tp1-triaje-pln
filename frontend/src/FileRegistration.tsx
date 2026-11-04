@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ApiError, authRequest } from './auth-api'
 import type { ContentRecord } from './content-api'
 import ContentContextFields, { contextPayload, contextError, emptyContext } from './ContentContextFields'
+import AnalysisIdentity from './AnalysisIdentity'
 
 interface Options { max_bytes: number; extensions: string[] }
 export default function FileRegistration() {
@@ -56,7 +57,7 @@ export default function FileRegistration() {
       <button type="submit" disabled={busy || !!saved || !options}>{busy ? 'Validando y registrando adjunto…' : 'Adjuntar y registrar caso'}</button>
       {busy && <p role="status">Carga y extracción en curso. Espere la confirmación; no se ejecuta PLN.</p>}
     </form>
-    {saved && <section aria-label="Confirmación de adjunto" className="registration-success"><p role="status">Archivo registrado correctamente. Caso PENDING; análisis de PLN pendiente.</p><h2>Resultado de extracción</h2><p>{saved.extraction_status === 'READY' ? 'Texto recuperado' : saved.extraction_status === 'NO_TEXT' ? 'Sin texto utilizable' : 'Extracción fallida'}. {saved.extraction_message}</p>
+    {saved && <section aria-label="Confirmación de adjunto" className="registration-success"><p role="status">Archivo registrado correctamente. Caso PENDING; análisis de PLN pendiente.</p><AnalysisIdentity record={saved} /><h2>Resultado de extracción</h2><p>{saved.extraction_status === 'READY' ? 'Texto recuperado' : saved.extraction_status === 'NO_TEXT' ? 'Sin texto utilizable' : 'Extracción fallida'}. {saved.extraction_message}</p>
       {saved.extracted_text && <><h3>Vista previa del texto extraído</h3><pre className="registered-text" data-testid="file-extracted-text">{saved.extracted_text}</pre><p className="helper-text">Revise el texto; el OCR puede cometer errores.</p></>}
       {!saved.extracted_text && <p className="pending-banner">El archivo está conservado; no existe texto preparado para analizar. No se inventaron contenido ni resultados.</p>}
       <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl>
