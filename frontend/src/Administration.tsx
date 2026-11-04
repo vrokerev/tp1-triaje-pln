@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ApiError, authRequest } from './auth-api'
 import type { Role } from './auth-api'
 import Supervision from './Supervision'
+import Confirmation from './ui/Confirmation'
 import './administration.css'
 
 export const roleLabels: Record<Role, string> = { VERIFIER: 'Verificador', SUPERVISOR: 'Supervisor/Editor', ADMIN: 'Administrador' }
@@ -19,6 +20,7 @@ export default function Administration({ onPermissionChange }: Props) {
   const [confirmation, setConfirmation] = useState<{ user: UserSummary; role: Role } | null>(null)
   const inFlight = useRef(false)
   const [revision, setRevision] = useState(0)
+  const [hasLoaded, setHasLoaded] = useState(false)
 
   async function handleError(error: unknown) {
     setNotice({ text: error instanceof ApiError ? error.message : 'No se pudo conectar con el servidor.', error: true })
@@ -29,20 +31,22 @@ export default function Administration({ onPermissionChange }: Props) {
     }
   }
 
-  async function load() {
+  async function load(signal?: AbortSignal) {
     setLoading(true)
     try {
       const [nextUsers, nextHistory] = await Promise.all([
-        authRequest<UserSummary[]>('/users'), authRequest<RoleEvent[]>('/users/role-history'),
+        authRequest<UserSummary[]>('/users', { signal }), authRequest<RoleEvent[]>('/users/role-history', { signal }),
       ])
+      if (signal?.aborted) return
       setUsers(nextUsers)
       setHistory(nextHistory)
       setDrafts({})
       setRevision(previous => previous + 1)
-    } catch (error) { await handleError(error) }
-    finally { setLoading(false) }
+      setHasLoaded(true)
+    } catch (error) { if (!signal?.aborted) await handleError(error) }
+    finally { if (!signal?.aborted) setLoading(false) }
   }
-  useEffect(() => { void load() }, [])
+  useEffect(() => { const controller = new AbortController(); void load(controller.signal); return () => controller.abort() }, [])
 
   async function save() {
     if (!confirmation || inFlight.current) return
@@ -65,13 +69,10 @@ export default function Administration({ onPermissionChange }: Props) {
     <div className="admin-heading"><div><h2>Usuarios y roles</h2><p>Gestiona los permisos de las cuentas registradas.</p></div>
       <button className="secondary-button" onClick={() => { setNotice(null); void load() }} disabled={loading || saving}>Actualizar lista</button></div>
     {notice && <p role={notice.error ? 'alert' : 'status'} className={notice.error ? 'admin-error' : 'admin-success'}>{notice.text}</p>}
-    {confirmation && <section role="alertdialog" aria-labelledby="role-confirm-title" className="role-confirm">
-      <h3 id="role-confirm-title">Confirmar cambio de rol</h3>
+    {confirmation && <Confirmation title="Confirmar cambio de rol" busy={saving} confirmLabel="Confirmar cambio" onConfirm={() => void save()} onCancel={() => setConfirmation(null)}>
       <p>¿Cambiar a <strong>{confirmation.user.email}</strong> de {roleLabels[confirmation.user.role]} a {roleLabels[confirmation.role]}?</p>
       <p>Los permisos nuevos se aplicarán a sus siguientes solicitudes.</p>
-      <div><button onClick={() => void save()} disabled={saving}>{saving ? 'Guardando…' : 'Confirmar cambio'}</button>
-        <button className="secondary-button" onClick={() => setConfirmation(null)} disabled={saving}>Cancelar</button></div>
-    </section>}
+    </Confirmation>}
     {loading && <p role="status">Cargando usuarios e historial…</p>}
     {!loading && users.length === 0 && !notice?.error && <p>No hay usuarios registrados.</p>}
     {users.length > 0 && <div className="admin-table-scroll" tabIndex={0} aria-label="Tabla de usuarios, desplazamiento horizontal disponible">
@@ -97,5 +98,5 @@ export default function Administration({ onPermissionChange }: Props) {
         </tbody></table>
       </div>}
     </section>
-  </div><Supervision revision={revision} onPermissionChange={onPermissionChange} onSaved={load} /></>
+  </div>{hasLoaded && <Supervision revision={revision} onPermissionChange={onPermissionChange} onSaved={load} />}</>
 }

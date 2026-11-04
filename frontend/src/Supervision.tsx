@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, authRequest } from './auth-api'
+import Confirmation from './ui/Confirmation'
 
 interface Person { id: string; email: string; is_active: boolean; is_demo: boolean }
 interface Verifier extends Person { supervisor_id: string | null; supervisor_email: string | null }
@@ -22,15 +23,17 @@ export default function Supervision({ revision, onPermissionChange, onSaved }: P
       await onPermissionChange()
     }
   }
-  async function load() {
+  async function load(signal?: AbortSignal) {
     setLoading(true)
     try {
-      setData(await authRequest<Data>('/users/supervision'))
+      const next = await authRequest<Data>('/users/supervision', { signal })
+      if (signal?.aborted) return
+      setData(next)
       setDrafts({})
-    } catch (error) { await handleError(error) }
-    finally { setLoading(false) }
+    } catch (error) { if (!signal?.aborted) await handleError(error) }
+    finally { if (!signal?.aborted) setLoading(false) }
   }
-  useEffect(() => { void load() }, [revision])
+  useEffect(() => { const controller = new AbortController(); void load(controller.signal); return () => controller.abort() }, [revision])
 
   async function save() {
     if (!confirmation || inFlight.current) return
@@ -42,9 +45,10 @@ export default function Supervision({ revision, onPermissionChange, onSaved }: P
         method: 'PATCH', body: JSON.stringify({ supervisor_id: confirmation.supervisor.id, expected_supervisor_id: confirmation.verifier.supervisor_id }),
       })
       setConfirmation(null)
+      setData(previous => ({ ...previous, verifiers: previous.verifiers.map(verifier => verifier.id === result.verifier.id ? result.verifier : verifier) }))
+      setDrafts({})
       setNotice({ text: result.changed ? `Supervisor actualizado para ${result.verifier.email}.` : 'La relación ya está guardada; no se duplicó el cambio.', error: false })
       await onSaved()
-      await load()
     } catch (error) { setConfirmation(null); await handleError(error) }
     finally { inFlight.current = false; setSaving(false) }
   }
@@ -53,12 +57,10 @@ export default function Supervision({ revision, onPermissionChange, onSaved }: P
     <div className="admin-heading"><div><h2 id="supervision-title">Supervisores y verificadores</h2><p>Asigna la jerarquía entre personas. Los análisis previos se conservan.</p></div>
       <button className="secondary-button" onClick={() => { setNotice(null); void load() }} disabled={loading || saving || !!confirmation}>Actualizar jerarquía</button></div>
     {notice && <p role={notice.error ? 'alert' : 'status'} className={notice.error ? 'admin-error' : 'admin-success'}>{notice.text}</p>}
-    {confirmation && <section role="alertdialog" aria-labelledby="supervisor-confirm-title" className="role-confirm">
-      <h3 id="supervisor-confirm-title">Confirmar supervisor</h3><p>¿Asignar a {confirmation.supervisor.email} como supervisor de {confirmation.verifier.email}?</p>
+    {confirmation && <Confirmation title="Confirmar supervisor" busy={saving} confirmLabel="Confirmar asignación" cancelLabel="Cancelar asignación" onConfirm={() => void save()} onCancel={() => setConfirmation(null)}>
+      <p>¿Asignar a {confirmation.supervisor.email} como supervisor de {confirmation.verifier.email}?</p>
       <p>Supervisor anterior: {confirmation.verifier.supervisor_email ?? 'Sin supervisor'}.</p>
-      <button onClick={() => void save()} disabled={saving}>{saving ? 'Guardando…' : 'Confirmar asignación'}</button>
-      <button className="secondary-button" onClick={() => setConfirmation(null)} disabled={saving}>Cancelar asignación</button>
-    </section>}
+    </Confirmation>}
     {loading && <p role="status">Cargando jerarquía…</p>}
     {!loading && <p className="supervision-choices">Supervisores disponibles: {data.supervisors.length ? data.supervisors.map(s => `${s.email}${s.is_active ? '' : ' (cuenta inactiva)'}`).join(' · ') : 'No hay usuarios con rol Supervisor/Editor.'}</p>}
     {!loading && data.verifiers.length === 0 && !notice?.error && <p>No hay verificadores registrados.</p>}

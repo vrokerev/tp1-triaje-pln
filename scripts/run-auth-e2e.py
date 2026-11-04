@@ -22,8 +22,11 @@ from sqlalchemy.engine import make_url
 root = Path(__file__).resolve().parents[1]
 is_admin = "--admin" in sys.argv
 is_supervision = "--supervision" in sys.argv
+is_responsive = "--responsive" in sys.argv
 config_file = (
-    "tests/playwright.supervision.config.ts"
+    "tests/playwright.responsive.config.ts"
+    if is_responsive
+    else "tests/playwright.supervision.config.ts"
     if is_supervision
     else "tests/playwright.admin.config.ts"
     if is_admin
@@ -64,7 +67,7 @@ try:
         command.upgrade(config, "head")
     passwords = {email: secrets.token_urlsafe(24) for email in DEMO_ACCOUNTS.values()}
     prepare_accounts(engine, passwords.__getitem__)
-    if is_supervision:
+    if is_supervision or is_responsive:
         from app.auth.security import hash_password
         from app.models import User
         from sqlalchemy.orm import Session
@@ -82,6 +85,22 @@ try:
                 )
             )
             session.commit()
+        if is_responsive:
+            with Session(engine) as session:
+                session.add(
+                    User(
+                        email="verificador-"
+                        + "l" * 80
+                        + "@"
+                        + "organizacion" * 9
+                        + ".invalid",
+                        role="VERIFIER",
+                        is_demo=True,
+                        is_active=False,
+                        password_hash=hash_password(secrets.token_urlsafe(24)),
+                    )
+                )
+                session.commit()
     env = dict(
         os.environ,
         DATABASE_URL=url.render_as_string(hide_password=False),
@@ -97,7 +116,7 @@ try:
             for role, email in DEMO_ACCOUNTS.items()
         }
     )
-    if is_supervision:
+    if is_supervision or is_responsive:
         entries = json.loads(env["AUTH_E2E_CREDENTIALS"])
         entries["SUPERVISOR2"] = {"email": email, "password": passwords[email]}
         env["AUTH_E2E_CREDENTIALS"] = json.dumps(entries)
@@ -155,7 +174,9 @@ try:
     )
     exit_code = result.returncode
     report = root / (
-        "docs/evidencias/hu05-e2e-tests.xml"
+        "docs/evidencias/hu06-e2e-tests.xml"
+        if is_responsive
+        else "docs/evidencias/hu05-e2e-tests.xml"
         if is_supervision
         else "docs/evidencias/hu04-e2e-tests.xml"
         if is_admin

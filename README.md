@@ -1,6 +1,6 @@
 # TP1 ISW · Fundamentos, autenticación y administración
 
-Implementación de HU-01 a HU-05. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye autenticación, administración de roles y relación Supervisor–Verificador persistida, con permisos aplicados por el backend. El diagnóstico frontend → API → PostgreSQL se conserva en `/estado`. Véase la [entrega de HU-05](docs/ENTREGA_HU05.md). HU-06 y las historias posteriores no están implementadas.
+HU-01 a HU-05 funcionales y **HU-06 parcialmente cumplida**. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye autenticación, roles y relación Supervisor–Verificador reales dentro de un layout adaptable compartido. Las ocho vistas del prototipo tienen presentación y navegación; las funciones posteriores muestran «Funcionalidad pendiente de implementación». No se simulan análisis ni persistencia. Véase la [entrega HU-06](docs/ENTREGA_HU06.md) para criterios y escenarios pendientes. HU-07 no se inició. El diagnóstico se conserva en `/estado`.
 
 ## Requisitos en Windows
 
@@ -92,12 +92,13 @@ Pruebas E2E con ambos servidores encendidos; Chromium se descarga en `.local/pla
 
 El test E2E de fundamentos ejecuta escritorio y móvil contra API/BD reales, sin interceptar respuestas. Los tests unitarios React que usan dobles HTTP verifican interacciones/mensajes, no acreditan persistencia o autenticación real.
 
-Pruebas HU-03, HU-04 y HU-05 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
+Pruebas HU-03 a HU-06 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --admin
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --supervision
+.\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --responsive
 ```
 
 El runner genera claves aleatorias solo en memoria, migra un esquema aislado, prueba los tres roles y elimina exclusivamente sus recursos de prueba. No guarda claves, cookies, traces o videos. Las capturas se toman sin contraseña y el XML se sanitiza. Requiere haber instalado Chromium con `scripts/e2e.ps1 -InstallBrowser`. Los servidores temporales se terminan al finalizar; los servicios principales siguen funcionando.
@@ -161,6 +162,32 @@ Dentro de Administración se incluye **Supervisores y verificadores**. Muestra c
 El backend valida existencia y roles de ambos usuarios, rechaza autoasignación, usuarios incompatibles y permisos insuficientes. Reutiliza `users.supervisor_id`, su FK y el bloqueo transaccional compartido con HU-04; relación y evento técnico se guardan juntos. No modifica contenido, análisis ni asignaciones de casos. Se conserva la revisión `0002_auth_sessions`, sin migración nueva. No hay desasignación/eliminación automática de relaciones.
 
 Demostración: Administrador → Administración → Supervisores y verificadores → elegir `demo.editor@tp1.invalid` → Guardar supervisor → Confirmar asignación → recargar → elegir `demo.editor2@tp1.invalid` → guardar y recargar. Cerrar sesión e ingresar como Verificador: no puede administrar la jerarquía. Un rol incompatible se prueba mediante la prueba automatizada/API; la UI ofrece solo candidatos válidos. La conservación de análisis se acredita en PostgreSQL mediante fixtures aisladas; HU-07 y la pantalla de casos aún no existen.
+
+## HU-06: interfaz adaptable y límites funcionales
+
+Layout, sidebar de escritorio, encabezado, menú móvil y controles de sesión compartidos. El menú cambia a diálogo móvil hasta 900 px; tiene cierre con Escape, foco visible y recorrido de teclado. Las confirmaciones HU-04/05 usan el mismo componente accesible, con foco inicial en Cancelar, recorrido Tab/Shift+Tab y retorno al botón de origen. Las tablas operativas mantienen desplazamiento interno; los controles táctiles tienen altura mínima de 44 px.
+
+| Ruta | Presentación y acceso |
+|---|---|
+| `/ingresar` | Inicio/login real, público |
+| `/inicio` | Inicio autenticado común |
+| `/verificacion` | Área Verificador existente, conservada |
+| `/bandeja`, `/nuevo-analisis`, `/procesamiento`, `/resultado`, `/historial` | Presentaciones futuras sin datos de negocio; sesión válida de cualquier rol; sin permisos nuevos sobre operaciones |
+| `/supervision` | Área exclusiva Supervisor/Editor; gestión de casos pendiente |
+| `/administracion` | Solo ADMIN; usuarios, roles, historial de roles y supervisores reales |
+
+Las restricciones existentes siguen comprobándose en FastAPI. Para las presentaciones comunes se valida la sesión/rol actual mediante el endpoint existente del área del usuario; no hay endpoints nuevos ni API de análisis. El formulario de Nuevo análisis está deshabilitado con explicación. Procesamiento no muestra progreso ficticio y Resultado no muestra score ni prioridad inventados. Bandeja/Historial muestran estructura de columnas sin registros consultados; no se presentan como consultas implementadas.
+
+HU-06 **no está DONE**: E3 exige consultar registros/acciones de una Bandeja o Historial real. Esa evidencia y las acciones esenciales de vistas futuras siguen dependiendo de las siguientes HU. Las pruebas de tablas administrativas acreditan su adaptación actual, pero no sustituyen el escenario original.
+
+Verificación final: **156 pruebas aprobadas** (81 backend, 29 frontend y 46 E2E). Las 24 nuevas E2E cubren 360, 390, 768, 1280 y 1440 px, más reflujo equivalente a 200 % (viewport CSS 720×480, escala de dispositivo 2). Esto no se presenta como una comprobación del zoom nativo del navegador. Se incluyen 16 capturas de las ocho vistas a 390/1280 px.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify-hu06-preservation.py
+.\.venv\Scripts\python.exe scripts/verify-hu06-delivery.py
+```
+
+El primer comando compara usuarios, relaciones y datos previos con la firma privada capturada para esta entrega; excluye las sesiones creadas/revocadas por las comprobaciones. Si después realiza cambios legítimos desde Administración, la comparación detectará esos cambios: no es una validación que deba pasar después de modificar los datos. El segundo consolida evidencias y revisa que no haya secretos en archivos de Git/no ignorados. No restablece cuentas ni datos.
 
 ## Configuración de sesión y futuro despliegue
 

@@ -5,11 +5,11 @@ import Supervision from '../src/Supervision'
 // Dobles HTTP exclusivamente para interacción/estados, no acreditan persistencia.
 const verifier = { id: 'v-id', email: 'v@example.invalid', is_demo: true, is_active: true, supervisor_id: null, supervisor_email: null }
 const supervisors = [{ id: 's1', email: 's1@example.invalid', is_demo: true, is_active: true }, { id: 's2', email: 's2@example.invalid', is_demo: true, is_active: true }]
-function setup(status = 200, options = supervisors) {
+function setup(status = 200, options = supervisors, detail = 'La relación cambió desde su consulta.') {
   const saved = vi.fn().mockResolvedValue(undefined)
   const permission = vi.fn().mockResolvedValue(undefined)
   const fetcher = vi.fn(async (_url: string, init?: RequestInit) => init?.method === 'PATCH' ? {
-    ok: status === 200, status, json: async () => status === 200 ? { changed: true, verifier } : { detail: 'La relación cambió desde su consulta.' },
+    ok: status === 200, status, json: async () => status === 200 ? { changed: true, verifier } : { detail },
   } : { ok: true, status: 200, json: async () => ({ verifiers: [verifier], supervisors: options }) })
   vi.stubGlobal('fetch', fetcher)
   render(<Supervision revision={0} onSaved={saved} onPermissionChange={permission} />)
@@ -56,13 +56,14 @@ it('HU-05 E1: confirma y evita solicitudes de escritura duplicadas', async () =>
   expect(JSON.parse(calls[0][1]!.body as string)).toEqual({ supervisor_id: 's2', expected_supervisor_id: null })
 })
 
-it('HU-05: comunica conflicto y permite actualizar', async () => {
-  setup(409)
+it('HU-05/06: comunica un conflicto largo completo y permite actualizar', async () => {
+  const detail = 'La relación cambió desde su consulta. ' + 'Información adicional de presentación. '.repeat(4)
+  setup(409, supervisors, detail)
   await screen.findByText('Sin supervisor')
   fireEvent.change(screen.getByRole('combobox'), { target: { value: 's1' } })
   fireEvent.click(screen.getByRole('button', { name: `Guardar supervisor de ${verifier.email}` }))
   fireEvent.click(screen.getByRole('button', { name: 'Confirmar asignación' }))
-  expect(await screen.findByRole('alert')).toHaveTextContent('La relación cambió desde su consulta.')
+  expect(await screen.findByRole('alert')).toHaveTextContent(detail.trim())
   expect(screen.getByRole('button', { name: 'Actualizar jerarquía' })).toBeEnabled()
 })
 

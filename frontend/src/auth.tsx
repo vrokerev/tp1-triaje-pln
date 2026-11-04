@@ -4,6 +4,9 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import Administration from './Administration'
 import { ApiError, authRequest } from './auth-api'
 import type { Identity, Role } from './auth-api'
+import AppLayout from './ui/AppLayout'
+import PendingView, { pendingViews } from './ui/PendingView'
+import type { PendingViewKey } from './ui/PendingView'
 
 interface AuthContextValue {
   user: Identity | null
@@ -29,16 +32,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <Context.Provider value={{ user, loading, setUser }}>{children}</Context.Provider>
 }
 
-function Shell({ children, heading = 'Inicio' }: { children: ReactNode; heading?: string }) {
+function Shell({ children, heading = 'Inicio', actions }: { children: ReactNode; heading?: string; actions?: ReactNode }) {
   const { user } = useContext(Context)
-  return <div className="auth-layout">
-    <aside className="auth-side"><Link to="/" className="brand">TRIAJE PLN<span>Aplicación web</span></Link>
-      <div className="side-copy"><p>Revisión con criterio humano.</p><small>Una herramienta para apoyar el triaje periodístico y conservar su trazabilidad.</small></div>
-      <Link to="/estado">Estado del entorno</Link>
-      {user?.role === 'ADMIN' && <Link to="/administracion" className="admin-nav">Administración</Link>}
-    </aside>
-    <div className="auth-main"><header>{heading} <span>TP1 · Ingeniería de Software</span></header>{children}</div>
-  </div>
+  return <AppLayout user={user} heading={heading} actions={actions}>{children}</AppLayout>
 }
 
 export function Login() {
@@ -95,9 +91,10 @@ export function Login() {
   </section></Shell>
 }
 
-export function ProtectedArea({ role }: { role: Role }) {
+export function ProtectedArea({ role, view }: { role?: Role; view?: PendingViewKey | 'inicio' }) {
   const navigate = useNavigate()
   const { user, loading, setUser } = useContext(Context)
+  const accessRole = role ?? user?.role
   const [state, setState] = useState<'checking' | 'allowed' | 'forbidden' | 'error'>('checking')
   const [logoutError, setLogoutError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -105,7 +102,7 @@ export function ProtectedArea({ role }: { role: Role }) {
     setState('checking')
     if (!user) return
     const controller = new AbortController()
-    void authRequest<{ user: Identity }>(`/access/${role}`, { signal: controller.signal }).then(result => {
+    void authRequest<{ user: Identity }>(`/access/${accessRole}`, { signal: controller.signal }).then(result => {
       if (!controller.signal.aborted) { setUser(result.user); setState('allowed') }
     }).catch(error => {
       if (controller.signal.aborted) return
@@ -113,7 +110,7 @@ export function ProtectedArea({ role }: { role: Role }) {
       else setState(error instanceof ApiError && error.status === 403 ? 'forbidden' : 'error')
     })
     return () => controller.abort()
-  }, [role, user?.id, user?.role])
+  }, [accessRole, user?.id, user?.role, view])
   if (loading) return <Shell><p className="auth-loading">Comprobando sesión…</p></Shell>
   if (!user) return <Navigate to="/ingresar" replace />
 
@@ -121,7 +118,7 @@ export function ProtectedArea({ role }: { role: Role }) {
     try {
       const fresh = await authRequest<Identity>('/auth/me')
       setUser(fresh)
-      if (fresh.role !== role) navigate(fresh.destination, { replace: true })
+      if (role && fresh.role !== role) navigate(fresh.destination, { replace: true })
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) setUser(null)
     }
@@ -143,14 +140,18 @@ export function ProtectedArea({ role }: { role: Role }) {
     finally { setBusy(false) }
   }
 
-  return <Shell heading={role === 'ADMIN' ? 'Administración' : 'Inicio'}><section className="role-section">
-    <div className="role-top"><div><p className="access-caption">ACCESO AUTENTICADO</p><p>{user.email}</p></div>
-      <button onClick={() => void logout()} disabled={busy}>{busy ? 'Cerrando…' : 'Cerrar sesión'}</button></div>
+  const heading = view && view !== 'inicio' ? pendingViews[view].title : role === 'ADMIN' ? 'Administración' : role === 'SUPERVISOR' ? 'Supervisión' : 'Inicio'
+  return <Shell heading={heading} actions={<button onClick={() => void logout()} disabled={busy}>{busy ? 'Cerrando…' : 'Cerrar sesión'}</button>}><section className="role-section">
+    <div className="role-top"><div><p className="access-caption">ACCESO AUTENTICADO</p><p>{user.email}</p></div></div>
     {state === 'checking' && <p role="status">Verificando permiso con el servidor…</p>}
-    {state === 'allowed' && user.role === role && <><div className="role-card"><h1>Área de {user.role_label}</h1><p>Sesión iniciada correctamente.</p>
+    {state === 'allowed' && user.role === accessRole && <>
+      {view && view !== 'inicio' ? <PendingView view={view} /> : <><div className="role-card"><h1>{view === 'inicio' ? 'Inicio' : `Área de ${user.role_label}`}</h1><p>Sesión iniciada correctamente.</p>
       {user.is_demo && <p className="demo-label">Cuenta local de demostración · Datos de prueba</p>}
-      {role !== 'ADMIN' && <p>La autenticación está disponible. Las funciones operativas se incorporarán en las siguientes historias autorizadas.</p>}</div>
-      {role === 'ADMIN' && <Administration onPermissionChange={recheckPermission} />}</>}
+      <p>Tu sesión está activa. {role === 'ADMIN' ? 'Gestiona usuarios, roles y supervisores desde Administración.' : 'Las funciones de análisis y revisión se incorporarán en las siguientes historias autorizadas.'}</p></div>
+      {role === 'ADMIN' && !view && <Administration onPermissionChange={recheckPermission} />}
+      {role === 'SUPERVISOR' && !view && <PendingView view="supervision" secondaryHeading />}
+      {(view === 'inicio' || role === 'VERIFIER') && <div className="workspace-links"><Link to="/bandeja">Explorar Bandeja <small>Vista pendiente</small></Link><Link to="/nuevo-analisis">Nuevo análisis <small>Vista pendiente</small></Link><Link to="/historial">Explorar Historial <small>Vista pendiente</small></Link><Link to={user.destination}>Ir a mi área <small>{user.role_label}</small></Link></div>}
+      </>}</>}
     {state === 'forbidden' && <div role="alert" className="role-card"><h1>Acceso no autorizado</h1><p>Su rol no permite abrir esta área.</p><Link to={user.destination}>Volver a mi área</Link></div>}
     {state === 'error' && <p role="alert">No se pudo verificar el acceso. Compruebe su conexión y vuelva a cargar.</p>}
     {logoutError && <p role="alert">{logoutError}</p>}
