@@ -1,6 +1,6 @@
 # TP1 ISW · Fundamentos y persistencia
 
-Implementación autorizada exclusivamente de HU-01 y HU-02. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. No incluye login, registro de casos, IA ni endpoints de negocio de HU-03 en adelante. El frontend permite comprobar la conexión real frontend → API → PostgreSQL migrado; no simula resultados periodísticos.
+Implementación de HU-01, HU-02 y HU-03. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye login y cierre de sesión con permisos por rol. No incluye administración de usuarios, jerarquías, registro de casos ni PLN. El diagnóstico frontend → API → PostgreSQL se conserva en `/estado`. Véase la [entrega de HU-03](docs/ENTREGA_HU03.md).
 
 ## Requisitos en Windows
 
@@ -53,6 +53,8 @@ Set-Location 'C:\Users\PC\Desktop\TESIS APLICACION'
 
 Abrir [frontend](http://127.0.0.1:5173), [salud API](http://127.0.0.1:18080/health), [conectividad y migración](http://127.0.0.1:18080/health/ready) y [OpenAPI](http://127.0.0.1:18080/docs). `/health` prueba proceso; `/health/ready` ejecuta SELECT real y comprueba la revisión Alembic. No crea tablas automáticamente. La UI solo indica entorno conectado cuando ambas consultas reales pasan.
 
+Usar **127.0.0.1** tanto en frontend como en backend durante desarrollo. No mezclar localhost con 127.0.0.1: la cookie SameSite protege por sitio. La portada abre login; [estado del entorno](http://127.0.0.1:5173/estado) mantiene la pantalla diagnóstica de HU-01/02.
+
 Detener frontend/backend: `Ctrl+C` en cada terminal. Detener PostgreSQL/Azurite conservando datos:
 
 ```powershell
@@ -86,7 +88,55 @@ Pruebas E2E con ambos servidores encendidos; Chromium se descarga en `.local/pla
 .\scripts\e2e.ps1
 ```
 
-El test E2E ejecuta escritorio y móvil contra API/BD reales, sin interceptar ni simular respuestas. Las tres pruebas unitarias de React usan dobles HTTP únicamente para verificar mensajes de estado; no son la evidencia de conectividad.
+El test E2E de fundamentos ejecuta escritorio y móvil contra API/BD reales, sin interceptar respuestas. Los tests unitarios React que usan dobles HTTP verifican interacciones/mensajes, no acreditan persistencia o autenticación real.
+
+Pruebas HU-03 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación):
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py
+```
+
+El runner genera claves aleatorias solo en memoria, migra un esquema aislado, prueba los tres roles y elimina exclusivamente sus recursos de prueba. No guarda claves, cookies, traces o videos. Las capturas se toman sin contraseña y el XML se sanitiza. Requiere haber instalado Chromium con `scripts/e2e.ps1 -InstallBrowser`. Los servidores temporales se terminan al finalizar; los servicios principales siguen funcionando.
+
+## HU-03 y cuentas locales de demostración
+
+El sistema valida credenciales en PostgreSQL. Usa Argon2id y cookie HttpOnly con identificador aleatorio; guarda solo SHA-256 del identificador de sesión. La cookie vence en 60 minutos y el logout revoca el registro en BD. No se guardan tokens en localStorage/sessionStorage. Solo `/health`, `/health/ready` y los recursos estáticos de la SPA son públicos; los endpoints de identidad y de cada área requieren sesión válida.
+
+Tres cuentas identificadas como **datos de prueba**:
+
+| Rol | Correo |
+|---|---|
+| Verificador | demo.verificador@tp1.invalid |
+| Supervisor/Editor | demo.editor@tp1.invalid |
+| Administrador | demo.admin@tp1.invalid |
+
+Prepararlas de forma interactiva, con contraseñas propias de demostración (12–128 caracteres), ingresadas sin eco:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.demo_accounts
+```
+
+Es idempotente: si ya existen marcadas como demo y con el rol esperado, las conserva y no pide ni modifica claves. Si hay una cuenta no-demo en uno de esos correos, aborta toda la operación. No expone registro público ni permite crear otros usuarios.
+
+Para restablecer **explícitamente** sus contraseñas y revocar las sesiones de esas cuentas:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.demo_accounts --reset
+```
+
+Se solicitan y confirman las tres claves mediante entrada oculta; no se imprimen ni se guardan en archivos. No cambia roles, jerarquías ni el estado activo de cuentas existentes. No use contraseñas personales o de otros servicios.
+
+En esta entrega las tres cuentas ya fueron creadas con claves aleatorias no impresas ni conservadas. **Antes de la primera demostración humana, use `--reset` para definir sus claves.** No hay una contraseña por defecto que pueda recuperarse del repositorio. La opción `--random` sirve para preparar cuentas sin claves conocidas; conserva las existentes y no sustituye el paso interactivo para usarlas.
+
+Demostración: abrir `/ingresar`, probar campos vacíos y credenciales incorrectas; ingresar con cada rol y verificar su destino; recargar, intentar URL de otro rol, cerrar sesión y abrir de nuevo una URL protegida. Los destinos son áreas mínimas de acceso autorizado; no implementan HU-04/05 ni las funciones de revisión posteriores.
+
+## Configuración de sesión y futuro despliegue
+
+Variables no secretas opcionales: `ENVIRONMENT=development`, `SESSION_COOKIE_SECURE=false`, `SESSION_COOKIE_SAMESITE=strict`, `SESSION_TTL_MINUTES=60`. En producción debe usarse `ENVIRONMENT=production`, `SESSION_COOKIE_SECURE=true`, HTTPS y CORS_ORIGINS concretos. El backend rechaza configuración productiva sin cookie Secure. No requiere clave JWT porque la sesión es opaca y se valida en PostgreSQL.
+
+Se recomienda alojar frontend y API bajo el mismo sitio mediante dominio propio o proxy `/api`. Si se usan sitios diferentes, `SESSION_COOKIE_SAMESITE=none` requiere Secure y sigue vigente la validación estricta de Origin para POST; las políticas de bloqueo de cookies de terceros de algunos navegadores hacen preferible mismo sitio. No hay dependencia de memoria del servidor para conservar sesiones, por lo que el almacenamiento compartido sirve para varias instancias Azure.
+
+Login/logout requieren Origin permitido, con JSON y CORS credencializado. Las respuestas privadas llevan no-store. El límite de 30 intentos/minuto por IP es por proceso: antes de exposición pública revisar protección distribuida/proxy y retención de sesiones vencidas. No hay logs de contraseñas/cookies ni claves en el frontend.
 
 ## Alternativa sin Docker
 
@@ -112,7 +162,7 @@ compose.yaml                  PostgreSQL y Azurite locales
 .gitignore                    excluye secretos, dependencias y datos locales
 ```
 
-Los modelos preparan relaciones futuras sin implementar historias posteriores. Las reglas de autorización por rol/equipo, hashing de cuentas usables, extracción, asignación editorial, revisión inmutable y comunicación con Foundry se construirán en sus HU autorizadas; tener columnas o CHECK no las declara implementadas.
+Los modelos preparan relaciones futuras sin implementar sus funcionalidades. HU-03 añade hashing, sesiones y permisos por rol; permisos por equipo/caso, extracción, asignación editorial, revisión inmutable y Foundry siguen pendientes de sus HU autorizadas. La migración 0002 añade auth_sessions y users.is_demo, sin eliminar datos ni reescribir contraseñas existentes.
 
 Evidencia de conectividad y conservación de fuentes, con los servidores iniciados:
 

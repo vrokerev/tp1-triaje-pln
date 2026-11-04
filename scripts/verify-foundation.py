@@ -27,6 +27,18 @@ try:
             ),
             "select_one": connection.scalar(text("SELECT 1")),
         }
+        database["demo_accounts"] = [
+            dict(row)
+            for row in connection.execute(
+                text(
+                    "SELECT email, role, is_active, is_demo, "
+                    "password_hash LIKE '$argon2id$%' AS argon2id "
+                    "FROM users WHERE is_demo = true AND email IN "
+                    "('demo.verificador@tp1.invalid','demo.editor@tp1.invalid','demo.admin@tp1.invalid') "
+                    "ORDER BY email"
+                )
+            ).mappings()
+        ]
     inspector = inspect(engine)
     database["tables"] = {
         name: {
@@ -62,15 +74,26 @@ unchanged = all(
     for item in baseline
 )
 assert unchanged, "Hay cambios en Contexto; revisar antes de declarar aceptación."
-assert len(database["tables"]) == 8
-assert database["revision"] == "0001_initial_schema"
+assert len(database["tables"]) == 9
+assert {
+    "users",
+    "contents",
+    "analyses",
+    "risk_indicators",
+    "analysis_assignments",
+    "feedbacks",
+    "feedback_responses",
+    "audit_logs",
+    "auth_sessions",
+} == set(database["tables"])
+assert database["revision"] == "0002_auth_sessions"
 assert endpoints["http://127.0.0.1:18080/health/ready"]["body"]["status"] == "ready"
 
 package = json.loads((root / "frontend/package-lock.json").read_text(encoding="utf-8"))
 node = root / ".tools/node-v24.22.1-win-x64/node.exe"
 result = {
     "verified_at": datetime.now(ZoneInfo("America/Bogota")).isoformat(),
-    "scope": ["HU-01", "HU-02"],
+    "scope": ["HU-01", "HU-02", "HU-03"],
     "python": platform.python_version(),
     "node": subprocess.check_output([str(node), "--version"], text=True).strip(),
     "backend_packages": {
@@ -85,6 +108,7 @@ result = {
             "pydantic-settings",
             "pytest",
             "azure-storage-blob",
+            "argon2-cffi",
         ]
     },
     "frontend_packages": {
@@ -96,6 +120,7 @@ result = {
             "typescript",
             "vitest",
             "@playwright/test",
+            "react-router-dom",
         ]
     },
     "postgresql": database,
@@ -108,5 +133,5 @@ result = {
     json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 print(
-    "Verificación real OK: API/frontend HTTP 200, PostgreSQL migrado, ocho tablas y Contexto intacto."
+    "Verificación real OK: API/frontend HTTP 200, PostgreSQL migrado, nueve tablas y Contexto intacto."
 )

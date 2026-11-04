@@ -1,0 +1,149 @@
+"""E2E HU-03 contra PostgreSQL real, esquema/servidores propios y claves solo en memoria."""
+
+import json
+import os
+import secrets
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.request import urlopen
+from uuid import uuid4
+
+from alembic import command
+from alembic.config import Config
+from app.core.config import load_settings
+from app.database import build_engine
+from app.demo_accounts import DEMO_ACCOUNTS, prepare_accounts
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
+
+root = Path(__file__).resolve().parents[1]
+settings = load_settings()
+if settings.environment != "development":
+    raise RuntimeError("Ejecutar exclusivamente en entorno local de desarrollo")
+schema = "tp1_test_e2e_" + uuid4().hex
+admin = build_engine(settings)
+with admin.begin() as connection:
+    connection.execute(text(f'CREATE SCHEMA "{schema}"'))
+url = make_url(settings.database_url.get_secret_value()).update_query_dict(
+    {"options": f"-csearch_path={schema}"}
+)
+engine = create_engine(url, hide_parameters=True)
+children = []
+node = root / ".tools/node-v24.22.1-win-x64/node.exe"
+flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+
+
+def wait(url):
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        try:
+            with urlopen(url, timeout=2) as response:
+                if response.status == 200:
+                    return
+        except OSError:
+            time.sleep(0.2)
+    raise RuntimeError("El servicio aislado de pruebas no inició a tiempo")
+
+
+try:
+    with engine.begin() as connection:
+        config = Config(str(root / "backend/alembic.ini"))
+        config.attributes["connection"] = connection
+        command.upgrade(config, "head")
+    passwords = {email: secrets.token_urlsafe(24) for email in DEMO_ACCOUNTS.values()}
+    prepare_accounts(engine, passwords.__getitem__)
+    env = dict(
+        os.environ,
+        DATABASE_URL=url.render_as_string(hide_password=False),
+        ENVIRONMENT="test",
+        CORS_ORIGINS='["http://127.0.0.1:5174"]',
+        VITE_API_BASE_URL="http://127.0.0.1:18081",
+        AUTH_E2E_BASE_URL="http://127.0.0.1:5174",
+        PLAYWRIGHT_BROWSERS_PATH=str(root / ".local/playwright"),
+    )
+    env["AUTH_E2E_CREDENTIALS"] = json.dumps(
+        {
+            role: {"email": email, "password": passwords[email]}
+            for role, email in DEMO_ACCOUNTS.items()
+        }
+    )
+    api = subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "app.main:create_app",
+            "--factory",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "18081",
+            "--no-access-log",
+        ],
+        cwd=root,
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=flags,
+    )
+    children.append(api)
+    front = subprocess.Popen(
+        [
+            str(node),
+            str(root / "frontend/node_modules/vite/bin/vite.js"),
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "5174",
+            "--strictPort",
+        ],
+        cwd=root / "frontend",
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=flags,
+    )
+    children.append(front)
+    wait("http://127.0.0.1:18081/health/ready")
+    wait("http://127.0.0.1:5174")
+    result = subprocess.run(
+        [
+            str(node),
+            str(root / "frontend/node_modules/@playwright/test/cli.js"),
+            "test",
+            "--config",
+            "tests/playwright.auth.config.ts",
+        ],
+        cwd=root,
+        env=env,
+        creationflags=flags,
+        check=False,
+    )
+    exit_code = result.returncode
+    report = root / "docs/evidencias/hu03-e2e-tests.xml"
+    if report.exists():
+        # Sanitizar también un eventual mensaje de fallo del runner de pruebas.
+        content = report.read_text(encoding="utf-8")
+        for password in passwords.values():
+            content = content.replace(password, "[REDACTED]")
+        report.write_text(content, encoding="utf-8")
+        summary = ET.fromstring(content)
+        print(
+            f"HU-03 E2E: {summary.get('tests')} pruebas; {summary.get('failures')} fallos; {summary.get('errors')} errores."
+        )
+finally:
+    for child in reversed(children):
+        child.terminate()
+        try:
+            child.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            child.kill()
+            child.wait()
+    engine.dispose()
+    with admin.begin() as connection:
+        connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
+    admin.dispose()
+sys.exit(exit_code)

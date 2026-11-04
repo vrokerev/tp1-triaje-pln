@@ -1,6 +1,7 @@
 from pathlib import Path
+from typing import Literal
 
-from pydantic import SecretStr, field_validator
+from pydantic import SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
@@ -15,7 +16,26 @@ class Settings(BaseSettings):
         hide_input_in_errors=True,
     )
     database_url: SecretStr
+    environment: Literal["development", "test", "production"] = "development"
+    session_cookie_secure: bool = False
+    session_cookie_samesite: Literal["strict", "lax", "none"] = "strict"
+    session_ttl_minutes: int = 60
     cors_origins: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]
+
+    @model_validator(mode="after")
+    def secure_deployment(self):
+        if (
+            self.environment == "production" or self.session_cookie_samesite == "none"
+        ) and not self.session_cookie_secure:
+            raise ValueError("El despliegue requiere cookies Secure y HTTPS")
+        return self
+
+    @field_validator("session_ttl_minutes")
+    @classmethod
+    def valid_ttl(cls, value: int) -> int:
+        if not 1 <= value <= 480:
+            raise ValueError("Duración de sesión fuera del límite permitido")
+        return value
 
     @field_validator("database_url")
     @classmethod

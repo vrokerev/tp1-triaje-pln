@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import App from '../src/App'
+import App from '../src/Foundation'
 
 // Dobles solo para comportamiento de UI. La conexión real se prueba en tests/e2e.
 describe('HU-01: estado real solicitado a API', () => {

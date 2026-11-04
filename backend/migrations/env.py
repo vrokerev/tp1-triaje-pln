@@ -1,6 +1,7 @@
 from alembic import context
 
 from app import models  # noqa: F401
+from app.auth import models as auth_models  # noqa: F401
 from app.core.config import load_settings
 from app.database import Base, build_engine
 

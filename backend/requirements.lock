@@ -3,6 +3,8 @@ alembic==1.20.1
 annotated-doc==0.0.5
 annotated-types==0.8.0
 anyio==4.16.0
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.1.0
 azure-core==1.41.0
 azure-storage-blob==12.31.1
 certifi==2026.10.23

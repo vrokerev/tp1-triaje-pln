@@ -3,6 +3,7 @@ import path from 'node:path'
 
 export default defineConfig({
   testDir: './e2e', workers: 1,
+  testMatch: '**/foundation.spec.ts',
   reporter: [['list'], ['junit', { outputFile: path.resolve(__dirname, '../docs/evidencias/e2e-tests.xml') }]],
   use: { headless: true, trace: 'retain-on-failure' },
   projects: [

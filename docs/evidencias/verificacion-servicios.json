@@ -1,8 +1,9 @@
 {
-  "verified_at": "2026-11-03T21:12:50.158218-05:00",
+  "verified_at": "2026-11-03T21:33:44.530042-05:00",
   "scope": [
     "HU-01",
-    "HU-02"
+    "HU-02",
+    "HU-03"
   ],
   "python": "3.12.4",
   "node": "v24.22.1",
@@ -15,7 +16,8 @@
     "pydantic": "2.14.2",
     "pydantic-settings": "2.16.2",
     "pytest": "9.2.0",
-    "azure-storage-blob": "12.31.1"
+    "azure-storage-blob": "12.31.1",
+    "argon2-cffi": "25.1.0"
   },
   "frontend_packages": {
     "react": "19.3.1",
@@ -23,12 +25,36 @@
     "vite": "8.3.5",
     "typescript": "5.9.3",
     "vitest": "4.1.12",
-    "@playwright/test": "1.56.1"
+    "@playwright/test": "1.56.1",
+    "react-router-dom": "7.18.5"
   },
   "postgresql": {
     "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
-    "revision": "0001_initial_schema",
+    "revision": "0002_auth_sessions",
     "select_one": 1,
+    "demo_accounts": [
+      {
+        "email": "demo.admin@tp1.invalid",
+        "role": "ADMIN",
+        "is_active": true,
+        "is_demo": true,
+        "argon2id": true
+      },
+      {
+        "email": "demo.editor@tp1.invalid",
+        "role": "SUPERVISOR",
+        "is_active": true,
+        "is_demo": true,
+        "argon2id": true
+      },
+      {
+        "email": "demo.verificador@tp1.invalid",
+        "role": "VERIFIER",
+        "is_active": true,
+        "is_demo": true,
+        "argon2id": true
+      }
+    ],
     "tables": {
       "analyses": {
         "primary_key": [
@@ -45,6 +71,13 @@
         "checks": 1
       },
       "audit_logs": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 1,
+        "checks": 2
+      },
+      "auth_sessions": {
         "primary_key": [
           "id"
         ],

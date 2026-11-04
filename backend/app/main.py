@@ -1,11 +1,13 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.auth.router import LoginLimiter, router
 from app.core.config import Settings, load_settings
 from app.database import build_engine
 
@@ -20,12 +22,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         engine.dispose()
 
     app = FastAPI(title="TP1 · Base técnica", version="0.1.0", lifespan=lifespan)
+    app.state.engine = engine
+    app.state.settings = config
+    app.state.login_limiter = LoginLimiter()
     app.add_middleware(
         CORSMiddleware,
         allow_origins=config.cors_origins,
-        allow_methods=["GET"],
-        allow_headers=[],
-        allow_credentials=False,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+        allow_credentials=True,
     )
 
     @app.get("/health")
@@ -40,10 +45,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 revision = connection.execute(
                     text("SELECT version_num FROM alembic_version")
                 ).scalar_one()
-            if revision != "0001_initial_schema":
+            if revision != "0002_auth_sessions":
                 return JSONResponse(status_code=503, content={"status": "not_ready"})
         except SQLAlchemyError:
             return JSONResponse(status_code=503, content={"status": "not_ready"})
         return {"status": "ready", "database": "connected", "schema": "current"}
 
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, error: RequestValidationError):
+        # FastAPI no debe devolver el input recibido (puede contener contraseñas).
+        return JSONResponse(
+            status_code=422, content={"detail": "Revise los campos obligatorios y su formato"}
+        )
+
+    @app.middleware("http")
+    async def private_responses(request: Request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith("/api/v1/"):
+            response.headers["Cache-Control"] = "no-store"
+            response.headers["Pragma"] = "no-cache"
+        return response
+
+    app.include_router(router)
     return app

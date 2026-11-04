@@ -1,4 +1,4 @@
-"""Esquema inicial aprobado. No incluye casos de uso ni autenticación de HU-03+."""
+"""Persistencia HU-02 y sesiones HU-03; no incluye administración de usuarios."""
 
 from datetime import datetime
 from uuid import UUID, uuid4
@@ -45,6 +45,7 @@ class User(Identity, Base):
         ForeignKey("users.id", ondelete="RESTRICT"), index=True
     )
     is_active: Mapped[bool] = mapped_column(server_default=text("true"))
+    is_demo: Mapped[bool] = mapped_column(server_default=text("false"))
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
