@@ -10,9 +10,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.admin.router import router as admin_router
 from app.auth.router import LoginLimiter, router
 from app.contents.extraction import LinkExtractor
+from app.contents.file_router import router as file_router
 from app.contents.limits import TextBodyLimitMiddleware
 from app.contents.receipts import ExtractionReceipts
 from app.contents.router import router as content_router
+from app.contents.storage import ObjectStore
 from app.core.config import Settings, load_settings
 from app.database import build_engine
 
@@ -29,6 +31,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="TP1 · Base técnica", version="0.1.0", lifespan=lifespan)
     app.state.engine = engine
     app.state.settings = config
+    app.state.object_store = ObjectStore(config)
     app.state.link_extractor = LinkExtractor()
     app.state.extraction_receipts = ExtractionReceipts(
         config.link_receipt_secret.get_secret_value().encode()
@@ -36,7 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         else None
     )
     app.state.login_limiter = LoginLimiter()
-    app.add_middleware(TextBodyLimitMiddleware)
+    app.add_middleware(TextBodyLimitMiddleware, file_max_bytes=config.file_max_bytes)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=config.cors_origins,
@@ -57,7 +60,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 revision = connection.execute(
                     text("SELECT version_num FROM alembic_version")
                 ).scalar_one()
-            if revision != "0003_url_origin":
+            if revision != "0004_file_metadata":
                 return JSONResponse(status_code=503, content={"status": "not_ready"})
         except SQLAlchemyError:
             return JSONResponse(status_code=503, content={"status": "not_ready"})
@@ -80,5 +83,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(router)
     app.include_router(admin_router)
+    app.include_router(file_router)
     app.include_router(content_router)
     return app

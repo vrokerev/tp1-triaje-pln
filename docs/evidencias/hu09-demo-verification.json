@@ -1,0 +1,67 @@
+{
+  "verified_at": "2026-11-04T17:39:15.802976+00:00",
+  "scope": "Main local application; original fictional test files only",
+  "storage": "Azurite real; Azure cloud NOT verified",
+  "records": [
+    {
+      "fixture": "prueba-texto.pdf",
+      "content_id": "37b1af5b-4bb0-4cbb-bf88-a50834fbd2c8",
+      "analysis_id": "793e53b3-8b73-465b-a97c-aee03d5945f2",
+      "extraction_status": "READY",
+      "bytes": 1684,
+      "sha256": "9d68347f8547e223eb76d2117de76e8d98cd9000eb6a588177eb0f750c9995f0",
+      "real_pg_and_azurite_readback": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/37b1af5b-4bb0-4cbb-bf88-a50834fbd2c8"
+    },
+    {
+      "fixture": "prueba-parrafos-tabla.docx",
+      "content_id": "78b33e52-9cf2-49bd-ba17-be09f691139c",
+      "analysis_id": "32ee2d5c-125f-418f-be13-e7f8220a2e8f",
+      "extraction_status": "READY",
+      "bytes": 37052,
+      "sha256": "1d4c66f003a2c72289daa5908eb402da534382ad849bcbbc48115dba75e69cd1",
+      "real_pg_and_azurite_readback": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/78b33e52-9cf2-49bd-ba17-be09f691139c"
+    },
+    {
+      "fixture": "prueba-texto.jpg",
+      "content_id": "da75c11d-7e7c-4bcf-ae28-4023bf98ae24",
+      "analysis_id": "76d3a7e2-ea34-44bc-b584-ea204a4dc62e",
+      "extraction_status": "READY",
+      "bytes": 72117,
+      "sha256": "011e4b6ca9dcf7f9c54a806a8f0d6f2e12b41ef518458c02a868d810559ac1d1",
+      "real_pg_and_azurite_readback": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/da75c11d-7e7c-4bcf-ae28-4023bf98ae24"
+    },
+    {
+      "fixture": "prueba-texto.png",
+      "content_id": "ca91e31d-3f94-40bb-953e-df5edee3143a",
+      "analysis_id": "31144612-7296-4a52-a89d-d69d621bfd10",
+      "extraction_status": "READY",
+      "bytes": 34156,
+      "sha256": "68fa2a4f9a59b7f5c1dc89164d27aca907b0b92ae22f4e1efa11e5c87b9fb5ba",
+      "real_pg_and_azurite_readback": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/ca91e31d-3f94-40bb-953e-df5edee3143a"
+    },
+    {
+      "fixture": "prueba-sin-texto.pdf",
+      "content_id": "91a5691b-b1af-4d8f-9dc8-1400b6fa1eae",
+      "analysis_id": "f6045c74-11b6-47ae-94d8-aded7b73c9ed",
+      "extraction_status": "NO_TEXT",
+      "bytes": 1323,
+      "sha256": "8e093b103c2494f3dd104245b7a89735b8eca8844f42a298243f7114cc343b0d",
+      "real_pg_and_azurite_readback": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/91a5691b-b1af-4d8f-9dc8-1400b6fa1eae"
+    },
+    {
+      "fixture": "prueba-imagen-sin-texto.png",
+      "content_id": "bd8e78ac-069d-400c-83c2-8a5e07d2180e",
+      "analysis_id": "240fd5f2-1108-4770-b563-387d4e150d2c",
+      "extraction_status": "NO_TEXT",
+      "bytes": 1211,
+      "sha256": "cab5886cc65dd49e4b856a032dfa5ee57d589d537e383a711e7059165d8d38e5",
+      "real_pg_and_azurite_readback": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/bd8e78ac-069d-400c-83c2-8a5e07d2180e"
+    }
+  ]
+}

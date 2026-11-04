@@ -279,3 +279,26 @@ Entrega, matriz de los cinco criterios, seguridad, 293 pruebas y guion del profe
 ```
 
 Las mismas cuatro cuentas utilizan sus claves privadas existentes; no se regeneran. La demo no modifica la base principal y elimina solo su propio esquema temporal al detenerse con Ctrl+C. En la aplicación principal se conservan todas las defensas SSRF. El hostname de prueba solo funciona mediante la factory aislada, sin excepciones de producción. Evidencias previas conservadas en `docs/evidencias/baseline-hu07/`. Verificación vigente: `scripts/verify-hu08-delivery.py`; los informes HU-07 anteriores describen sus resultados históricos.
+
+
+## HU-09 adjuntos PDF DOCX JPG PNG
+
+**HU-09 PARCIAL: falta verificar CA02 en Azure Blob Storage cloud.** En local la modalidad Archivo / imagen ya valida, extrae, almacena realmente en Azurite y registra metadatos/caso PENDING en PostgreSQL; incluye descarga autenticada del original. Texto y Enlace permanecen funcionales. PDF/DOCX y OCR offline Windows de JPG/PNG verificados, sin PLN ni resultados de IA. HU-06 continúa parcial; HU-10 no implementada.
+
+Actualizar dependencias del proyecto y aplicar la migración aditiva antes de iniciar:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-deps -e backend
+.\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini upgrade head
+# Con aplicación principal en 5173/18080, PostgreSQL y Azurite operativos:
+.\.venv\Scripts\python.exe scripts/verify-hu09-demo.py
+# E2E aislada; ejecutar secuencialmente con las demás suites:
+.\.venv\Scripts\python.exe scripts/run-auth-e2e.py --file
+.\.venv\Scripts\python.exe scripts/verify-hu09-preservation.py
+.\.venv\Scripts\python.exe scripts/verify-hu09-delivery.py
+```
+
+Límite por defecto 10 MiB (`FILE_MAX_BYTES`); contenedor privado `BLOB_CONTAINER=tp1-uploads`. Local usa la conexión Azurite privada existente. Azure usa `BLOB_CONNECTION_STRING` privado/HTTPS; no colocar cadenas reales en Git. El binario no se guarda en PostgreSQL. PDF escaneado informa ausencia de texto seleccionable; no se hace OCR PDF. El OCR de imagen depende del motor instalado en Windows; en otro host se informa FAILED y hay que validar otro adaptador antes de prometer extracción.
+
+[Entrega HU-09 con matriz y guion](docs/ENTREGA_HU09.md), [material ficticio listo](docs/material-prueba/hu09/README.md), [evidencias](docs/evidencias/hu09-verificacion.json). Verificación: 357 pruebas aprobadas (221 backend, 60 frontend, 76 Chromium). Las cuatro cuentas conservan sus claves/roles/relaciones. La comprobación de demostración crea únicamente seis casos ficticios idempotentes; sus enlaces privados aparecen en el JSON. Los originales de Contexto y las evidencias anteriores se conservan. No se publica el repositorio.

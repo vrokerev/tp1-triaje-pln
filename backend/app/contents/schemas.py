@@ -34,6 +34,13 @@ class ContentRecord(BaseModel):
     source_url: str | None = None
     text_origin: str | None = None
     extraction_status: str = "NOT_REQUESTED"
+    content_type: str = "TEXT"
+    extracted_text: str | None = None
+    extraction_message: str | None = None
+    original_filename: str | None = None
+    mime_type: str | None = None
+    size_bytes: int | None = None
+    file_sha256: str | None = None
 
 
 class RegistrationResult(ContentRecord):

@@ -21,6 +21,31 @@ class Settings(BaseSettings):
     session_cookie_samesite: Literal["strict", "lax", "none"] = "strict"
     session_ttl_minutes: int = 60
     link_receipt_secret: SecretStr | None = None
+    azurite_connection_string: SecretStr | None = None
+    blob_connection_string: SecretStr | None = None
+    blob_container: str = "tp1-uploads"
+    file_max_bytes: int = 10 * 1024 * 1024
+
+    @field_validator("blob_connection_string", "azurite_connection_string", mode="before")
+    @classmethod
+    def optional_storage_secret(cls, value):
+        return None if value == "" else value
+
+    @field_validator("file_max_bytes")
+    @classmethod
+    def file_limit(cls, value):
+        if not 1024 <= value <= 20 * 1024 * 1024:
+            raise ValueError("El límite de archivo debe estar entre 1 KiB y 20 MiB")
+        return value
+
+    @field_validator("blob_container")
+    @classmethod
+    def container_name(cls, value):
+        import re
+
+        if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{1,61})[a-z0-9]", value) or "--" in value:
+            raise ValueError("Nombre de contenedor inválido")
+        return value
 
     @field_validator("link_receipt_secret", mode="before")
     @classmethod

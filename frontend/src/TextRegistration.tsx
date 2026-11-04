@@ -3,9 +3,12 @@ import { Link } from 'react-router-dom'
 import { contentRequest, MAX_TEXT_CHARACTERS } from './content-api'
 import type { ContentRecord } from './content-api'
 import UrlRegistration from './UrlRegistration'
+import FileRegistration from './FileRegistration'
 
 export default function TextRegistration() {
-  const [mode, setMode] = useState<'text' | 'url'>('text')
+  const [mode, setMode] = useState<'text' | 'url' | 'file'>('text')
+  const [fileOpened, setFileOpened] = useState(false)
+  function chooseMode(value: 'text' | 'url' | 'file') { setMode(value); if (value === 'file') setFileOpened(true) }
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -32,12 +35,12 @@ export default function TextRegistration() {
   }
 
   return <section className="future-view" aria-labelledby="new-text-title">
-    <div className="page-intro"><p className="access-caption">REGISTRO DE CONTENIDO</p><h1 id="new-text-title">Nuevo análisis</h1><p>Registra texto o una URL con su contenido para crear un caso de triaje. El análisis de PLN se incorporará en una historia posterior.</p></div>
+    <div className="page-intro"><p className="access-caption">REGISTRO DE CONTENIDO</p><h1 id="new-text-title">Nuevo análisis</h1><p>Registra texto, enlaces, documentos o imágenes para crear un caso de triaje. El análisis de PLN se incorporará en una historia posterior.</p></div>
     <section className="surface">
-      <div role="tablist" aria-label="Tipo de contenido" className="content-tabs" onKeyDown={event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); const next = event.key === 'Home' ? 'text' : event.key === 'End' ? 'url' : mode === 'text' ? 'url' : 'text'; setMode(next); document.getElementById(`${next}-tab`)?.focus() } }}><button type="button" role="tab" aria-selected={mode === 'text'} tabIndex={mode === 'text' ? 0 : -1} aria-controls="text-panel" id="text-tab" onClick={() => setMode('text')}>Texto</button>
+      <div role="tablist" aria-label="Tipo de contenido" className="content-tabs" onKeyDown={event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); const modes = ['text', 'url', 'file'] as const; const next = event.key === 'Home' ? 'text' : event.key === 'End' ? 'file' : modes[(modes.indexOf(mode) + (event.key === 'ArrowRight' ? 1 : 2)) % 3]; chooseMode(next); document.getElementById(`${next}-tab`)?.focus() } }}><button type="button" role="tab" aria-selected={mode === 'text'} tabIndex={mode === 'text' ? 0 : -1} aria-controls="text-panel" id="text-tab" onClick={() => setMode('text')}>Texto</button>
         <button type="button" role="tab" aria-selected={mode === 'url'} tabIndex={mode === 'url' ? 0 : -1} aria-controls="url-panel" id="url-tab" onClick={() => setMode('url')}>Enlace</button>
-        <button type="button" role="tab" aria-selected="false" disabled aria-describedby="future-formats">Archivo / imagen (pendiente)</button></div>
-      <p id="future-formats" className="helper-text">Texto y Enlace disponibles. Archivos y contexto adicional pendientes de sus historias.</p>
+        <button type="button" role="tab" aria-selected={mode === 'file'} tabIndex={mode === 'file' ? 0 : -1} aria-controls="file-panel" id="file-tab" onClick={() => chooseMode('file')}>Archivo / imagen</button></div>
+      <p id="future-formats" className="helper-text">Texto, Enlace y Archivo / imagen disponibles. Contexto adicional pendiente de su historia.</p>
       <div hidden={mode !== 'text'} id="text-panel" role="tabpanel" aria-labelledby="text-tab"><form onSubmit={event => void submit(event)} noValidate className="text-registration-form" aria-busy={busy}>
         <label htmlFor="raw-text">Contenido textual <span aria-hidden="true">*</span></label>
         <p id="raw-text-help" className="helper-text">Obligatorio. Hasta 100 000 caracteres. Se conservan el texto enviado, las tildes y los saltos de línea.</p>
@@ -49,6 +52,7 @@ export default function TextRegistration() {
         {busy && <p role="status">Confirmando el registro con el servidor…</p>}
       </form></div>
       <div hidden={mode !== 'url'} id="url-panel" role="tabpanel" aria-labelledby="url-tab"><UrlRegistration /></div>
+      {fileOpened && <div hidden={mode !== 'file'} id="file-panel" role="tabpanel" aria-labelledby="file-tab"><FileRegistration /></div>}
     </section>
     {saved && mode === 'text' && <section className="surface registration-success" aria-label="Confirmación de registro">
       <p role="status">Contenido registrado correctamente. Análisis de PLN pendiente.</p>

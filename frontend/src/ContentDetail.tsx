@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { contentRequest } from './content-api'
 import type { ContentRecord } from './content-api'
+import { downloadAttachment } from './file-api'
 
 export default function ContentDetail({ contentId, processing = false }: { contentId: string; processing?: boolean }) {
   const [record, setRecord] = useState<ContentRecord | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [attempt, setAttempt] = useState(0)
+  const [downloading, setDownloading] = useState(false)
+  const [downloadError, setDownloadError] = useState('')
   useEffect(() => {
     const controller = new AbortController()
     setLoading(true); setRecord(null); setError('')
@@ -25,7 +28,8 @@ export default function ContentDetail({ contentId, processing = false }: { conte
       <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{record.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{record.analysis_id}</dd></div><div><dt>Estado almacenado del caso</dt><dd>{record.analysis_status}</dd></div><div><dt>Registro técnico</dt><dd>{new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'America/Lima' }).format(new Date(record.created_at))} (hora de Perú)</dd></div></dl>
       {processing && <p className="pending-banner">Funcionalidad pendiente de implementación: ejecución y seguimiento del análisis de PLN. Esta pantalla no envía contenido a un modelo ni calcula prioridad o score.</p>}
       {record.source_url && <dl className="record-metadata"><div><dt>URL original</dt><dd data-testid="source-url">{record.source_url}</dd></div><div><dt>Procedencia del texto</dt><dd>{record.text_origin === 'AUTOMATIC' ? 'Recuperado automáticamente' : 'Proporcionado manualmente'}</dd></div><div><dt>Extracción almacenada</dt><dd>{record.extraction_status === 'READY' ? 'Texto recuperado' : 'No se afirma extracción automática'}</dd></div></dl>}
-      <h3>Texto original registrado</h3><pre className="registered-text" data-testid="registered-text">{record.raw_text}</pre>
+      {record.original_filename && <><h3>Adjunto privado</h3><dl className="record-metadata"><div><dt>Nombre original</dt><dd>{record.original_filename}</dd></div><div><dt>Formato validado</dt><dd>{record.mime_type}</dd></div><div><dt>Tamaño</dt><dd>{record.size_bytes?.toLocaleString('es-PE')} bytes</dd></div><div><dt>Estado de extracción</dt><dd>{record.extraction_status}</dd></div></dl><p>{record.extraction_message}</p><button type="button" disabled={downloading} onClick={() => { if (downloading) return; setDownloading(true); setDownloadError(''); void downloadAttachment(record).catch(failure => setDownloadError(failure instanceof Error ? failure.message : 'No se pudo descargar el archivo.')).finally(() => setDownloading(false)) }}>{downloading ? 'Recuperando archivo…' : 'Descargar archivo original'}</button><p className="helper-text">Archivo original privado; no se certifica libre de malware. Revise el texto y los posibles errores de OCR.</p>{downloadError && <p role="alert">{downloadError}</p>}</>}
+      <h3>{record.original_filename ? 'Texto extraído' : 'Texto original registrado'}</h3>{record.original_filename && !record.extracted_text ? <p className="pending-banner">No hay texto utilizable preparado. Se conserva el adjunto; no se ejecutó PLN ni se inventó una interpretación.</p> : <pre className="registered-text" data-testid="registered-text">{record.original_filename ? record.extracted_text : record.raw_text}</pre>}
       <div className="record-actions">{processing ? <Link className="text-link" to={`/contenidos/${record.content_id}`}>Abrir contenido registrado</Link> : <Link className="text-link" to={`/procesamiento?contenido=${record.content_id}`}>Continuar al procesamiento</Link>}<Link className="text-link" to="/nuevo-analisis">Registrar otro contenido</Link></div>
     </section>}
   </section>

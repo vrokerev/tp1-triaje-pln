@@ -1,0 +1,18 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="12.789641">
+<testsuite name="admin.spec.ts" timestamp="2026-11-04T16:13:54.766Z" hostname="admin-desktop" tests="3" failures="0" skipped="0" time="5.423" errors="0">
+<testcase name="HU-04 CA01/02/04 E1: cambio real, auditoría, permisos de sesión y restauración" classname="admin.spec.ts" time="2.463">
+</testcase>
+<testcase name="HU-04 CA03/05 E2: verificador y supervisor reciben rechazo real" classname="admin.spec.ts" time="1.891">
+</testcase>
+<testcase name="HU-04 E3 y protección complementaria del último administrador" classname="admin.spec.ts" time="1.069">
+</testcase>
+</testsuite>
+<testsuite name="admin.spec.ts" timestamp="2026-11-04T16:13:54.766Z" hostname="admin-mobile" tests="3" failures="0" skipped="0" time="5.274" errors="0">
+<testcase name="HU-04 CA01/02/04 E1: cambio real, auditoría, permisos de sesión y restauración" classname="admin.spec.ts" time="2.404">
+</testcase>
+<testcase name="HU-04 CA03/05 E2: verificador y supervisor reciben rechazo real" classname="admin.spec.ts" time="1.878">
+</testcase>
+<testcase name="HU-04 E3 y protección complementaria del último administrador" classname="admin.spec.ts" time="0.992">
+</testcase>
+</testsuite>
+</testsuites>

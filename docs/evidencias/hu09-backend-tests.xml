@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="45" failures="0" errors="0">
+  <testsuite name="HU-09 subset of full backend run" tests="45" failures="0" errors="0">
+    <testcase classname="tests.test_file_content" name="test_real_four_formats_extraction_object_readback_and_postgresql[prueba-texto.pdf-True]" time="1.870" />
+    <testcase classname="tests.test_file_content" name="test_real_four_formats_extraction_object_readback_and_postgresql[prueba-parrafos-tabla.docx-True]" time="1.857" />
+    <testcase classname="tests.test_file_content" name="test_real_four_formats_extraction_object_readback_and_postgresql[prueba-texto.jpg-True]" time="2.190" />
+    <testcase classname="tests.test_file_content" name="test_real_four_formats_extraction_object_readback_and_postgresql[prueba-texto.png-True]" time="2.341" />
+    <testcase classname="tests.test_file_content" name="test_real_four_formats_extraction_object_readback_and_postgresql[prueba-sin-texto.pdf-False]" time="1.687" />
+    <testcase classname="tests.test_file_content" name="test_real_four_formats_extraction_object_readback_and_postgresql[prueba-escaneado.pdf-False]" time="1.725" />
+    <testcase classname="tests.test_file_content" name="test_real_four_formats_extraction_object_readback_and_postgresql[prueba-imagen-sin-texto.png-False]" time="2.163" />
+    <testcase classname="tests.test_file_content" name="test_invalid_empty_signature_corruption_and_mime_rejected[prueba.txt-text-text/plain-415]" time="0.878" />
+    <testcase classname="tests.test_file_content" name="test_invalid_empty_signature_corruption_and_mime_rejected[empty.pdf--application/pdf-422]" time="0.902" />
+    <testcase classname="tests.test_file_content" name="test_invalid_empty_signature_corruption_and_mime_rejected[fake.pdf-PNG invalid-application/pdf-422]" time="1.277" />
+    <testcase classname="tests.test_file_content" name="test_invalid_empty_signature_corruption_and_mime_rejected[broken.pdf-%PDF-1.7\ntruncated-application/pdf-422]" time="1.267" />
+    <testcase classname="tests.test_file_content" name="test_invalid_empty_signature_corruption_and_mime_rejected[broken.docx-PK\x03\x04broken-application/vnd.openxmlformats-officedocument.wordprocessingml.document-422]" time="1.333" />
+    <testcase classname="tests.test_file_content" name="test_invalid_empty_signature_corruption_and_mime_rejected[fake.png-not a png-image/png-422]" time="1.343" />
+    <testcase classname="tests.test_file_content" name="test_invalid_empty_signature_corruption_and_mime_rejected[fake.jpg-not jpeg-image/jpeg-422]" time="1.622" />
+    <testcase classname="tests.test_file_content" name="test_invalid_empty_signature_corruption_and_mime_rejected[wrong.pdf-None-image/png-415]" time="0.903" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[../evil.pdf]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[..\\evil.pdf]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[C:evil.pdf]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[../folder/evil.png]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[\u202eevil.pdf]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[ bad.pdf]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[name6]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[bad\x00.pdf]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_names_reject_traversal_controls_and_size[\ud800.pdf]" time="0.001" />
+    <testcase classname="tests.test_file_content" name="test_unicode_name_extension_uppercase_and_identical_retry" time="1.430" />
+    <testcase classname="tests.test_file_content" name="test_session_role_required[None-401]" time="0.727" />
+    <testcase classname="tests.test_file_content" name="test_session_role_required[ADMIN-403]" time="0.925" />
+    <testcase classname="tests.test_file_content" name="test_session_role_required[SUPERVISOR-403]" time="0.872" />
+    <testcase classname="tests.test_file_content" name="test_owner_origin_required_and_no_storage_for_stranger" time="1.582" />
+    <testcase classname="tests.test_file_content" name="test_configured_size_and_chunked_transport_bound" time="0.919" />
+    <testcase classname="tests.test_file_content" name="test_concurrent_idempotency_real_blob_not_deleted" time="1.448" />
+    <testcase classname="tests.test_file_content" name="test_storage_failure_after_real_upload_compensates_only_own_object" time="1.862" />
+    <testcase classname="tests.test_file_content" name="test_sql_failure_or_lost_commit_ack_never_deletes_valid_blob[False]" time="1.174" />
+    <testcase classname="tests.test_file_content" name="test_sql_failure_or_lost_commit_ack_never_deletes_valid_blob[True]" time="1.167" />
+    <testcase classname="tests.test_file_content" name="test_compensation_cannot_delete_another_nonce" time="0.712" />
+    <testcase classname="tests.test_file_content" name="test_reject_resource_bombs_and_active_content[zip-bomb]" time="0.542" />
+    <testcase classname="tests.test_file_content" name="test_reject_resource_bombs_and_active_content[external]" time="0.412" />
+    <testcase classname="tests.test_file_content" name="test_reject_resource_bombs_and_active_content[macro]" time="0.617" />
+    <testcase classname="tests.test_file_content" name="test_reject_resource_bombs_and_active_content[xml-entity]" time="0.424" />
+    <testcase classname="tests.test_file_content" name="test_reject_resource_bombs_and_active_content[image-dimensions]" time="0.422" />
+    <testcase classname="tests.test_file_content" name="test_reject_resource_bombs_and_active_content[pdf-active]" time="0.414" />
+    <testcase classname="tests.test_file_content" name="test_reject_resource_bombs_and_active_content[pdf-many-pages]" time="0.508" />
+    <testcase classname="tests.test_file_content" name="test_encrypted_pdf_retained_as_failed_not_empty" time="0.424" />
+    <testcase classname="tests.test_file_content" name="test_worker_timeout_is_real_and_bounded" time="0.017" />
+    <testcase classname="tests.test_file_content" name="test_worker_os_memory_limit_is_enforced" time="0.102" />
+  </testsuite>
+</testsuites>

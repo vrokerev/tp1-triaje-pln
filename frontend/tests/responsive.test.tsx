@@ -22,7 +22,7 @@ it('HU-06/07: Nuevo análisis habilita texto y mantiene otras modalidades pendie
   expect(screen.getByLabelText('Contenido textual *')).toBeEnabled()
   expect(screen.getByRole('tab', { name: 'Texto' })).toHaveAttribute('aria-selected', 'true')
   expect(screen.getByRole('tab', { name: 'Enlace' })).toBeEnabled()
-  expect(screen.getByRole('tab', { name: 'Archivo / imagen (pendiente)' })).toBeDisabled()
+  expect(screen.getByRole('tab', { name: 'Archivo / imagen' })).toBeEnabled()
   expect(screen.getByRole('button', { name: 'Registrar contenido' })).toBeEnabled()
 })
 

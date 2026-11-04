@@ -43,3 +43,7 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
 uvicorn==0.54.0
+pypdf==6.21.4
+Pillow==13.0.0
+python-multipart==0.0.33
+defusedxml==0.7.1

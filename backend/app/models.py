@@ -57,6 +57,9 @@ class Content(Identity, Base):
         CheckConstraint("content_type IN ('TEXT','URL','FILE','IMAGE')", name="type_domain"),
         CheckConstraint("size_bytes IS NULL OR size_bytes >= 0", name="nonnegative_size"),
         CheckConstraint(
+            "file_sha256 IS NULL OR file_sha256 ~ '^[0-9a-f]{64}$'", name="file_hash_domain"
+        ),
+        CheckConstraint(
             "content_type <> 'TEXT' OR (raw_text IS NOT NULL AND length(btrim(raw_text)) > 0)",
             name="text_not_empty",
         ),
@@ -87,6 +90,8 @@ class Content(Identity, Base):
     mime_type: Mapped[str | None] = mapped_column(String(120))
     original_filename: Mapped[str | None] = mapped_column(String(255))
     size_bytes: Mapped[int | None] = mapped_column(Integer)
+    file_sha256: Mapped[str | None] = mapped_column(String(64))
+    extraction_message: Mapped[str | None] = mapped_column(String(240))
     extraction_status: Mapped[str] = mapped_column(String(20), server_default="NOT_REQUESTED")
     # Precisión del campo context del gráfico: cuatro valores opcionales independientes.
     context_origin: Mapped[str | None] = mapped_column(Text)

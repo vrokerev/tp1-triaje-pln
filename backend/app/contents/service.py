@@ -13,12 +13,19 @@ def record_data(content: Content, analysis: Analysis):
         content_id=content.id,
         analysis_id=analysis.id,
         created_by=content.created_by,
-        raw_text=content.raw_text,
+        raw_text=content.raw_text or "",
         created_at=content.created_at,
         analysis_status=analysis.request_status,
         source_url=content.source_url,
         text_origin=content.text_origin,
         extraction_status=content.extraction_status,
+        content_type=content.content_type,
+        extracted_text=content.extracted_text,
+        extraction_message=content.extraction_message,
+        original_filename=content.original_filename,
+        mime_type=content.mime_type,
+        size_bytes=content.size_bytes,
+        file_sha256=content.file_sha256,
     )
 
 
@@ -117,7 +124,7 @@ def get_content(session: Session, user_id: UUID, content_id: UUID):
         .where(
             Content.id == content_id,
             Content.created_by == user_id,
-            Content.content_type.in_(["TEXT", "URL"]),
+            Content.content_type.in_(["TEXT", "URL", "FILE", "IMAGE"]),
             Analysis.requested_by == user_id,
         )
     ).first()
