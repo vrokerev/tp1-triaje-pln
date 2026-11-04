@@ -1,0 +1,74 @@
+[
+  {
+    "path": "Contexto/Acta Conformidad Objetivo 2 Meneses Elias.docx",
+    "sha256": "66d5473694d2e7e20162f5b0a1fd7021235a2079dd634374276598178e5f8bb4"
+  },
+  {
+    "path": "Contexto/Acta_reunion_1_asesor.pdf",
+    "sha256": "9048e8dd88a2a5deb38473bff5d32dc7efe0e33a06009cf4732b4595a70ed828"
+  },
+  {
+    "path": "Contexto/Acta_reunion_2_asesor.pdf",
+    "sha256": "5bcf0907f829994a0359b3de85b88be2825965933caa6a96871a72ceee51900d"
+  },
+  {
+    "path": "Contexto/Acta_reunion_3_asesor.pdf",
+    "sha256": "6645ed3374667a9dcbd1b31594fd2974924089f9d4e649821cccdbf5e4307ae3"
+  },
+  {
+    "path": "Contexto/Acta_reunion_4_asesor.pdf",
+    "sha256": "d03051e567eab12ea4e58e8b03be520b457a3c145111402751bd8dbb65e2bba4"
+  },
+  {
+    "path": "Contexto/Capstone_Meneses_Elias.docx",
+    "sha256": "dc3e6bca986447f7401ca3aa1776fb136eaacf322bff6b278f904db63a465379"
+  },
+  {
+    "path": "Contexto/conformidad-prueba.jpg",
+    "sha256": "273d43d610eda80cc62e3d12c447a92d9ed12a59e2955e6c954160b1e54b0ca7"
+  },
+  {
+    "path": "Contexto/HU_TP1_30_Historias_Usuario.docx",
+    "sha256": "bc2f21ecb40bf7b504951ea8dc317603f95ccce7b09345d11b96c342149067e7"
+  },
+  {
+    "path": "Contexto/Memoria_Meneses_Elias.docx",
+    "sha256": "3af0911f559998cccecbe7030299c13fba4f0ca3afbd5d6d2424b9d49aabe325"
+  },
+  {
+    "path": "Contexto/Project-Charter.docx",
+    "sha256": "33694e75d0f8b1e27d73844ca97272d2543e1a600a0a13b549b88006947eb33e"
+  },
+  {
+    "path": "Contexto/images/01_c4_contexto.png",
+    "sha256": "7cbe29969c992a6b00f4b734d4a25c74a82a68bd1774a8ddff17d2a88df704a9"
+  },
+  {
+    "path": "Contexto/images/02_arquitectura_logica.png",
+    "sha256": "35c52873798d6a8bbb75999adc9c8d1ee7b2be269d2b0f158b5321c479d6fd01"
+  },
+  {
+    "path": "Contexto/images/03_arquitectura_fisica.png",
+    "sha256": "38feeae2d387ddff80c1da19dbea6aa8370e6ea22a8b6faa392abdb1b0bbb5c0"
+  },
+  {
+    "path": "Contexto/images/04_componentes.png",
+    "sha256": "8b60edf8a484826fbf907b3184304c9b97cedbd7a6832c70abc96142a2407892"
+  },
+  {
+    "path": "Contexto/images/05_modelo_logico_datos.png",
+    "sha256": "b852d88f8651ca9d302edf2a749e757325baf44529c6dea4f1ce1bc481a03fc9"
+  },
+  {
+    "path": "Contexto/images/06_bpmn_final.png",
+    "sha256": "fca20a3138784673399f5f04321308994621a1f7f97ebca4ddc15a27a9e0a818"
+  },
+  {
+    "path": "Contexto/images/06_bpmn.png",
+    "sha256": "6343231e6f1ac909786c550c5cdaa10e50e7fb3178426b9d79ae5ebf3e9d5aae"
+  },
+  {
+    "path": "Contexto/images/07_casos_uso.png",
+    "sha256": "a94e6a10240fb0d8812d53fcba37f738578638d6f1d5499af4f9d978e92ec603"
+  }
+]

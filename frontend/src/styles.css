@@ -1,0 +1,170 @@
+:root {
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color:#173b35;
+  background:#f4f6f2;
+  font-synthesis:none;
+  text-rendering:optimizeLegibility
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0
+}
+main {
+  max-width:1120px;
+  margin:auto;
+  padding:42px 44px 28px
+}
+header {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  font-size:15px;
+  font-weight:750;
+  letter-spacing:.06em
+}
+small {
+  display:block;
+  font-weight:400;
+  font-size:12px;
+  letter-spacing:0;
+  color:#63736c;
+  margin-top:5px
+}
+.mark {
+  display:grid;
+  place-items:center;
+  background:#173f36;
+  color:#fff;
+  width:43px;
+  height:43px;
+  border-radius:11px;
+  font-family:Georgia,serif;
+  font-size:25px
+}
+.intro {
+  padding:72px 0 42px;
+  max-width:780px
+}
+.eyebrow {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:#657e69
+}
+h1 {
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:54px;
+  letter-spacing:-.04em;
+  line-height:1.12;
+  margin:22px 0
+}
+p {
+  line-height:1.7;
+  font-size:15px
+}
+.intro>p:last-child {
+  color:#576d62;
+  max-width:590px
+}
+.connection {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:28px;
+  background:white;
+  border:1px solid #dce4db;
+  border-radius:16px;
+  box-shadow:0 8px 30px #214d3510
+}
+.status-icon {
+  background:#edf2e8;
+  color:#3a6651;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  font-size:25px
+}
+.offline .status-icon,.api-only .status-icon {
+  background:#fff1dc;
+  color:#79541a
+}
+h2 {
+  font-size:17px;
+  margin:0 0 8px
+}
+.connection p {
+  margin:0;
+  color:#63716b;
+  font-size:14px
+}
+.connection button {
+  margin-left:auto;
+  flex-shrink:0;
+  background:#173f36;
+  color:white;
+  border:none;
+  padding:13px 18px;
+  border-radius:8px;
+  font:inherit;
+  font-size:13px;
+  cursor:pointer
+}
+button:disabled {
+  opacity:.55;
+  cursor:wait
+}
+button:focus-visible {
+  outline:3px solid #87b090;
+  outline-offset:4px
+}
+.scope {
+  border-top:1px solid #dbe3d8;
+  margin-top:42px;
+  padding-top:26px
+}
+.scope p {
+  max-width:760px;
+  margin:10px 0
+}
+.muted {
+  color:#6d7b72
+}
+footer {
+  color:#7b897e;
+  font-size:11px;
+  margin-top:56px
+}
+@media(max-width:640px) {
+  main {
+    padding:26px 22px
+  }
+  h1 {
+    font-size:37px
+  }
+  .intro {
+    padding:48px 0 26px
+  }
+  .connection {
+    align-items:flex-start;
+    flex-wrap:wrap;
+    padding:22px;
+    gap:14px
+  }
+  .connection>div:nth-child(2) {
+    flex:1;
+    min-width:180px
+  }
+  .connection button {
+    margin-left:0;
+    width:100%
+  }
+  footer {
+    line-height:1.6
+  }
+}

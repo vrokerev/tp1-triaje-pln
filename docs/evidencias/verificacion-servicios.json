@@ -1,0 +1,116 @@
+{
+  "verified_at": "2026-11-03T21:12:50.158218-05:00",
+  "scope": [
+    "HU-01",
+    "HU-02"
+  ],
+  "python": "3.12.4",
+  "node": "v24.22.1",
+  "backend_packages": {
+    "fastapi": "0.162.0",
+    "uvicorn": "0.54.0",
+    "SQLAlchemy": "2.1.8",
+    "alembic": "1.20.1",
+    "psycopg": "3.3.7",
+    "pydantic": "2.14.2",
+    "pydantic-settings": "2.16.2",
+    "pytest": "9.2.0",
+    "azure-storage-blob": "12.31.1"
+  },
+  "frontend_packages": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.5",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "@playwright/test": "1.56.1"
+  },
+  "postgresql": {
+    "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "revision": "0001_initial_schema",
+    "select_one": 1,
+    "tables": {
+      "analyses": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 3,
+        "checks": 7
+      },
+      "analysis_assignments": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 3,
+        "checks": 1
+      },
+      "audit_logs": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 1,
+        "checks": 2
+      },
+      "contents": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 1,
+        "checks": 6
+      },
+      "feedback_responses": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 2,
+        "checks": 1
+      },
+      "feedbacks": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 2,
+        "checks": 6
+      },
+      "risk_indicators": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 1,
+        "checks": 3
+      },
+      "users": {
+        "primary_key": [
+          "id"
+        ],
+        "foreign_keys": 1,
+        "checks": 4
+      }
+    }
+  },
+  "endpoints": {
+    "http://127.0.0.1:18080/health": {
+      "http_status": 200,
+      "body": {
+        "status": "ok",
+        "service": "tp1-api",
+        "version": "0.1.0"
+      }
+    },
+    "http://127.0.0.1:18080/health/ready": {
+      "http_status": 200,
+      "body": {
+        "status": "ready",
+        "database": "connected",
+        "schema": "current"
+      }
+    },
+    "http://127.0.0.1:5173": {
+      "http_status": 200,
+      "contains_react_entry": true
+    }
+  },
+  "contexto_files_verified": 18,
+  "contexto_unchanged": true,
+  "test_data_policy": "Integración con datos controlados en esquemas/objetos efímeros reales; no datos periodísticos ni persistencia simulada."
+}
