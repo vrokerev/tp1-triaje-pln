@@ -2,16 +2,35 @@ from urllib.parse import quote
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile
+from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.auth.router import check_origin, db_session
+from app.contents.context import ContentContextInput
 from app.contents.files import owned_file, register_file
 from app.contents.router import require_verifier
 from app.contents.schemas import RegistrationResult
 from app.models import User
 
 router = APIRouter(prefix="/api/v1/contents", tags=["HU-09"])
+
+
+def file_context(
+    context_json: str | None = Form(default=None, max_length=50000),
+):
+    try:
+        # Multipart browsers canonicalize bare text newlines to CRLF. JSON escapes
+        # preserve the exact four values; storage still uses independent SQL columns.
+        return (
+            ContentContextInput.model_validate_json(context_json)
+            if context_json is not None
+            else ContentContextInput()
+        )
+    except ValidationError:
+        raise HTTPException(
+            422, "Revise los campos de contexto, sus límites y caracteres válidos."
+        ) from None
 
 
 @router.get("/file-options")
@@ -36,6 +55,7 @@ def create_file(
     idempotency_key: UUID = Form(...),
     user: User = Depends(require_verifier),
     session: Session = Depends(db_session),
+    context: ContentContextInput = Depends(file_context),
 ):
     data = bytearray()
     try:
@@ -51,6 +71,7 @@ def create_file(
             file.filename,
             file.content_type,
             bytes(data),
+            context=context.model_dump(),
         )
         response.status_code = 200 if result["replayed"] else 201
         return result

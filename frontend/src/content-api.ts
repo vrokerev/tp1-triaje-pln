@@ -1,6 +1,7 @@
 import { ApiError, authRequest } from './auth-api'
+import type { ContextPayload } from './ContentContextFields'
 
-export interface ContentRecord {
+export interface ContentRecord extends Partial<ContextPayload> {
   content_id: string; analysis_id: string; created_by: string; raw_text: string;
   created_at: string; analysis_status: string
   source_url?: string | null; text_origin?: 'MANUAL' | 'AUTOMATIC' | null; extraction_status?: string

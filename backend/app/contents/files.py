@@ -12,6 +12,7 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.contents.context import context_matches, context_values
 from app.contents.file_limits import inspect_file
 from app.contents.service import find_request, record_data
 from app.models import Analysis, Content, User
@@ -68,7 +69,8 @@ def compensate(engine, store, reference, nonce, key):
     return True
 
 
-def register_file(session, store, user_id, key, name, declared_mime, data):
+def register_file(session, store, user_id, key, name, declared_mime, data, context=None):
+    context = context_values(context)
     name, extension = filename(name)
     if declared_mime and declared_mime.lower() not in {
         MIMES[extension],
@@ -97,6 +99,7 @@ def register_file(session, store, user_id, key, name, declared_mime, data):
             or content.file_sha256 != digest
             or content.original_filename != name
             or content.mime_type != MIMES[extension]
+            or not context_matches(content, context)
         ):
             raise HTTPException(
                 409, "La clave no coincide con el archivo registrado. Inicie otro registro."
@@ -111,6 +114,7 @@ def register_file(session, store, user_id, key, name, declared_mime, data):
     try:
         store.upload(reference, data, result["mime_type"], digest, nonce, lock_key)
         content = Content(
+            **context,
             id=content_id,
             created_by=user_id,
             content_type="IMAGE" if extension in {".jpg", ".jpeg", ".png"} else "FILE",

@@ -40,7 +40,7 @@ Pruebas/herramientas nuevas: `frontend/tests/responsive.test.tsx`, `tests/e2e/re
 |---|---|---|
 | Inicio / login | Formulario accesible, validación y autenticación PostgreSQL, sesión y logout; Inicio autenticado y accesos de navegación | No se simulan nuevas operaciones |
 | Bandeja | Layout, encabezado, navegación y estructura de columnas adaptable | Consulta de análisis, búsqueda, filtros, orden y contadores |
-| Nuevo análisis | HU-07/08/09: Texto, Enlace y Archivo/imagen funcionales localmente, extracción segura/OCR, almacenamiento Azurite, registro/caso pendiente, consulta/descarga privada y recarga | Contexto adicional y ejecución de PLN siguen pendientes; Azure cloud HU-09 CA02 pendiente |
+| Nuevo análisis | HU-07/08/09: Texto, Enlace y Archivo/imagen funcionales localmente, extracción segura/OCR, almacenamiento Azurite, registro/caso pendiente con contexto opcional HU-10, consulta/descarga privada y recarga | Ejecución de PLN y acciones de historias posteriores pendientes; Azure cloud HU-09 CA02 pendiente |
 | Procesamiento | Panel de estado vacío explícito; navegación | Seguimiento real; no hay spinner/progreso ni transición automática ficticios |
 | Resultado | Panel vacío de recomendación/evidencia | PLN, prioridad, score, explicación, indicadores y decisiones editoriales |
 | Historial | Panel y estructura prevista de columnas | Consulta de versiones/eventos de un análisis real |
@@ -222,3 +222,6 @@ El repositorio permanece local. El commit de esta entrega identifica HU-06 como 
 
 
 **Actualización HU-09:** PDF/DOCX/JPG/PNG, extracción real/OCR Windows, carga Azurite, confirmación, detalle y descarga autenticada verificados en 360/390/768/1280/1440 px. CA02 de HU-06 se amplía a estos formularios; HU-06 sigue **PARCIAL** por Bandeja/Historial y acciones futuras. HU-09 es **PARCIAL** por el almacenamiento Azure cloud no verificado. Véase [ENTREGA_HU09.md](ENTREGA_HU09.md).
+
+
+**Actualización HU-10:** los tres formularios incorporan Origen, Autor, Canal y Motivo opcionales, persistidos y consultables/recargables en el detalle. Las acciones reales se verificaron en cinco anchos y con teclado. HU-06 sigue **PARCIAL** por Bandeja/Historial y vistas posteriores; HU-09 sigue **PARCIAL** por Azure cloud. Véase [ENTREGA_HU10.md](ENTREGA_HU10.md).

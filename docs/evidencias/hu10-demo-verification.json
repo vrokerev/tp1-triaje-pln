@@ -1,0 +1,90 @@
+{
+  "verified_at": "2026-11-04T18:36:32.329298+00:00",
+  "scope": "main local application; five fictional idempotent HU-10 cases",
+  "records": [
+    {
+      "fixture": "texto-completo",
+      "content_id": "6be9d6e8-1135-451c-9e30-19a393953ce2",
+      "analysis_id": "678f95c8-d98e-4936-a05a-f8fa3be8d03b",
+      "context_columns_verified": [
+        "context_origin",
+        "context_author",
+        "context_channel",
+        "context_reason"
+      ],
+      "empty_columns": [],
+      "real_pg": true,
+      "real_azurite_download_verified": false,
+      "detail_url": "http://127.0.0.1:5173/contenidos/6be9d6e8-1135-451c-9e30-19a393953ce2"
+    },
+    {
+      "fixture": "enlace-manual",
+      "content_id": "9a8e6ba1-d950-441c-837e-ee3fa4e413b2",
+      "analysis_id": "3f6012b5-3256-45b4-8d2d-101593301e20",
+      "context_columns_verified": [
+        "context_origin",
+        "context_author",
+        "context_channel",
+        "context_reason"
+      ],
+      "empty_columns": [],
+      "real_pg": true,
+      "real_azurite_download_verified": false,
+      "detail_url": "http://127.0.0.1:5173/contenidos/9a8e6ba1-d950-441c-837e-ee3fa4e413b2"
+    },
+    {
+      "fixture": "archivo-pdf",
+      "content_id": "78141408-d9ae-4ccb-bbc7-767473c129c3",
+      "analysis_id": "784efa56-6296-48d7-85f7-9069e7df60be",
+      "context_columns_verified": [
+        "context_origin",
+        "context_author",
+        "context_channel",
+        "context_reason"
+      ],
+      "empty_columns": [],
+      "real_pg": true,
+      "real_azurite_download_verified": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/78141408-d9ae-4ccb-bbc7-767473c129c3"
+    },
+    {
+      "fixture": "texto-opcional",
+      "content_id": "3c1b0034-6b85-4b25-b302-bd32b6e58900",
+      "analysis_id": "28fd4d19-46dd-4a7c-93ed-71a525d80745",
+      "context_columns_verified": [
+        "context_origin",
+        "context_author",
+        "context_channel",
+        "context_reason"
+      ],
+      "empty_columns": [
+        "context_origin",
+        "context_author",
+        "context_channel",
+        "context_reason"
+      ],
+      "real_pg": true,
+      "real_azurite_download_verified": false,
+      "detail_url": "http://127.0.0.1:5173/contenidos/3c1b0034-6b85-4b25-b302-bd32b6e58900"
+    },
+    {
+      "fixture": "texto-parcial",
+      "content_id": "37a0f814-380d-4926-b14c-ef0d698be9fb",
+      "analysis_id": "2fa460de-328b-4ddf-a874-989ff0e77ca6",
+      "context_columns_verified": [
+        "context_origin",
+        "context_author",
+        "context_channel",
+        "context_reason"
+      ],
+      "empty_columns": [
+        "context_author",
+        "context_channel"
+      ],
+      "real_pg": true,
+      "real_azurite_download_verified": false,
+      "detail_url": "http://127.0.0.1:5173/contenidos/37a0f814-380d-4926-b14c-ef0d698be9fb"
+    }
+  ],
+  "azure_cloud_verified": false
+}

@@ -93,7 +93,7 @@ package = json.loads((root / "frontend/package-lock.json").read_text(encoding="u
 node = root / ".tools/node-v24.22.1-win-x64/node.exe"
 result = {
     "verified_at": datetime.now(ZoneInfo("America/Bogota")).isoformat(),
-    "scope": ["HU-01", "HU-02", "HU-03", "HU-04", "HU-05", "HU-06", "HU-07", "HU-08", "HU-09"],
+    "scope": ["HU-01", "HU-02", "HU-03", "HU-04", "HU-05", "HU-06", "HU-07", "HU-08", "HU-09", "HU-10"],
     "hu06_status": "partial: visual shell implemented; future business scenarios pending",
     "python": platform.python_version(),
     "node": subprocess.check_output([str(node), "--version"], text=True).strip(),

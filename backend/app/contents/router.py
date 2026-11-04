@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.auth.router import check_origin, current_user, db_session
+from app.contents.context import CONTEXT_LIMITS
 from app.contents.schemas import (
     ContentRecord,
     ExtractionResult,
@@ -60,6 +61,7 @@ def create_url(
             lambda: request.app.state.extraction_receipts.verify(
                 data.extraction_receipt, user.id, data.source_url, data.raw_text
             ),
+            context=data.model_dump(include=set(CONTEXT_LIMITS)),
         )
         response.status_code = 200 if result["replayed"] else 201
         return result
@@ -84,7 +86,13 @@ def create_text(
     session: Session = Depends(db_session),
 ):
     try:
-        result = register_text(session, user.id, data.idempotency_key, data.raw_text)
+        result = register_text(
+            session,
+            user.id,
+            data.idempotency_key,
+            data.raw_text,
+            context=data.model_dump(include=set(CONTEXT_LIMITS)),
+        )
         response.status_code = 200 if result["replayed"] else 201
         return result
     except SQLAlchemyError:

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="70" failures="0" errors="0">
+  <testsuite name="HU-10 subset of full backend run" tests="70" failures="0" errors="0">
+    <testcase classname="tests.test_content_context" name="test_context_unicode_boundaries_preserve_significant_data[context_origin-1000]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_unicode_boundaries_preserve_significant_data[context_author-300]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_unicode_boundaries_preserve_significant_data[context_channel-300]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_unicode_boundaries_preserve_significant_data[context_reason-2000]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[15-context_origin]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[15-context_author]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[15-context_channel]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[15-context_reason]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[True-context_origin]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[True-context_author]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[True-context_channel]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[True-context_reason]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[value2-context_origin]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[value2-context_author]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[value2-context_channel]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[value2-context_reason]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[value3-context_origin]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[value3-context_author]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[value3-context_channel]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[value3-context_reason]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[nul\x00-context_origin]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[nul\x00-context_author]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[nul\x00-context_channel]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[nul\x00-context_reason]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[\ud800-context_origin]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[\ud800-context_author]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[\ud800-context_channel]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_context_rejects_invalid_types_nulls_and_unicode[\ud800-context_reason]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_optional_empty_context_is_null_without_inference[None]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_optional_empty_context_is_null_without_inference[]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_optional_empty_context_is_null_without_inference[ \t\r\n]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_optional_empty_context_is_null_without_inference[\xa0\x85\x1c\u3000]" time="0.001" />
+    <testcase classname="tests.test_content_context" name="test_text_context_commits_relations_and_new_connection_read[full]" time="0.872" />
+    <testcase classname="tests.test_content_context" name="test_text_context_commits_relations_and_new_connection_read[partial]" time="0.844" />
+    <testcase classname="tests.test_content_context" name="test_text_context_commits_relations_and_new_connection_read[omitted]" time="0.869" />
+    <testcase classname="tests.test_content_context" name="test_url_context_is_independent_of_source_and_automatic_receipt[False]" time="0.906" />
+    <testcase classname="tests.test_content_context" name="test_url_context_is_independent_of_source_and_automatic_receipt[True]" time="0.898" />
+    <testcase classname="tests.test_content_context" name="test_file_context_real_blob_integrity_and_extraction_preserved[prueba-texto.pdf]" time="1.301" />
+    <testcase classname="tests.test_content_context" name="test_file_context_real_blob_integrity_and_extraction_preserved[prueba-parrafos-tabla.docx]" time="1.468" />
+    <testcase classname="tests.test_content_context" name="test_file_context_real_blob_integrity_and_extraction_preserved[prueba-texto.jpg]" time="1.772" />
+    <testcase classname="tests.test_content_context" name="test_file_context_real_blob_integrity_and_extraction_preserved[prueba-texto.png]" time="1.723" />
+    <testcase classname="tests.test_content_context" name="test_file_context_real_blob_integrity_and_extraction_preserved[prueba-sin-texto.pdf]" time="1.292" />
+    <testcase classname="tests.test_content_context" name="test_idempotency_context_incompatible_and_intentional_new_record[text]" time="0.878" />
+    <testcase classname="tests.test_content_context" name="test_idempotency_context_incompatible_and_intentional_new_record[url]" time="0.900" />
+    <testcase classname="tests.test_content_context" name="test_idempotency_context_incompatible_and_intentional_new_record[file]" time="1.714" />
+    <testcase classname="tests.test_content_context" name="test_legacy_omission_and_empty_context_remain_idempotent[text]" time="0.952" />
+    <testcase classname="tests.test_content_context" name="test_legacy_omission_and_empty_context_remain_idempotent[url]" time="0.892" />
+    <testcase classname="tests.test_content_context" name="test_legacy_omission_and_empty_context_remain_idempotent[file]" time="1.335" />
+    <testcase classname="tests.test_content_context" name="test_context_concurrent_retries_do_not_overwrite[False-text]" time="0.873" />
+    <testcase classname="tests.test_content_context" name="test_context_concurrent_retries_do_not_overwrite[False-url]" time="0.840" />
+    <testcase classname="tests.test_content_context" name="test_context_concurrent_retries_do_not_overwrite[False-file]" time="1.266" />
+    <testcase classname="tests.test_content_context" name="test_context_concurrent_retries_do_not_overwrite[True-text]" time="0.887" />
+    <testcase classname="tests.test_content_context" name="test_context_concurrent_retries_do_not_overwrite[True-url]" time="0.856" />
+    <testcase classname="tests.test_content_context" name="test_context_concurrent_retries_do_not_overwrite[True-file]" time="1.270" />
+    <testcase classname="tests.test_content_context" name="test_context_sql_failure_rolls_back_and_preserves_prior_valid_objects[text]" time="0.950" />
+    <testcase classname="tests.test_content_context" name="test_context_sql_failure_rolls_back_and_preserves_prior_valid_objects[url]" time="0.882" />
+    <testcase classname="tests.test_content_context" name="test_context_sql_failure_rolls_back_and_preserves_prior_valid_objects[file]" time="1.695" />
+    <testcase classname="tests.test_content_context" name="test_context_requires_session_and_verifier_role[None-401]" time="0.647" />
+    <testcase classname="tests.test_content_context" name="test_context_requires_session_and_verifier_role[ADMIN-403]" time="0.830" />
+    <testcase classname="tests.test_content_context" name="test_context_requires_session_and_verifier_role[SUPERVISOR-403]" time="0.821" />
+    <testcase classname="tests.test_content_context" name="test_context_idor_and_author_cannot_change_owner_or_supervision" time="0.992" />
+    <testcase classname="tests.test_content_context" name="test_context_api_rejects_large_null_and_malformed_values_before_storage[text]" time="0.877" />
+    <testcase classname="tests.test_content_context" name="test_context_api_rejects_large_null_and_malformed_values_before_storage[url]" time="0.943" />
+    <testcase classname="tests.test_content_context" name="test_context_api_rejects_large_null_and_malformed_values_before_storage[file]" time="0.869" />
+    <testcase classname="tests.test_content_context" name="test_file_context_json_malformed_or_extra_fields_rejected[{invalid]" time="0.814" />
+    <testcase classname="tests.test_content_context" name="test_file_context_json_malformed_or_extra_fields_rejected[[]]" time="0.907" />
+    <testcase classname="tests.test_content_context" name="test_file_context_json_malformed_or_extra_fields_rejected[null]" time="0.811" />
+    <testcase classname="tests.test_content_context" name="test_file_context_json_malformed_or_extra_fields_rejected[{&quot;context_origin&quot;:15}]" time="0.833" />
+    <testcase classname="tests.test_content_context" name="test_file_context_json_malformed_or_extra_fields_rejected[{&quot;created_by&quot;:&quot;untrusted&quot;}]" time="0.826" />
+    <testcase classname="tests.test_content_context" name="test_file_context_max_escaped_unicode_and_exact_linebreaks" time="2.347" />
+  </testsuite>
+</testsuites>

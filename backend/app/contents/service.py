@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.contents.context import CONTEXT_LIMITS, context_matches, context_values
 from app.models import Analysis, Content, User
 
 
@@ -26,6 +27,7 @@ def record_data(content: Content, analysis: Analysis):
         mime_type=content.mime_type,
         size_bytes=content.size_bytes,
         file_sha256=content.file_sha256,
+        **{field: getattr(content, field) for field in CONTEXT_LIMITS},
     )
 
 
@@ -37,7 +39,7 @@ def find_request(session: Session, key: UUID):
     ).first()
 
 
-def replay(row, user_id: UUID, raw_text: str, source_url=None, text_origin=None):
+def replay(row, user_id: UUID, raw_text: str, source_url=None, text_origin=None, context=None):
     content, analysis = row
     if (
         content.created_by != user_id
@@ -46,6 +48,7 @@ def replay(row, user_id: UUID, raw_text: str, source_url=None, text_origin=None)
         or content.raw_text != raw_text
         or content.source_url != source_url
         or (source_url is not None and content.text_origin != text_origin)
+        or not context_matches(content, context_values(context))
     ):
         raise HTTPException(
             409, "La solicitud no coincide con un registro disponible. Inicie un nuevo registro."
@@ -61,7 +64,9 @@ def register_text(
     source_url=None,
     text_origin=None,
     validate_automatic=None,
+    context=None,
 ):
+    context = context_values(context)
     # FOR SHARE impide que cambie el rol del creador durante la escritura.
     user = session.scalar(
         select(User)
@@ -73,7 +78,7 @@ def register_text(
         raise HTTPException(403, "Solo un Verificador activo puede registrar contenido")
     existing = find_request(session, key)
     if existing:
-        return replay(existing, user.id, raw_text, source_url, text_origin)
+        return replay(existing, user.id, raw_text, source_url, text_origin, context)
     if source_url is not None and text_origin == "AUTOMATIC":
         if validate_automatic is None or not validate_automatic():
             raise HTTPException(
@@ -82,6 +87,7 @@ def register_text(
     try:
         automatic = source_url is not None and text_origin == "AUTOMATIC"
         content = Content(
+            **context,
             created_by=user.id,
             content_type="URL" if source_url is not None else "TEXT",
             raw_text=raw_text,
@@ -113,7 +119,7 @@ def register_text(
         session.rollback()
         existing = find_request(session, key)
         if existing:
-            return replay(existing, user_id, raw_text, source_url, text_origin)
+            return replay(existing, user_id, raw_text, source_url, text_origin, context)
         raise
 
 

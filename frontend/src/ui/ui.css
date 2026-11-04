@@ -78,6 +78,13 @@
 .text-registration-form .helper-text { margin: 0; }
 .text-registration-form textarea { width: 100%; min-width: 0; min-height: 230px; resize: vertical; border: 1px solid #c9d5e6; border-radius: 8px; padding: 16px; font: inherit; font-size: 16px; line-height: 1.65; color: #172235; background: #fff; }
 .text-registration-form button { justify-self: end; }
+.content-context { border: 1px solid #dce4ef; border-radius: 8px; margin: 12px 0; padding: 18px; min-width: 0; }
+.content-context legend { font-weight: 650; padding: 0 6px; }
+.content-context > .helper-text { margin-bottom: 16px; }
+.context-field { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.content-context textarea { min-height: 58px; padding: 10px 12px; }
+.content-context .context-reason textarea { min-height: 120px; }
+.context-metadata dd { white-space: pre-wrap; }
 .record-metadata { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin: 22px 0; }
 .record-metadata dt { font-size: 12px; color: #52647c; }
 .record-metadata dd { margin: 5px 0 0; overflow-wrap: anywhere; font-size: 13px; }

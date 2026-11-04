@@ -302,3 +302,23 @@ Actualizar dependencias del proyecto y aplicar la migración aditiva antes de in
 Límite por defecto 10 MiB (`FILE_MAX_BYTES`); contenedor privado `BLOB_CONTAINER=tp1-uploads`. Local usa la conexión Azurite privada existente. Azure usa `BLOB_CONNECTION_STRING` privado/HTTPS; no colocar cadenas reales en Git. El binario no se guarda en PostgreSQL. PDF escaneado informa ausencia de texto seleccionable; no se hace OCR PDF. El OCR de imagen depende del motor instalado en Windows; en otro host se informa FAILED y hay que validar otro adaptador antes de prometer extracción.
 
 [Entrega HU-09 con matriz y guion](docs/ENTREGA_HU09.md), [material ficticio listo](docs/material-prueba/hu09/README.md), [evidencias](docs/evidencias/hu09-verificacion.json). Verificación: 357 pruebas aprobadas (221 backend, 60 frontend, 76 Chromium). Las cuatro cuentas conservan sus claves/roles/relaciones. La comprobación de demostración crea únicamente seis casos ficticios idempotentes; sus enlaces privados aparecen en el JSON. Los originales de Contexto y las evidencias anteriores se conservan. No se publica el repositorio.
+
+
+## HU-10 contexto del contenido
+
+**HU-10 COMPLETA.** Nuevo análisis permite Origen, Autor, Canal y Motivo de revisión opcionales en Texto, Enlace y Archivo/imagen. Los datos se guardan en cuatro columnas existentes de Content, ligados al caso PENDING, y se recuperan en Información de contexto. Los campos ausentes muestran No especificado. Límites: 1000/300/300/2000 caracteres Unicode. No hay nueva migración ni dependencia: Alembic permanece en `0004_file_metadata`.
+
+La idempotencia compara también el contexto: 200 para solicitud equivalente, 409 si la misma clave confirmada tiene otros valores, sin sobrescribir datos ni borrar un blob válido. Archivo utiliza `context_json` dentro del multipart para conservar saltos de línea; el almacenamiento sigue en cuatro columnas independientes, sin modificar el binario/hash. URL y procedencia automática/manual permanecen independientes del origen declarado. No se interpreta contexto mediante IA.
+
+```powershell
+# Con la aplicación principal en 5173/18080, PostgreSQL y Azurite activos
+.\.venv\Scripts\python.exe scripts/verify-hu10-demo.py
+# Suite nueva aislada; secuencial con los otros runners
+.\.venv\Scripts\python.exe scripts/run-auth-e2e.py --context
+.\.venv\Scripts\python.exe scripts/verify-hu10-preservation.py
+.\.venv\Scripts\python.exe scripts/verify-hu10-delivery.py
+```
+
+[Entrega completa y guion](docs/ENTREGA_HU10.md), [evidencias](docs/evidencias/hu10-verificacion.json). Verificación vigente: **456 pruebas** (291 backend, 74 frontend, 91 Chromium), incluyendo las anteriores. La preparación crea cinco casos ficticios idempotentes, reutiliza el PDF HU-09 y verifica SQL/Azurite; no modifica cuentas, contraseñas, jerarquías ni contenidos históricos. No se regeneran archivos de muestra.
+
+**HU-06 y HU-09 siguen PARCIALES** por sus pendientes anteriores; Azure cloud no fue verificado. No se implementa HU-11. Las entregas anteriores conservan resultados históricos y los originales regenerados están en `docs/evidencias/baseline-hu09/`. Use la aplicación principal para HU-10; la demo histórica HU-08 conserva su proceso anterior y no se usa para esta entrega. Git no incluye secretos ni se publica el repositorio.

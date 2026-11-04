@@ -4,10 +4,12 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.contents.context import ContentContextInput
+
 MAX_TEXT_CHARACTERS = 100_000
 
 
-class TextInput(BaseModel):
+class TextInput(ContentContextInput):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
     raw_text: str = Field(strict=True, min_length=1, max_length=MAX_TEXT_CHARACTERS)
     idempotency_key: UUID
@@ -41,6 +43,10 @@ class ContentRecord(BaseModel):
     mime_type: str | None = None
     size_bytes: int | None = None
     file_sha256: str | None = None
+    context_origin: str | None = None
+    context_author: str | None = None
+    context_channel: str | None = None
+    context_reason: str | None = None
 
 
 class RegistrationResult(ContentRecord):

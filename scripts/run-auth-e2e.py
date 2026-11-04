@@ -35,9 +35,12 @@ is_responsive = "--responsive" in sys.argv
 is_text = "--text" in sys.argv
 is_url = "--url" in sys.argv
 is_file = "--file" in sys.argv
+is_context = "--context" in sys.argv
 fixtures = None
 config_file = (
-    "tests/playwright.file.config.ts"
+    "tests/playwright.context.config.ts"
+    if is_context
+    else "tests/playwright.file.config.ts"
     if is_file
     else "tests/playwright.url.config.ts"
     if is_url
@@ -86,14 +89,14 @@ try:
         command.upgrade(config, "head")
     passwords = {email: secrets.token_urlsafe(24) for email in DEMO_ACCOUNTS.values()}
     prepare_accounts(engine, passwords.__getitem__)
-    if is_supervision or is_responsive or is_text or is_url or is_file:
+    if is_supervision or is_responsive or is_text or is_url or is_file or is_context:
         from app.auth.security import hash_password
         from app.models import User
         from sqlalchemy.orm import Session
 
         email = (
             "demo.verificador2@tp1.invalid"
-            if (is_text or is_url or is_file)
+            if (is_text or is_url or is_file or is_context)
             else "demo.editor2@tp1.invalid"
         )
         passwords[email] = secrets.token_urlsafe(24)
@@ -101,7 +104,9 @@ try:
             session.add(
                 User(
                     email=email,
-                    role="VERIFIER" if (is_text or is_url or is_file) else "SUPERVISOR",
+                    role="VERIFIER"
+                    if (is_text or is_url or is_file or is_context)
+                    else "SUPERVISOR",
                     is_demo=True,
                     is_active=True,
                     password_hash=hash_password(passwords[email]),
@@ -140,14 +145,18 @@ try:
             for role, email in DEMO_ACCOUNTS.items()
         }
     )
-    if is_supervision or is_responsive or is_text or is_url or is_file:
+    if is_supervision or is_responsive or is_text or is_url or is_file or is_context:
         entries = json.loads(env["AUTH_E2E_CREDENTIALS"])
-        entries["VERIFIER2" if (is_text or is_url or is_file) else "SUPERVISOR2"] = {
+        entries[
+            "VERIFIER2"
+            if (is_text or is_url or is_file or is_context)
+            else "SUPERVISOR2"
+        ] = {
             "email": email,
             "password": passwords[email],
         }
         env["AUTH_E2E_CREDENTIALS"] = json.dumps(entries)
-    if is_url:
+    if is_url or is_context:
         from hu08_fixture import FixtureServers
 
         fixtures = FixtureServers().__enter__()
@@ -161,7 +170,9 @@ try:
             sys.executable,
             "-m",
             "uvicorn",
-            "scripts.hu08_test_app:create_app" if is_url else "app.main:create_app",
+            "scripts.hu08_test_app:create_app"
+            if (is_url or is_context)
+            else "app.main:create_app",
             "--factory",
             "--host",
             "127.0.0.1",
@@ -210,7 +221,9 @@ try:
     )
     exit_code = result.returncode
     report = root / (
-        "docs/evidencias/hu09-e2e-tests.xml"
+        "docs/evidencias/hu10-e2e-tests.xml"
+        if is_context
+        else "docs/evidencias/hu09-e2e-tests.xml"
         if is_file
         else "docs/evidencias/hu08-e2e-tests.xml"
         if is_url
@@ -244,7 +257,7 @@ finally:
             child.wait()
     if fixtures:
         fixtures.__exit__(None, None, None)
-    if is_file and "env" in globals():
+    if (is_file or is_context) and "env" in globals():
         from app.contents.storage import ObjectStore
         from app.core.config import Settings
         from azure.core.exceptions import ResourceNotFoundError

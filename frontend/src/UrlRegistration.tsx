@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { contentRequest, MAX_TEXT_CHARACTERS } from './content-api'
 import type { ContentRecord } from './content-api'
+import ContentContextFields, { contextPayload, contextError, emptyContext } from './ContentContextFields'
 
 interface Extraction { status: 'READY' | 'NO_TEXT' | 'FAILED'; message: string; text: string | null; extraction_receipt: string | null }
 export function validWebUrl(value: string) {
@@ -15,6 +16,7 @@ export function validWebUrl(value: string) {
 export default function UrlRegistration() {
   const [url, setUrl] = useState('')
   const [text, setText] = useState('')
+  const [context, setContext] = useState(emptyContext)
   const [origin, setOrigin] = useState<'MANUAL' | 'AUTOMATIC'>('MANUAL')
   const [preview, setPreview] = useState<Extraction | null>(null)
   const [recovering, setRecovering] = useState(false)
@@ -53,11 +55,13 @@ export default function UrlRegistration() {
     setError('')
     if (!validWebUrl(url)) { setError('Ingrese una URL HTTP o HTTPS válida y sin credenciales.'); return }
     if (!text.trim() || text.includes('\0') || Array.from(text).length > MAX_TEXT_CHARACTERS) { setError('El texto asociado es obligatorio, sin caracteres nulos y de hasta 100 000 caracteres.'); return }
-    const fingerprint = JSON.stringify([url, text, origin])
+    if (contextError(context)) { setError(contextError(context)); return }
+    const metadata = contextPayload(context)
+    const fingerprint = JSON.stringify([url, text, origin, metadata])
     if (pending.current?.fingerprint !== fingerprint) pending.current = { fingerprint, key: crypto.randomUUID() }
     savingRef.current = true; setSaving(true)
     try {
-      const result = await contentRequest<ContentRecord>('/contents/url', { method: 'POST', body: JSON.stringify({ source_url: url, raw_text: text, text_origin: origin, extraction_receipt: origin === 'AUTOMATIC' ? preview?.extraction_receipt : null, idempotency_key: pending.current!.key }) })
+      const result = await contentRequest<ContentRecord>('/contents/url', { method: 'POST', body: JSON.stringify({ source_url: url, raw_text: text, text_origin: origin, extraction_receipt: origin === 'AUTOMATIC' ? preview?.extraction_receipt : null, idempotency_key: pending.current!.key, ...metadata }) })
       setSaved(result)
     } catch (failure) { setError(failure instanceof Error ? failure.message : 'No se pudo registrar. Se conservan URL y texto.') }
     finally { savingRef.current = false; setSaving(false) }
@@ -78,9 +82,10 @@ export default function UrlRegistration() {
       <p id="url-text-help" className="helper-text">Obligatorio para crear el caso. Puede pegar texto manual si la página falla o requiere JavaScript.</p>
       <textarea id="url-text" rows={10} required value={text} disabled={saving || !!saved} aria-describedby="url-text-help url-text-count" onChange={event => { setText(event.target.value); setOrigin('MANUAL'); setError('') }} />
       <p id="url-text-count" className="helper-text">{Array.from(text).length.toLocaleString('es-PE')} / 100 000 caracteres · {origin === 'AUTOMATIC' ? 'Recuperado automáticamente' : 'Proporcionado manualmente'}</p>
+      <ContentContextFields prefix="url" value={context} onChange={setContext} disabled={saving || !!saved} />
       {error && <p role="alert" className="admin-error">{error}</p>}
       <button type="submit" disabled={saving || recovering || !!saved}>{saving ? 'Registrando enlace…' : 'Registrar enlace'}</button>
     </form>
-    {saved && <section className="registration-success" aria-label="Confirmación de enlace"><p role="status">Enlace registrado correctamente. Caso PENDING; análisis de PLN pendiente.</p><p>Procedencia: {saved.text_origin === 'AUTOMATIC' ? 'recuperado automáticamente' : 'texto manual; no se afirma extracción automática'}.</p><dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl><div className="record-actions"><Link to={`/contenidos/${saved.content_id}`}>Abrir enlace registrado</Link><button type="button" className="secondary-button" onClick={() => { setSaved(null); setUrl(''); setText(''); setPreview(null); setOrigin('MANUAL'); setNotice(''); setError(''); pending.current = null }}>Registrar otro enlace</button></div></section>}
+    {saved && <section className="registration-success" aria-label="Confirmación de enlace"><p role="status">Enlace registrado correctamente. Caso PENDING; análisis de PLN pendiente.</p><p>Procedencia: {saved.text_origin === 'AUTOMATIC' ? 'recuperado automáticamente' : 'texto manual; no se afirma extracción automática'}.</p><dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl><div className="record-actions"><Link to={`/contenidos/${saved.content_id}`}>Abrir enlace registrado</Link><button type="button" className="secondary-button" onClick={() => { setSaved(null); setContext(emptyContext()); setUrl(''); setText(''); setPreview(null); setOrigin('MANUAL'); setNotice(''); setError(''); pending.current = null }}>Registrar otro enlace</button></div></section>}
   </div>
 }

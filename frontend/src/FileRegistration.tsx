@@ -2,17 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError, authRequest } from './auth-api'
 import type { ContentRecord } from './content-api'
+import ContentContextFields, { contextPayload, contextError, emptyContext } from './ContentContextFields'
 
 interface Options { max_bytes: number; extensions: string[] }
 export default function FileRegistration() {
   const [options, setOptions] = useState<Options | null>(null)
   const [file, setFile] = useState<File | null>(null)
+  const [context, setContext] = useState(emptyContext)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [saved, setSaved] = useState<ContentRecord | null>(null)
   const [attempt, setAttempt] = useState(0)
   const active = useRef(false)
-  const request = useRef<{ file: File; key: string } | null>(null)
+  const request = useRef<{ file: File; context: string; key: string } | null>(null)
   const input = useRef<HTMLInputElement>(null)
   useEffect(() => {
     const controller = new AbortController()
@@ -27,8 +29,12 @@ export default function FileRegistration() {
     if (!file.size) { setError('El archivo está vacío.'); return }
     if (!options.extensions.some(extension => file.name.toLowerCase().endsWith(extension))) { setError('Tipos permitidos: PDF, DOCX, JPG/JPEG y PNG.'); return }
     if (file.size > options.max_bytes) { setError('El archivo supera el tamaño máximo configurado.'); return }
-    if (!request.current || request.current.file !== file) request.current = { file, key: crypto.randomUUID() }
+    if (contextError(context)) { setError(contextError(context)); return }
+    const metadata = contextPayload(context)
+    const fingerprint = JSON.stringify(metadata)
+    if (!request.current || request.current.file !== file || request.current.context !== fingerprint) request.current = { file, context: fingerprint, key: crypto.randomUUID() }
     const form = new FormData(); form.append('file', file); form.append('idempotency_key', request.current.key)
+    form.append('context_json', JSON.stringify(metadata))
     active.current = true; setBusy(true)
     try {
       const result = await authRequest<ContentRecord>('/contents/file', { method: 'POST', body: form, signal: AbortSignal.timeout(60000) })
@@ -45,6 +51,7 @@ export default function FileRegistration() {
       <label htmlFor="source-file">Archivo o imagen <span aria-hidden="true">*</span></label>
       <input ref={input} id="source-file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" required disabled={busy || !!saved || !options} aria-describedby="file-help" onChange={event => { setFile(event.target.files?.[0] ?? null); setError(''); request.current = null }} />
       {file && <dl className="record-metadata"><div><dt>Archivo seleccionado</dt><dd>{file.name}</dd></div><div><dt>Tamaño</dt><dd>{file.size.toLocaleString('es-PE')} bytes</dd></div></dl>}
+      <ContentContextFields prefix="file" value={context} onChange={setContext} disabled={busy || !!saved} />
       {error && <p role="alert" className="admin-error">{error}</p>}
       <button type="submit" disabled={busy || !!saved || !options}>{busy ? 'Validando y registrando adjunto…' : 'Adjuntar y registrar caso'}</button>
       {busy && <p role="status">Carga y extracción en curso. Espere la confirmación; no se ejecuta PLN.</p>}
@@ -53,7 +60,7 @@ export default function FileRegistration() {
       {saved.extracted_text && <><h3>Vista previa del texto extraído</h3><pre className="registered-text" data-testid="file-extracted-text">{saved.extracted_text}</pre><p className="helper-text">Revise el texto; el OCR puede cometer errores.</p></>}
       {!saved.extracted_text && <p className="pending-banner">El archivo está conservado; no existe texto preparado para analizar. No se inventaron contenido ni resultados.</p>}
       <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl>
-      <div className="record-actions"><Link to={`/contenidos/${saved.content_id}`}>Abrir adjunto registrado</Link><button type="button" className="secondary-button" onClick={() => { setSaved(null); setFile(null); setError(''); request.current = null; if (input.current) input.current.value = '' }}>Registrar otro adjunto</button></div>
+      <div className="record-actions"><Link to={`/contenidos/${saved.content_id}`}>Abrir adjunto registrado</Link><button type="button" className="secondary-button" onClick={() => { setSaved(null); setContext(emptyContext()); setFile(null); setError(''); request.current = null; if (input.current) input.current.value = '' }}>Registrar otro adjunto</button></div>
     </section>}
   </div>
 }
