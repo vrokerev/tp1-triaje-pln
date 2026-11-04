@@ -37,9 +37,13 @@ is_url = "--url" in sys.argv
 is_file = "--file" in sys.argv
 is_context = "--context" in sys.argv
 is_identity = "--identity" in sys.argv
+is_inference = "--inference" in sys.argv
+provider_fixture = None
 fixtures = None
 config_file = (
-    "tests/playwright.identity.config.ts"
+    "tests/playwright.inference.config.ts"
+    if is_inference
+    else "tests/playwright.identity.config.ts"
     if is_identity
     else "tests/playwright.context.config.ts"
     if is_context
@@ -100,6 +104,7 @@ try:
         or is_file
         or is_context
         or is_identity
+        or is_inference
     ):
         from app.auth.security import hash_password
         from app.models import User
@@ -107,7 +112,14 @@ try:
 
         email = (
             "demo.verificador2@tp1.invalid"
-            if (is_text or is_url or is_file or is_context or is_identity)
+            if (
+                is_text
+                or is_url
+                or is_file
+                or is_context
+                or is_identity
+                or is_inference
+            )
             else "demo.editor2@tp1.invalid"
         )
         passwords[email] = secrets.token_urlsafe(24)
@@ -116,7 +128,14 @@ try:
                 User(
                     email=email,
                     role="VERIFIER"
-                    if (is_text or is_url or is_file or is_context or is_identity)
+                    if (
+                        is_text
+                        or is_url
+                        or is_file
+                        or is_context
+                        or is_identity
+                        or is_inference
+                    )
                     else "SUPERVISOR",
                     is_demo=True,
                     is_active=True,
@@ -164,18 +183,26 @@ try:
         or is_file
         or is_context
         or is_identity
+        or is_inference
     ):
         entries = json.loads(env["AUTH_E2E_CREDENTIALS"])
         entries[
             "VERIFIER2"
-            if (is_text or is_url or is_file or is_context or is_identity)
+            if (
+                is_text
+                or is_url
+                or is_file
+                or is_context
+                or is_identity
+                or is_inference
+            )
             else "SUPERVISOR2"
         ] = {
             "email": email,
             "password": passwords[email],
         }
         env["AUTH_E2E_CREDENTIALS"] = json.dumps(entries)
-    if is_url or is_context or is_identity:
+    if is_url or is_context or is_identity or is_inference:
         from hu08_fixture import FixtureServers
 
         fixtures = FixtureServers().__enter__()
@@ -184,13 +211,29 @@ try:
             HU08_HTTPS_PORT=str(fixtures.https.server_port),
             HU08_CA_FILE=str(fixtures.ca_file),
         )
+    if is_inference:
+        from hu12_fixture import ProviderServer
+
+        provider_fixture = ProviderServer().__enter__()
+        env.update(
+            HU12_PROVIDER_PORT=str(provider_fixture.port),
+            FOUNDRY_ENDPOINT="https://controlled.services.ai.azure.com/openai/v1/",
+            FOUNDRY_API_KEY=secrets.token_urlsafe(32),
+            FOUNDRY_DEPLOYMENT="phi-controlled-deployment",
+            FOUNDRY_CONSUMPTION_APPROVED="true",
+            FOUNDRY_CONTEXT_TOKENS="131072",
+            FOUNDRY_DEPLOYMENT_MAX_OUTPUT_TOKENS="4096",
+            FOUNDRY_DAILY_REQUEST_LIMIT="100",
+        )
     api = subprocess.Popen(
         [
             sys.executable,
             "-m",
             "uvicorn",
-            "scripts.hu08_test_app:create_app"
-            if (is_url or is_context or is_identity)
+            "scripts.hu12_test_app:create_app"
+            if is_inference
+            else "scripts.hu08_test_app:create_app"
+            if (is_url or is_context or is_identity or is_inference)
             else "app.main:create_app",
             "--factory",
             "--host",
@@ -240,7 +283,9 @@ try:
     )
     exit_code = result.returncode
     report = root / (
-        "docs/evidencias/hu11-e2e-tests.xml"
+        "docs/evidencias/hu12-e2e-tests.xml"
+        if is_inference
+        else "docs/evidencias/hu11-e2e-tests.xml"
         if is_identity
         else "docs/evidencias/hu10-e2e-tests.xml"
         if is_context
@@ -276,9 +321,11 @@ finally:
         except subprocess.TimeoutExpired:
             child.kill()
             child.wait()
+    if provider_fixture:
+        provider_fixture.__exit__(None, None, None)
     if fixtures:
         fixtures.__exit__(None, None, None)
-    if (is_file or is_context or is_identity) and "env" in globals():
+    if (is_file or is_context or is_identity or is_inference) and "env" in globals():
         from app.contents.storage import ObjectStore
         from app.core.config import Settings
         from azure.core.exceptions import ResourceNotFoundError

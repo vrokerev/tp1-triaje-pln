@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-11-04T14:19:14.811076-05:00",
+  "verified_at": "2026-11-04T15:01:54.038007-05:00",
   "scope": [
     "HU-01",
     "HU-02",
@@ -11,7 +11,8 @@
     "HU-08",
     "HU-09",
     "HU-10",
-    "HU-11"
+    "HU-11",
+    "HU-12"
   ],
   "hu06_status": "partial: visual shell implemented; future business scenarios pending",
   "python": "3.12.4",
@@ -39,7 +40,7 @@
   },
   "postgresql": {
     "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
-    "revision": "0005_analysis_identity",
+    "revision": "0006_inference_transport",
     "select_one": 1,
     "demo_accounts": [
       {
@@ -77,7 +78,7 @@
           "id"
         ],
         "foreign_keys": 3,
-        "checks": 8
+        "checks": 9
       },
       "analysis_assignments": {
         "primary_key": [

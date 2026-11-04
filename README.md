@@ -1,6 +1,8 @@
-# TP1 ISW · Registro, contexto e identificación de análisis
+# TP1 ISW · Registro e integración técnica de PLN
 
-HU-01 a HU-05, HU-07, HU-08, HU-10 y **HU-11 completadas**. **HU-06 sigue PARCIAL** por Bandeja/Historial y acciones futuras; **HU-09 sigue PARCIAL** exclusivamente por Azure Blob Storage cloud. Texto, Enlace y Archivo/imagen reciben un código formal persistente `AN-000000000001` y fecha de creación automática. Confirmación, detalle y consulta privada por código desde Bandeja recuperan los valores de PostgreSQL; se conservan al recargar y reintentar. No se ejecuta PLN. Véanse [entrega HU-11](docs/ENTREGA_HU11.md), [matriz HU-06](docs/ENTREGA_HU06.md) y [entrega HU-09](docs/ENTREGA_HU09.md). `/estado` conserva el diagnóstico.
+HU-01 a HU-05, HU-07, HU-08, HU-10 y HU-11 completadas. **HU-12 PARCIAL: integración cloud pendiente de verificación.** Implementados adaptador de producción Microsoft Foundry/Phi-4-mini-instruct, solicitud explícita desde Procesamiento y persistencia técnica. No se efectuaron llamadas cloud ni se generaron prioridades validadas. **HU-06 y HU-09 permanecen PARCIALES** por sus pendientes originales. Véase [ENTREGA_HU12.md](docs/ENTREGA_HU12.md) para matriz, configuración, pruebas y demostración; la principal informa que falta configurar/autorizar el proveedor.
+
+Aplicación principal: http://127.0.0.1:5173/ingresar. Demo aislada **con proveedor HTTP controlado, sin inferencia real**: http://127.0.0.1:5176/ingresar, cuando esté iniciada con `scripts/run-inference-demo.py`. Conserva el archivo de las cuatro credenciales y los datos principales.
 
 ## Requisitos en Windows
 
@@ -92,7 +94,7 @@ Pruebas E2E con ambos servidores encendidos; Chromium se descarga en `.local/pla
 
 El test E2E de fundamentos ejecuta escritorio y móvil contra API/BD reales, sin interceptar respuestas. Los tests unitarios React que usan dobles HTTP verifican interacciones/mensajes, no acreditan persistencia o autenticación real.
 
-Pruebas HU-03 a HU-11 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
+Pruebas HU-03 a HU-12 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py
@@ -194,7 +196,7 @@ Los comandos históricos HU-07 comparan registros preexistentes y credenciales c
 
 ## HU-07: registrar y recuperar texto
 
-Abrir `/ingresar` con la cuenta Verificador → Nuevo análisis → Texto → escribir o pegar contenido → **Registrar contenido**. Se muestra «Contenido registrado correctamente. Análisis de PLN pendiente», UUID internos y enlaces **Abrir contenido registrado** y **Continuar al procesamiento**. El detalle vuelve a consultar PostgreSQL y sigue disponible después de recargar. Ninguna operación llama a Foundry ni calcula prioridades, scores o decisiones editoriales.
+Abrir `/ingresar` con la cuenta Verificador → Nuevo análisis → Texto → escribir o pegar contenido → **Registrar contenido**. Se muestra «Contenido registrado correctamente. Análisis de PLN pendiente», UUID internos y enlaces **Abrir contenido registrado** y **Continuar al procesamiento**. El detalle vuelve a consultar PostgreSQL y sigue disponible después de recargar. El registro no llama a Foundry ni calcula prioridades, scores o decisiones editoriales. HU-12 permite solicitar por separado el transporte PLN, con configuración y autorización válidas.
 
 - `POST /api/v1/contents/text`: sesión VERIFIER, Origin permitido y JSON `{raw_text, idempotency_key}`. Crea Content + Analysis pendiente en una sola transacción; 201 en creación, 200 en reintento idéntico.
 - `GET /api/v1/contents/{content_id}`: sesión VERIFIER y propiedad del registro; ajeno/inexistente devuelve el mismo 404. Supervisor/Administrador reciben 403. El creador se toma de la sesión, nunca del navegador.
@@ -339,3 +341,23 @@ Las respuestas existentes de registro y detalle añaden `analysis_code` y `analy
 ```
 
 El preparador HU-11 crea o recupera cuatro casos ficticios mediante la API con claves de idempotencia fijas por cuenta; no cambia credenciales. Las verificaciones de conservación requieren las firmas privadas `.local` capturadas antes de la migración en este equipo: no se distribuyen ni sirven como línea base reconstruida en otro equipo. Para una instalación limpia, las pruebas automatizadas de migración crean su propio esquema histórico aislado. Consulte [el guion, matriz y comandos de regresión completos](docs/ENTREGA_HU11.md).
+
+
+## HU-12: transporte PLN y límites actuales
+
+Migración aditiva `0006_inference_transport`, sin cambios en UUID/código/fechas/contenido existentes. `POST /api/v1/analyses/{id}/run` admite solo `{}`, sesión VERIFIER, Origin y caso propio. `/status` y `/technical-result` son consultas privadas. Una respuesta técnica queda `REQUESTED / RESPONSE_RECEIVED`, pendiente de HU-13. Los fallos se conservan; no hay reenvío automático ni reintento avanzado HU-18.
+
+Las variables nuevas de `.env.example` pertenecen solo al backend. No se modificó `.env`. Faltan endpoint/deployment/clave/límites efectivos y autorización de consumo. La API v1 compatible no cambia el modelo de la tesis por GPT. Límites conservadores: 12 000 caracteres, 24 000 bytes de mensajes, 512 tokens de salida, timeout 30 s, dos solicitudes activas y diez diarias. Se rechaza sin truncar lo que excede el presupuesto. Confirmar cuotas, costos y límites reales antes de habilitar Foundry.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run-auth-e2e.py --inference
+.\.venv\Scripts\python.exe scripts/run-inference-demo.py
+# Otra terminal, solo con la demo iniciada:
+.\.venv\Scripts\python.exe scripts/verify-hu12-demo.py
+# Verificación sin llamadas cloud:
+.\.venv\Scripts\python.exe scripts/verify-hu12-cloud.py
+```
+
+La demo utiliza 5176/18084 y un esquema propio; mismas claves locales en usuarios de prueba independientes. `HU12_SLOW` dentro de un texto ficticio permite observar RUNNING y respuesta controlada; `HU12_FAIL` produce fallo controlado. No usar esos marcadores en producción. Ctrl+C detiene/limpia solo recursos de esa demo. No iniciar otra instancia mientras esos puertos estén ocupados. El verificador de demo deja tres casos de respuesta/fallo/pendiente y URLs públicas sin credenciales en `docs/evidencias/hu12-demo-verification.json`.
+
+La batería actual es **586 pruebas aprobadas**, con la integración auténtica Foundry registrada aparte como **NO EJECUTADA**. Ejecutar `verify-hu12-delivery.py` después de la regresión completa documentada. Los verificadores HU-07..11 corresponden a sus entregas históricas y conteos anteriores; para la entrega vigente usar HU-12. Las comparaciones de conservación HU-12 requieren las firmas previas privadas de este equipo. HU-13 no está implementada.

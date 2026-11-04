@@ -1,0 +1,94 @@
+import { useEffect, useRef, useState } from 'react'
+
+export interface InferenceState {
+  analysis_id: string; analysis_code: string; request_status: string; transport_status: string
+  integration_ready: boolean; provider_mode: string; can_run: boolean; message: string
+  model_name?: string | null; prompt_version?: string | null; error_code?: string | null
+  result_available: boolean; unvalidated_output?: string; normalized?: boolean
+  metadata?: { response_model?: string; duration_ms?: number; usage?: Record<string, number> } | null
+}
+
+async function request(path: string, init: RequestInit = {}): Promise<InferenceState> {
+  const result = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/v1/analyses/${path}`, {
+    ...init, credentials: 'include', cache: 'no-store', signal: init.signal ?? AbortSignal.timeout(10000),
+    headers: { 'Content-Type': 'application/json' },
+  })
+  const data = await result.json().catch(() => ({})) as InferenceState & { detail?: string }
+  if (!result.ok) throw new Error(result.status === 401 ? 'La sesión venció. Vuelva a ingresar.' : result.status === 403 ? 'Esta operación requiere el rol Verificador.' : result.status === 404 ? 'Análisis no disponible.' : data.message ?? data.detail ?? 'No se pudo completar la operación. Consulte el estado del caso.')
+  if (!data.transport_status) throw new Error('No se recibió un estado técnico válido.')
+  return data
+}
+
+export default function InferencePanel({ analysisId, onState }: { analysisId: string; onState?: (status: string) => void }) {
+  const [state, setState] = useState<InferenceState | null>(null)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [output, setOutput] = useState<string | null>(null)
+  const active = useRef(false)
+  const alive = useRef(true)
+  const callback = useRef(onState); callback.current = onState
+  const controller = useRef<AbortController | null>(null)
+  async function refresh() {
+    const next = await request(`${encodeURIComponent(analysisId)}/status`)
+    if (alive.current) { setState(next); callback.current?.(next.request_status) }
+    return next
+  }
+  useEffect(() => {
+    alive.current = true; setState(null); setOutput(null); setError('')
+    void refresh().catch(() => { if (alive.current) setError('No se pudo consultar el estado técnico. Vuelva a consultar.') })
+    return () => { alive.current = false; controller.current?.abort() }
+  // A case change remounts this panel in ContentDetail. Never invokes PLN on mount.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [analysisId])
+  useEffect(() => {
+    if (!busy && state?.transport_status !== 'RUNNING') return
+    let stopped = false
+    let timer: ReturnType<typeof setTimeout>
+    let rounds = 0
+    const poll = async () => {
+      try { await refresh() } catch { /* Preserve last confirmed state; explicit refresh remains available. */ }
+      if (!stopped && ++rounds < 70) timer = setTimeout(() => void poll(), 1000)
+    }
+    timer = setTimeout(() => void poll(), 600)
+    return () => { stopped = true; clearTimeout(timer) }
+  }, [busy, analysisId, state?.transport_status])
+
+  async function run() {
+    if (active.current || !state?.can_run) return
+    active.current = true; setBusy(true); setError(''); setOutput(null)
+    controller.current = new AbortController()
+    const timer = setTimeout(() => controller.current?.abort(), 75000)
+    try {
+      const next = await request(`${encodeURIComponent(analysisId)}/run`, { method: 'POST', body: '{}', signal: controller.current.signal })
+      if (alive.current) { setState(next); callback.current?.(next.request_status) }
+    } catch (failure) {
+      if (alive.current) {
+        setError(failure instanceof Error && failure.name !== 'AbortError' ? failure.message : 'No se confirmó la respuesta. Consulte el estado; no se reenviará automáticamente.')
+        try { await refresh() } catch { setState(value => value ? { ...value, can_run: false } : value) }
+      }
+    } finally { clearTimeout(timer); active.current = false; if (alive.current) setBusy(false) }
+  }
+  async function result() {
+    setError('')
+    try { const next = await request(`${encodeURIComponent(analysisId)}/technical-result`); if (alive.current) setOutput(next.unvalidated_output ?? null) }
+    catch (failure) { if (alive.current) setError(failure instanceof Error ? failure.message : 'No se pudo consultar la respuesta técnica.') }
+  }
+  return <section className="inference-panel" aria-labelledby="inference-title">
+    <h3 id="inference-title">Integración de PLN · Estado técnico</h3>
+    {state?.provider_mode === 'CONTROLLED_PROVIDER_TEST' && <p className="pending-banner" role="note"><strong>PROVEEDOR DE PRUEBA CONTROLADO · SIN INFERENCIA REAL DE FOUNDRY</strong></p>}
+    {!state && !error && <p role="status">Consultando integración con el backend…</p>}
+    {state && <><p data-testid="inference-state">Estado técnico: <strong>{state.transport_status}</strong></p><p role="status">{state.message}</p>
+      {!state.integration_ready && <p className="pending-banner">Integración externa no configurada o sin autorización de consumo. Esta pantalla no envía contenido a un modelo mientras falte configuración válida.</p>}
+      {state.can_run && <p>Esta acción enviará el texto almacenado y su contexto declarado al servicio de PLN. Puede generar consumo facturable si se utiliza Foundry. El resultado necesitará validación y revisión humana.</p>}
+      <div className="record-actions"><button type="button" disabled={!state.can_run || busy} onClick={() => void run()}>{busy ? 'Solicitud en curso…' : 'Solicitar procesamiento'}</button>
+        <button type="button" disabled={busy} onClick={() => void refresh().then(() => setError('')).catch(() => setError('No se pudo consultar el estado técnico.'))}>Consultar estado técnico</button>
+        {state.result_available && <button type="button" onClick={() => void result()}>Ver respuesta técnica sin validar</button>}</div>
+      {state.model_name && <p>Modelo configurado: {state.model_name}. Plantilla: {state.prompt_version}. No se ha validado el contrato editorial.</p>}
+    </>}
+    {busy && <p role="status">Solicitud iniciada desde el navegador. Se muestra el estado que confirma el backend; no se estima un porcentaje de avance.</p>}
+    {error && <p role="alert" className="admin-error">{error}</p>}
+    {!state && error && <button type="button" onClick={() => void refresh().then(() => setError('')).catch(() => setError('No se pudo consultar el estado técnico. Vuelva a consultar.'))}>Consultar estado técnico</button>}
+    {output !== null && <section aria-label="Respuesta técnica no normalizada"><h4>Salida no validada · Requiere HU-13 y revisión humana</h4><pre className="unvalidated-output">{output}</pre></section>}
+    <p className="helper-text">El resultado editorial y el seguimiento avanzado siguen pendientes. Una respuesta de transporte no acredita exactitud factual. No se repiten llamadas al abrir o recargar el caso.</p>
+  </section>
+}

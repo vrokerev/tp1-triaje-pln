@@ -1,0 +1,78 @@
+{
+  "verified_at": "2026-11-04T19:13:49.557355+00:00",
+  "scope": "main local app, fictional cases; Azure cloud NOT verified",
+  "records": [
+    {
+      "fixture": "texto-uno",
+      "content_id": "8fd918e6-6eb9-4f37-8d24-d13cea944e04",
+      "analysis_id": "a12412b3-a7ca-4db3-bbb7-e0b45846bb9d",
+      "analysis_code": "AN-000000000012",
+      "analysis_created_at": "2026-11-04T19:09:08.806719Z",
+      "analysis_status": "PENDING",
+      "replay_identity_stable": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/8fd918e6-6eb9-4f37-8d24-d13cea944e04"
+    },
+    {
+      "fixture": "texto-dos",
+      "content_id": "16eb702f-aefa-40a8-ae50-8e4d542b72d3",
+      "analysis_id": "ea91c327-ed32-42d2-8dc3-655f0a998ce1",
+      "analysis_code": "AN-000000000013",
+      "analysis_created_at": "2026-11-04T19:09:08.857872Z",
+      "analysis_status": "PENDING",
+      "replay_identity_stable": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/16eb702f-aefa-40a8-ae50-8e4d542b72d3"
+    },
+    {
+      "fixture": "enlace-manual",
+      "content_id": "15db3f0c-6d04-4728-a021-d11a2a7cfe9c",
+      "analysis_id": "f9411c9b-12c3-4964-8b9b-00ad1db65c70",
+      "analysis_code": "AN-000000000014",
+      "analysis_created_at": "2026-11-04T19:09:08.896709Z",
+      "analysis_status": "PENDING",
+      "replay_identity_stable": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/15db3f0c-6d04-4728-a021-d11a2a7cfe9c"
+    },
+    {
+      "fixture": "archivo-pdf",
+      "content_id": "22fe8238-8c02-42a7-9c38-9f6d5838a080",
+      "analysis_id": "fbe08b3b-2cb7-4c7e-ae4e-9bf0a87963f7",
+      "analysis_code": "AN-000000000015",
+      "analysis_created_at": "2026-11-04T19:09:08.935173Z",
+      "analysis_status": "PENDING",
+      "replay_identity_stable": true,
+      "detail_url": "http://127.0.0.1:5173/contenidos/22fe8238-8c02-42a7-9c38-9f6d5838a080"
+    }
+  ],
+  "hu10_five_cases_still_available": [
+    {
+      "fixture": "texto-completo",
+      "content_id": "6be9d6e8-1135-451c-9e30-19a393953ce2",
+      "analysis_code": "AN-000000000007",
+      "analysis_created_at": "2026-11-04T18:31:15.560746Z"
+    },
+    {
+      "fixture": "enlace-manual",
+      "content_id": "9a8e6ba1-d950-441c-837e-ee3fa4e413b2",
+      "analysis_code": "AN-000000000008",
+      "analysis_created_at": "2026-11-04T18:31:15.656602Z"
+    },
+    {
+      "fixture": "archivo-pdf",
+      "content_id": "78141408-d9ae-4ccb-bbc7-767473c129c3",
+      "analysis_code": "AN-000000000009",
+      "analysis_created_at": "2026-11-04T18:31:15.690404Z"
+    },
+    {
+      "fixture": "texto-opcional",
+      "content_id": "3c1b0034-6b85-4b25-b302-bd32b6e58900",
+      "analysis_code": "AN-000000000010",
+      "analysis_created_at": "2026-11-04T18:31:16.246295Z"
+    },
+    {
+      "fixture": "texto-parcial",
+      "content_id": "37a0f814-380d-4926-b14c-ef0d698be9fb",
+      "analysis_code": "AN-000000000011",
+      "analysis_created_at": "2026-11-04T18:31:16.277732Z"
+    }
+  ]
+}

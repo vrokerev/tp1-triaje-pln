@@ -103,6 +103,10 @@ class Content(Identity, Base):
 class Analysis(Identity, Base):
     __tablename__ = "analyses"
     __table_args__ = (
+        CheckConstraint(
+            "inference_status IS NULL OR inference_status IN ('RUNNING','RESPONSE_RECEIVED','FAILED')",
+            name="inference_domain",
+        ),
         CheckConstraint("formal_code ~ '^AN-[0-9]{12}$'", name="formal_code_domain"),
         CheckConstraint("length(btrim(code)) > 0", name="code_not_empty"),
         CheckConstraint(
@@ -157,6 +161,15 @@ class Analysis(Identity, Base):
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     attempt_count: Mapped[int] = mapped_column(Integer, server_default="0")
     last_error_code: Mapped[str | None] = mapped_column(String(64))
+    inference_status: Mapped[str | None] = mapped_column(String(24), index=True)
+    provider_name: Mapped[str | None] = mapped_column(String(40))
+    deployment_name: Mapped[str | None] = mapped_column(String(120))
+    prompt_sha256: Mapped[str | None] = mapped_column(String(64))
+    input_sha256: Mapped[str | None] = mapped_column(String(64))
+    provider_response: Mapped[dict | None] = mapped_column(JSONB)
+    provider_metadata: Mapped[dict | None] = mapped_column(JSONB)
+    provider_responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    execution_deadline: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class RiskIndicator(Identity, Base):

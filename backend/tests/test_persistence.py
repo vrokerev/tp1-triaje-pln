@@ -57,7 +57,7 @@ def test_migration_creates_all_tables_and_foreign_keys(pg_engine):
     with pg_engine.connect() as connection:
         assert (
             connection.scalar(text("SELECT version_num FROM alembic_version"))
-            == "0005_analysis_identity"
+            == "0006_inference_transport"
         )
         assert "PostgreSQL" in connection.scalar(text("SELECT version()"))
 

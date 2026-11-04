@@ -1,0 +1,109 @@
+{
+  "verified_at": "2026-11-04T20:03:08.367546+00:00",
+  "story_status": "PARTIAL — cloud verification pending",
+  "alembic_revision": "0006_inference_transport",
+  "criteria": {
+    "CA01": "controlled contract verified; genuine Foundry invocation pending",
+    "CA02": "verified controlled flow; actual deployment limits pending",
+    "CA03": "verified",
+    "CA04": "verified controlled persistence; real cloud confirmation pending",
+    "CA05": "verified controlled failures"
+  },
+  "cloud_verification": "NOT_EXECUTED",
+  "hu09_status": "PARTIAL: CA02 Azure cloud remains unverified",
+  "hu06_status": "PARTIAL",
+  "reports": {
+    "backend-tests.xml": {
+      "passed": 366,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu06-e2e-tests.xml": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu07-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu08-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu09-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu10-e2e-tests.xml": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu11-e2e-tests.xml": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu12-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 586,
+  "screenshots_sha256": {
+    "hu12-fallo-controlado-1280.png": "ca9ca8c183a464653edaea1181ba338d6979fa997e7de506f8a961485c01c10a",
+    "hu12-fallo-controlado-390.png": "b96b53ae67a277453fa607840c5bc11b1966f7716d959a5d5561b176a940cf10",
+    "hu12-respuesta-controlada-1280.png": "8f351963a55c3083768db5c1a967b494c19eb70b21caa0f499d885b2dc19dc02",
+    "hu12-respuesta-controlada-390.png": "331248d626465147fd01d8564fc6a4bfe1a5c8677d35c7e48c2f7c200d5953e5",
+    "hu12-solicitud-controlada-1280.png": "26a4d07cd10758ed7073396837e3fd3d45d5b45b5f15d58e146bf07fa4cb6256",
+    "hu12-solicitud-controlada-390.png": "7d08e49474356388c07b906bd8b8115f3da19c0e0c30dc6221250511627bb838"
+  },
+  "reused_hu09_fixture_sha256": {
+    "prueba-escaneado.pdf": "616051f3b7ed2fe102bea006a9badf6538a9fb32195f83a6322c7da5f288b71e",
+    "prueba-imagen-sin-texto.png": "cab5886cc65dd49e4b856a032dfa5ee57d589d537e383a711e7059165d8d38e5",
+    "prueba-incompatible.txt": "ba4363e603b3af94bbd697870e2b47d321b06d7dc4ec681ef64564866a30a009",
+    "prueba-parrafos-tabla.docx": "1d4c66f003a2c72289daa5908eb402da534382ad849bcbbc48115dba75e69cd1",
+    "prueba-sin-texto.pdf": "8e093b103c2494f3dd104245b7a89735b8eca8844f42a298243f7114cc343b0d",
+    "prueba-texto.jpg": "011e4b6ca9dcf7f9c54a806a8f0d6f2e12b41ef518458c02a868d810559ac1d1",
+    "prueba-texto.pdf": "9d68347f8547e223eb76d2117de76e8d98cd9000eb6a588177eb0f750c9995f0",
+    "prueba-texto.png": "68fa2a4f9a59b7f5c1dc89164d27aca907b0b92ae22f4e1efa11e5c87b9fb5ba",
+    "README.md": "5eba1dc5f92960946d331ca5644df1c3df4b918dfbc089cc97ae6fd58d241336"
+  },
+  "reused_hu09_material_unchanged": true,
+  "secret_scan": "all Git candidates scanned against known private account and .env secrets; none detected",
+  "external_test_policy": "Actual Azurite/PostgreSQL/FastAPI/Chromium; external inference provider is explicit real loopback HTTP double; one connect-error test uses MockTransport; React unit HTTP doubles; no cloud call; actual SQL trigger failure verifies save rollback",
+  "no_cloud_claim": true,
+  "historical_cases_preserved": 15,
+  "historical_blobs_read_and_hash_verified": 8,
+  "formal_code_format": "AN- followed by 12 digits; database sequence with UNIQUE"
+}

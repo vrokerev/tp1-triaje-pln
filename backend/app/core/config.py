@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
@@ -25,6 +25,43 @@ class Settings(BaseSettings):
     blob_connection_string: SecretStr | None = None
     blob_container: str = "tp1-uploads"
     file_max_bytes: int = 10 * 1024 * 1024
+    foundry_endpoint: SecretStr | None = None
+    foundry_api_key: SecretStr | None = None
+    foundry_deployment: str | None = Field(default=None, min_length=1, max_length=120)
+    foundry_model: Literal["Phi-4-mini-instruct"] = "Phi-4-mini-instruct"
+    foundry_consumption_approved: bool = False
+    foundry_context_tokens: int | None = Field(default=None, ge=8192, le=131072)
+    foundry_deployment_max_output_tokens: int | None = Field(default=None, ge=1, le=131072)
+    foundry_max_output_tokens: int = Field(default=512, ge=128, le=4096)
+    foundry_timeout_seconds: float = Field(default=30, ge=1, le=60)
+    foundry_max_concurrent: int = Field(default=2, ge=1, le=4)
+    foundry_daily_request_limit: int = Field(default=10, ge=1, le=100)
+
+    @field_validator(
+        "foundry_endpoint",
+        "foundry_api_key",
+        "foundry_deployment",
+        "foundry_context_tokens",
+        "foundry_deployment_max_output_tokens",
+        mode="before",
+    )
+    @classmethod
+    def empty_foundry_value(cls, value):
+        return None if value == "" else value
+
+    @field_validator("foundry_endpoint")
+    @classmethod
+    def allowed_foundry_endpoint(cls, value):
+        import re
+
+        if value and not re.fullmatch(
+            r"https://[a-zA-Z0-9-]+\.(?:services\.ai|openai)\.azure\.com/openai/v1/?",
+            value.get_secret_value(),
+        ):
+            raise ValueError(
+                "Use la URL base oficial v1 del recurso Foundry, sin query ni credenciales"
+            )
+        return value
 
     @field_validator("blob_connection_string", "azurite_connection_string", mode="before")
     @classmethod

@@ -18,6 +18,8 @@ from app.contents.router import router as content_router
 from app.contents.storage import ObjectStore
 from app.core.config import Settings, load_settings
 from app.database import build_engine
+from app.inference.provider import FoundryAdapter
+from app.inference.router import router as inference_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -31,6 +33,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="TP1 · Base técnica", version="0.1.0", lifespan=lifespan)
     app.state.engine = engine
+    app.state.inference_provider = FoundryAdapter(config)
     app.state.settings = config
     app.state.object_store = ObjectStore(config)
     app.state.link_extractor = LinkExtractor()
@@ -61,7 +64,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 revision = connection.execute(
                     text("SELECT version_num FROM alembic_version")
                 ).scalar_one()
-            if revision != "0005_analysis_identity":
+            if revision != "0006_inference_transport":
                 return JSONResponse(status_code=503, content={"status": "not_ready"})
         except SQLAlchemyError:
             return JSONResponse(status_code=503, content={"status": "not_ready"})
@@ -87,4 +90,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(file_router)
     app.include_router(content_router)
     app.include_router(identity_router)
+    app.include_router(inference_router)
     return app

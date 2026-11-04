@@ -234,3 +234,12 @@ El repositorio permanece local. El commit de esta entrega identifica HU-06 como 
 | Identidad y fecha en confirmación/detalle/procesamiento pendiente | Verificado, cinco anchos |
 | Consulta de código propio desde Bandeja y apertura de detalle | Verificado, cinco anchos |
 | Bandeja con listado, filtros, asignaciones e Historial funcional | Pendiente; HU-06 PARCIAL |
+
+
+**Actualización HU-12:** Procesamiento para un caso propio incorpora solicitud explícita, estado técnico persistido, respuesta restringida no normalizada, fallos y recarga, verificados en 360/390/768/1280/1440 px con proveedor HTTP de prueba controlado. La integración cloud de HU-12 no fue verificada. HU-06 sigue **PARCIAL** por Bandeja/Historial y acciones futuras; HU-09 sigue **PARCIAL** por Azure Blob cloud. El resultado editorial normalizado pertenece a HU-13. Véase [ENTREGA_HU12.md](ENTREGA_HU12.md).
+
+| Matriz responsive tras HU-12 | Estado |
+|---|---|
+| Procesamiento técnico de un caso seleccionado, solicitud y fallos | Verificado en cinco anchos; proveedor externo controlado |
+| Identidad/fecha, recarga y salida técnica rotulada no validada | Verificado; no acredita inferencia cloud |
+| Bandeja general, Historial y resultado editorial/seguimiento avanzado | Pendiente; HU-06 PARCIAL |

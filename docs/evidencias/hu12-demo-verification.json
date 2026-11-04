@@ -1,0 +1,52 @@
+{
+  "verified_at": "2026-11-04T20:00:46.747498+00:00",
+  "provider_mode": "CONTROLLED_PROVIDER_TEST",
+  "real_cloud_call": false,
+  "scope": "Isolated live PostgreSQL + HTTP provider double; main data untouched",
+  "cases": [
+    {
+      "fixture": "respuesta",
+      "analysis_code": "AN-000000000001",
+      "transport_status": "RESPONSE_RECEIVED",
+      "request_status": "REQUESTED",
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=f71bae53-dd8d-45c8-a65f-7958a2e23c00",
+      "identity_preserved": true,
+      "metadata": {
+        "usage": {
+          "total_tokens": 54,
+          "prompt_tokens": 42,
+          "completion_tokens": 12
+        },
+        "request_id": "controlled-request-id",
+        "duration_ms": 1719,
+        "response_id": "controlled-reply",
+        "finish_reason": "stop",
+        "provider_mode": "CONTROLLED_PROVIDER_TEST",
+        "response_model": "Phi-4-mini-instruct"
+      }
+    },
+    {
+      "fixture": "fallo",
+      "analysis_code": "AN-000000000002",
+      "transport_status": "FAILED",
+      "request_status": "FAILED",
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=91f28edb-b1cf-4088-8a7d-7d70189109f2",
+      "identity_preserved": true,
+      "metadata": {
+        "request_id": "controlled-request-id",
+        "duration_ms": 422,
+        "http_status": 503,
+        "provider_mode": "CONTROLLED_PROVIDER_TEST"
+      }
+    },
+    {
+      "fixture": "pendiente",
+      "analysis_code": "AN-000000000003",
+      "transport_status": "NOT_STARTED",
+      "request_status": "PENDING",
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=f8c06bdb-c199-4c20-a080-33df1d428067",
+      "identity_preserved": true,
+      "metadata": null
+    }
+  ]
+}
