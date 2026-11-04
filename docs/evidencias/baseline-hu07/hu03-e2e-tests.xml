@@ -1,0 +1,22 @@
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="14.301234999999998">
+<testsuite name="auth.spec.ts" timestamp="2026-11-04T15:27:17.553Z" hostname="auth-desktop" tests="4" failures="0" skipped="0" time="6.044" errors="0">
+<testcase name="HU-03: obligatorios, URL protegida y error genérico con servicios reales" classname="auth.spec.ts" time="1.439">
+</testcase>
+<testcase name="HU-03: login, recarga, permisos y logout real Verificador" classname="auth.spec.ts" time="1.481">
+</testcase>
+<testcase name="HU-03: login, recarga, permisos y logout real Supervisor/Editor" classname="auth.spec.ts" time="1.579">
+</testcase>
+<testcase name="HU-03: login, recarga, permisos y logout real Administrador" classname="auth.spec.ts" time="1.545">
+</testcase>
+</testsuite>
+<testsuite name="auth.spec.ts" timestamp="2026-11-04T15:27:17.553Z" hostname="auth-mobile" tests="4" failures="0" skipped="0" time="5.952" errors="0">
+<testcase name="HU-03: obligatorios, URL protegida y error genérico con servicios reales" classname="auth.spec.ts" time="1.398">
+</testcase>
+<testcase name="HU-03: login, recarga, permisos y logout real Verificador" classname="auth.spec.ts" time="1.48">
+</testcase>
+<testcase name="HU-03: login, recarga, permisos y logout real Supervisor/Editor" classname="auth.spec.ts" time="1.564">
+</testcase>
+<testcase name="HU-03: login, recarga, permisos y logout real Administrador" classname="auth.spec.ts" time="1.51">
+</testcase>
+</testsuite>
+</testsuites>

@@ -62,6 +62,10 @@ class Content(Identity, Base):
         ),
         CheckConstraint("content_type <> 'URL' OR source_url IS NOT NULL", name="url_required"),
         CheckConstraint(
+            "text_origin IS NULL OR text_origin IN ('MANUAL','AUTOMATIC')",
+            name="text_origin_domain",
+        ),
+        CheckConstraint(
             "extraction_status IN ('NOT_REQUESTED','READY','NO_TEXT','FAILED')",
             name="extraction_domain",
         ),
@@ -78,6 +82,7 @@ class Content(Identity, Base):
     raw_text: Mapped[str | None] = mapped_column(Text)
     extracted_text: Mapped[str | None] = mapped_column(Text)
     source_url: Mapped[str | None] = mapped_column(Text)
+    text_origin: Mapped[str | None] = mapped_column(String(16))
     storage_uri: Mapped[str | None] = mapped_column(Text)
     mime_type: Mapped[str | None] = mapped_column(String(120))
     original_filename: Mapped[str | None] = mapped_column(String(255))

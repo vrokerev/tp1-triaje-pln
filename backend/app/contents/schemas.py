@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -30,7 +31,35 @@ class ContentRecord(BaseModel):
     raw_text: str
     created_at: datetime
     analysis_status: str
+    source_url: str | None = None
+    text_origin: str | None = None
+    extraction_status: str = "NOT_REQUESTED"
 
 
 class RegistrationResult(ContentRecord):
     replayed: bool
+
+
+class UrlInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+    source_url: str = Field(strict=True, min_length=1, max_length=4096)
+
+    @field_validator("source_url")
+    @classmethod
+    def valid_url(cls, value):
+        from app.contents.extraction import validate_url
+
+        validate_url(value)
+        return value
+
+
+class UrlRegistration(TextInput, UrlInput):
+    text_origin: Literal["MANUAL", "AUTOMATIC"]
+    extraction_receipt: str | None = Field(default=None, max_length=100)
+
+
+class ExtractionResult(BaseModel):
+    status: Literal["READY", "NO_TEXT", "FAILED"]
+    message: str
+    text: str | None = None
+    extraction_receipt: str | None = None

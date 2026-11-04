@@ -2,8 +2,10 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { contentRequest, MAX_TEXT_CHARACTERS } from './content-api'
 import type { ContentRecord } from './content-api'
+import UrlRegistration from './UrlRegistration'
 
 export default function TextRegistration() {
+  const [mode, setMode] = useState<'text' | 'url'>('text')
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -30,13 +32,13 @@ export default function TextRegistration() {
   }
 
   return <section className="future-view" aria-labelledby="new-text-title">
-    <div className="page-intro"><p className="access-caption">REGISTRO DE CONTENIDO</p><h1 id="new-text-title">Nuevo análisis</h1><p>Registra el texto original para crear un caso de triaje. El análisis de PLN se incorporará en una historia posterior.</p></div>
+    <div className="page-intro"><p className="access-caption">REGISTRO DE CONTENIDO</p><h1 id="new-text-title">Nuevo análisis</h1><p>Registra texto o una URL con su contenido para crear un caso de triaje. El análisis de PLN se incorporará en una historia posterior.</p></div>
     <section className="surface">
-      <div role="tablist" aria-label="Tipo de contenido" className="content-tabs"><button type="button" role="tab" aria-selected="true" aria-controls="text-panel" id="text-tab">Texto</button>
-        <button type="button" role="tab" aria-selected="false" disabled aria-describedby="future-formats">Enlace (pendiente)</button>
+      <div role="tablist" aria-label="Tipo de contenido" className="content-tabs" onKeyDown={event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); const next = event.key === 'Home' ? 'text' : event.key === 'End' ? 'url' : mode === 'text' ? 'url' : 'text'; setMode(next); document.getElementById(`${next}-tab`)?.focus() } }}><button type="button" role="tab" aria-selected={mode === 'text'} tabIndex={mode === 'text' ? 0 : -1} aria-controls="text-panel" id="text-tab" onClick={() => setMode('text')}>Texto</button>
+        <button type="button" role="tab" aria-selected={mode === 'url'} tabIndex={mode === 'url' ? 0 : -1} aria-controls="url-panel" id="url-tab" onClick={() => setMode('url')}>Enlace</button>
         <button type="button" role="tab" aria-selected="false" disabled aria-describedby="future-formats">Archivo / imagen (pendiente)</button></div>
-      <p id="future-formats" className="helper-text">Enlaces, archivos y contexto adicional están pendientes de sus historias. Esta operación registra solo texto.</p>
-      <div id="text-panel" role="tabpanel" aria-labelledby="text-tab"><form onSubmit={event => void submit(event)} noValidate className="text-registration-form" aria-busy={busy}>
+      <p id="future-formats" className="helper-text">Texto y Enlace disponibles. Archivos y contexto adicional pendientes de sus historias.</p>
+      <div hidden={mode !== 'text'} id="text-panel" role="tabpanel" aria-labelledby="text-tab"><form onSubmit={event => void submit(event)} noValidate className="text-registration-form" aria-busy={busy}>
         <label htmlFor="raw-text">Contenido textual <span aria-hidden="true">*</span></label>
         <p id="raw-text-help" className="helper-text">Obligatorio. Hasta 100 000 caracteres. Se conservan el texto enviado, las tildes y los saltos de línea.</p>
         <textarea id="raw-text" name="raw_text" rows={10} value={text} disabled={busy} required aria-invalid={!!error} aria-describedby={`raw-text-help raw-text-count${error ? ' raw-text-error' : ''}`}
@@ -46,8 +48,9 @@ export default function TextRegistration() {
         <button type="submit" disabled={busy || !!saved}>{busy ? 'Registrando contenido…' : 'Registrar contenido'}</button>
         {busy && <p role="status">Confirmando el registro con el servidor…</p>}
       </form></div>
+      <div hidden={mode !== 'url'} id="url-panel" role="tabpanel" aria-labelledby="url-tab"><UrlRegistration /></div>
     </section>
-    {saved && <section className="surface registration-success" aria-label="Confirmación de registro">
+    {saved && mode === 'text' && <section className="surface registration-success" aria-label="Confirmación de registro">
       <p role="status">Contenido registrado correctamente. Análisis de PLN pendiente.</p>
       <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl>
       <div className="record-actions"><Link className="text-link" to={`/contenidos/${saved.content_id}`}>Abrir contenido registrado</Link><Link className="text-link" to={`/procesamiento?contenido=${saved.content_id}`}>Continuar al procesamiento</Link>

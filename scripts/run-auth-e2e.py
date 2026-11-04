@@ -3,6 +3,7 @@
 import json
 import os
 import secrets
+import socket
 import subprocess
 import sys
 import time
@@ -20,12 +21,24 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
 root = Path(__file__).resolve().parents[1]
+runner_lock = socket.socket()
+try:
+    runner_lock.bind(("127.0.0.1", 18083))
+except OSError:
+    runner_lock.close()
+    raise SystemExit(
+        "Otra suite E2E usa los puertos compartidos; ejecute los runners secuencialmente."
+    ) from None
 is_admin = "--admin" in sys.argv
 is_supervision = "--supervision" in sys.argv
 is_responsive = "--responsive" in sys.argv
 is_text = "--text" in sys.argv
+is_url = "--url" in sys.argv
+fixtures = None
 config_file = (
-    "tests/playwright.text.config.ts"
+    "tests/playwright.url.config.ts"
+    if is_url
+    else "tests/playwright.text.config.ts"
     if is_text
     else "tests/playwright.responsive.config.ts"
     if is_responsive
@@ -70,20 +83,22 @@ try:
         command.upgrade(config, "head")
     passwords = {email: secrets.token_urlsafe(24) for email in DEMO_ACCOUNTS.values()}
     prepare_accounts(engine, passwords.__getitem__)
-    if is_supervision or is_responsive or is_text:
+    if is_supervision or is_responsive or is_text or is_url:
         from app.auth.security import hash_password
         from app.models import User
         from sqlalchemy.orm import Session
 
         email = (
-            "demo.verificador2@tp1.invalid" if is_text else "demo.editor2@tp1.invalid"
+            "demo.verificador2@tp1.invalid"
+            if (is_text or is_url)
+            else "demo.editor2@tp1.invalid"
         )
         passwords[email] = secrets.token_urlsafe(24)
         with Session(engine) as session:
             session.add(
                 User(
                     email=email,
-                    role="VERIFIER" if is_text else "SUPERVISOR",
+                    role="VERIFIER" if (is_text or is_url) else "SUPERVISOR",
                     is_demo=True,
                     is_active=True,
                     password_hash=hash_password(passwords[email]),
@@ -121,19 +136,28 @@ try:
             for role, email in DEMO_ACCOUNTS.items()
         }
     )
-    if is_supervision or is_responsive or is_text:
+    if is_supervision or is_responsive or is_text or is_url:
         entries = json.loads(env["AUTH_E2E_CREDENTIALS"])
-        entries["VERIFIER2" if is_text else "SUPERVISOR2"] = {
+        entries["VERIFIER2" if (is_text or is_url) else "SUPERVISOR2"] = {
             "email": email,
             "password": passwords[email],
         }
         env["AUTH_E2E_CREDENTIALS"] = json.dumps(entries)
+    if is_url:
+        from hu08_fixture import FixtureServers
+
+        fixtures = FixtureServers().__enter__()
+        env.update(
+            HU08_HTTP_PORT=str(fixtures.http.server_port),
+            HU08_HTTPS_PORT=str(fixtures.https.server_port),
+            HU08_CA_FILE=str(fixtures.ca_file),
+        )
     api = subprocess.Popen(
         [
             sys.executable,
             "-m",
             "uvicorn",
-            "app.main:create_app",
+            "scripts.hu08_test_app:create_app" if is_url else "app.main:create_app",
             "--factory",
             "--host",
             "127.0.0.1",
@@ -182,7 +206,9 @@ try:
     )
     exit_code = result.returncode
     report = root / (
-        "docs/evidencias/hu07-e2e-tests.xml"
+        "docs/evidencias/hu08-e2e-tests.xml"
+        if is_url
+        else "docs/evidencias/hu07-e2e-tests.xml"
         if is_text
         else "docs/evidencias/hu06-e2e-tests.xml"
         if is_responsive
@@ -210,8 +236,11 @@ finally:
         except subprocess.TimeoutExpired:
             child.kill()
             child.wait()
+    if fixtures:
+        fixtures.__exit__(None, None, None)
     engine.dispose()
     with admin.begin() as connection:
         connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
     admin.dispose()
+    runner_lock.close()
 sys.exit(exit_code)

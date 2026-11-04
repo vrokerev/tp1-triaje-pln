@@ -20,6 +20,18 @@ class Settings(BaseSettings):
     session_cookie_secure: bool = False
     session_cookie_samesite: Literal["strict", "lax", "none"] = "strict"
     session_ttl_minutes: int = 60
+    link_receipt_secret: SecretStr | None = None
+
+    @field_validator("link_receipt_secret", mode="before")
+    @classmethod
+    def valid_receipt_secret(cls, value):
+        if value in (None, ""):
+            return None
+        raw = value.get_secret_value() if isinstance(value, SecretStr) else value
+        if len(raw) < 32:
+            raise ValueError("LINK_RECEIPT_SECRET requiere al menos 32 caracteres")
+        return value
+
     cors_origins: list[str] = ["http://127.0.0.1:5173", "http://localhost:5173"]
 
     @model_validator(mode="after")

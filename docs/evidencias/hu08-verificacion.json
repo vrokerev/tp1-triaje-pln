@@ -1,0 +1,73 @@
+{
+  "verified_at": "2026-11-04T16:27:25.024784+00:00",
+  "scope": "HU-01..HU-08 (HU-06 remains partial)",
+  "alembic_revision": "0003_url_origin",
+  "reports": {
+    "backend-tests.xml": {
+      "passed": 176,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu06-e2e-tests.xml": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu07-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu08-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 293,
+  "hu08_original_acceptance": {
+    "CA01": "fulfilled",
+    "CA02": "fulfilled",
+    "CA03": "fulfilled",
+    "CA04": "fulfilled",
+    "CA05": "fulfilled"
+  },
+  "screenshots_sha256": {
+    "hu08-confirmacion-1280.png": "b67467769039753703cd76d65603af00c184a618f32244fdd22d6ac784b045c3",
+    "hu08-confirmacion-390.png": "942f381e0bf7a29475dabc2b05a72cf9f04d30f9d906ff3f014ff67229ba0443",
+    "hu08-detalle-1280.png": "6fafa7faff6d016212e627b90720c0ed700d2a6fc65c4ff6ed2e935e4183fd45",
+    "hu08-detalle-390.png": "9256f8d0db67d4858d5b99186302f154c6c388c549e06b73a677dd9c9d1172c4",
+    "hu08-fallback-1280.png": "f464a0924ef16d48d2920dfa819bd371e1cd4546386f1d02484685553872f74f",
+    "hu08-fallback-390.png": "028b3bc549dfbf3f5425dd03f77f4cda5de1b43f46098de9202b7eb1549ccd09",
+    "hu08-preview-1280.png": "dd824c73489c9bd327972352b4770779bef4cf0e61ffae82c7af5c810275fa12",
+    "hu08-preview-390.png": "2a53272fcf99011698f5fd482382c6a33bbbc191c0164ead80cf397ed205377a"
+  },
+  "secret_scan": "all Git candidates scanned against private demo passwords and .env secrets; none detected",
+  "previous_evidence": "baseline-hu07 preserves originals from commit 53e722e",
+  "external_test_policy": "real controlled HTTP/TLS with numeric-IP test adapter and valid test CA; real isolated PostgreSQL; no public news dependency"
+}

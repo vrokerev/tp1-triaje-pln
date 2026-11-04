@@ -3,6 +3,7 @@ import { ApiError, authRequest } from './auth-api'
 export interface ContentRecord {
   content_id: string; analysis_id: string; created_by: string; raw_text: string;
   created_at: string; analysis_status: string
+  source_url?: string | null; text_origin?: 'MANUAL' | 'AUTOMATIC' | null; extraction_status?: string
 }
 export const MAX_TEXT_CHARACTERS = 100_000
 
@@ -15,7 +16,7 @@ export async function contentRequest<T>(path: string, init?: RequestInit): Promi
         403: 'Esta operación está disponible exclusivamente para el Verificador.',
         404: 'Contenido no disponible o sin autorización para consultarlo.',
         413: 'La solicitud supera el tamaño permitido. El texto se conserva.',
-        422: 'Revise el texto: es obligatorio, admite hasta 100 000 caracteres y no puede contener caracteres nulos.',
+        422: path.includes('/url') ? 'Revise la URL y el texto. Si utilizó extracción automática, recupérela nuevamente o aporte texto manual.' : 'Revise el texto: es obligatorio, admite hasta 100 000 caracteres y no puede contener caracteres nulos.',
         503: 'No se pudo confirmar la operación. El texto se conserva; reintente la misma solicitud.',
       }
       throw new ApiError(error.status, messages[error.status] ?? error.message)

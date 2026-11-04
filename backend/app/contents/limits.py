@@ -13,7 +13,8 @@ class TextBodyLimitMiddleware:
         if (
             scope["type"] != "http"
             or scope["method"] != "POST"
-            or scope["path"] != "/api/v1/contents/text"
+            or scope["path"]
+            not in {"/api/v1/contents/text", "/api/v1/contents/url", "/api/v1/contents/url/extract"}
         ):
             return await self.app(scope, receive, send)
         headers = dict(scope.get("headers", []))

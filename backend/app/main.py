@@ -9,7 +9,9 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.admin.router import router as admin_router
 from app.auth.router import LoginLimiter, router
+from app.contents.extraction import LinkExtractor
 from app.contents.limits import TextBodyLimitMiddleware
+from app.contents.receipts import ExtractionReceipts
 from app.contents.router import router as content_router
 from app.core.config import Settings, load_settings
 from app.database import build_engine
@@ -27,6 +29,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="TP1 · Base técnica", version="0.1.0", lifespan=lifespan)
     app.state.engine = engine
     app.state.settings = config
+    app.state.link_extractor = LinkExtractor()
+    app.state.extraction_receipts = ExtractionReceipts(
+        config.link_receipt_secret.get_secret_value().encode()
+        if config.link_receipt_secret
+        else None
+    )
     app.state.login_limiter = LoginLimiter()
     app.add_middleware(TextBodyLimitMiddleware)
     app.add_middleware(
@@ -49,7 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 revision = connection.execute(
                     text("SELECT version_num FROM alembic_version")
                 ).scalar_one()
-            if revision != "0002_auth_sessions":
+            if revision != "0003_url_origin":
                 return JSONResponse(status_code=503, content={"status": "not_ready"})
         except SQLAlchemyError:
             return JSONResponse(status_code=503, content={"status": "not_ready"})

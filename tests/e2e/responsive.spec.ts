@@ -4,6 +4,7 @@ import type { Page } from '../../frontend/node_modules/@playwright/test'
 const base = process.env.AUTH_E2E_BASE_URL!
 const api = 'http://127.0.0.1:18081/api/v1'
 const credentials = JSON.parse(process.env.AUTH_E2E_CREDENTIALS || '{}')
+let lastLogin = 0
 const views = [
   ['bandeja', 'Bandeja de análisis', 'Bandeja Pendiente'],
   ['nuevo-analisis', 'Nuevo análisis', 'Nuevo análisis'],
@@ -12,6 +13,10 @@ const views = [
   ['historial', 'Historial', 'Historial Pendiente'],
 ]
 async function login(page: Page, role: string) {
+  // Respect the unchanged production limit (30 logins/IP/minute) across 36 role logins.
+  const pause = Math.max(0, 2100 - (Date.now() - lastLogin))
+  if (pause) await page.waitForTimeout(pause)
+  lastLogin = Date.now()
   await page.goto(base + '/ingresar')
   await page.getByLabel('Correo electrónico').fill(credentials[role].email)
   await page.getByLabel('Contraseña').fill(credentials[role].password)

@@ -43,7 +43,7 @@ Terminal 1, backend:
 
 ```powershell
 Set-Location 'C:\Users\PC\Desktop\TESIS APLICACION'
-.\.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --app-dir backend --host 127.0.0.1 --port 18080 --reload
+.\.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --app-dir backend --host 127.0.0.1 --port 18080 --reload --no-access-log
 ```
 
 Terminal 2, frontend:
@@ -259,3 +259,23 @@ Evidencia de conectividad y conservación de fuentes, con los servidores iniciad
 ## Git y cambios
 
 Repositorio local preparado con `git init -b main`. Verificar `git status --short` y `git check-ignore .env frontend/.env .venv .tools .local`. No se creó un remoto ni se publicó nada. Contexto conserva sus bytes originales; se incluye como documentación fuente del proyecto. Los commits deben seleccionar archivos sin secretos y respetar el alcance aprobado. La versión ejecutada y resultados están en [el informe de entrega](docs/ENTREGA_HU01_HU02.md).
+
+
+## HU-08: enlaces como fuente
+
+**HU-08 completa; HU-06 sigue parcial.** Nuevo análisis → Enlace permite recuperar texto desde HTTP/HTTPS, revisarlo y adoptarlo explícitamente, o aportar texto manual ante fallos. URL original y procedencia se guardan con el caso `PENDING` en PostgreSQL. HU-07 sigue funcionando; no se ejecuta PLN ni se implementa HU-09.
+
+Migración aditiva requerida: `.\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini upgrade head`. Arrancar backend con `--no-access-log` para mantener la privacidad. La recuperación bloquea redes internas/metadatos, fija la IP validada, verifica TLS y valida cada redirección; límites de tiempo/tamaño/MIME. `LINK_RECEIPT_SECRET` es opcional en local y se configura como secreto compartido externo para múltiples workers.
+
+Entrega, matriz de los cinco criterios, seguridad, 293 pruebas y guion del profesor: [docs/ENTREGA_HU08.md](docs/ENTREGA_HU08.md).
+
+```powershell
+# Suite HU-08 aislada; no ejecutar simultáneamente con otros runners E2E
+.\.venv\Scripts\python.exe scripts/run-auth-e2e.py --url
+# Demostración estable con HTTPS controlado y PostgreSQL aislado (5175/18082)
+.\.venv\Scripts\python.exe scripts/run-link-demo.py
+# En otra terminal, con la demo abierta
+.\.venv\Scripts\python.exe scripts/verify-hu08-demo.py
+```
+
+Las mismas cuatro cuentas utilizan sus claves privadas existentes; no se regeneran. La demo no modifica la base principal y elimina solo su propio esquema temporal al detenerse con Ctrl+C. En la aplicación principal se conservan todas las defensas SSRF. El hostname de prueba solo funciona mediante la factory aislada, sin excepciones de producción. Evidencias previas conservadas en `docs/evidencias/baseline-hu07/`. Verificación vigente: `scripts/verify-hu08-delivery.py`; los informes HU-07 anteriores describen sus resultados históricos.

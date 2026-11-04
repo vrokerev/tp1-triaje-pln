@@ -40,7 +40,7 @@ Pruebas/herramientas nuevas: `frontend/tests/responsive.test.tsx`, `tests/e2e/re
 |---|---|---|
 | Inicio / login | Formulario accesible, validación y autenticación PostgreSQL, sesión y logout; Inicio autenticado y accesos de navegación | No se simulan nuevas operaciones |
 | Bandeja | Layout, encabezado, navegación y estructura de columnas adaptable | Consulta de análisis, búsqueda, filtros, orden y contadores |
-| Nuevo análisis | HU-07: formulario de texto, POST real, persistencia de contenido/caso pendiente, confirmación, consulta privada y recarga | Enlace, archivo, contexto adicional y ejecución de PLN siguen pendientes |
+| Nuevo análisis | HU-07/08: Texto y Enlace funcionales, extracción HTTP/TLS segura, fallback manual, POST real, persistencia de contenido/caso pendiente, confirmación, consulta privada y recarga | Archivo, contexto adicional y ejecución de PLN siguen pendientes |
 | Procesamiento | Panel de estado vacío explícito; navegación | Seguimiento real; no hay spinner/progreso ni transición automática ficticios |
 | Resultado | Panel vacío de recomendación/evidencia | PLN, prioridad, score, explicación, indicadores y decisiones editoriales |
 | Historial | Panel y estructura prevista de columnas | Consulta de versiones/eventos de un análisis real |
@@ -216,3 +216,6 @@ HU-01..05 siguen funcionando. HU-06 permanece PARCIAL por dependencias funcional
 Para HU-07, leer íntegramente sus CA/Gherkin y conectar el registro real de texto al espacio Nuevo análisis, reutilizando layout, campos y estados accesibles; definir validación/backend/persistencia y permisos antes de habilitar el botón. No activar solicitud PLN, scores o decisiones editoriales hasta sus HU. Integrar progresivamente enlaces, archivos, contexto, procesamiento y resultado mediante sus contratos autorizados, conservando la matriz responsive y las regresiones de roles/jerarquía. No se implementó HU-07 ni ninguna de esas operaciones.
 
 El repositorio permanece local. El commit de esta entrega identifica HU-06 como parcial, sin publicación ni secretos.
+
+
+**Actualización HU-08:** Enlace ya funciona con recuperación HTTP/HTTPS segura, revisión explícita y alternativa manual, persistencia y consulta privada. Los recorridos nuevos cubren 360/390/768/1280/1440 px. CA02 de HU-06 se amplía a esta modalidad; HU-06 continúa **PARCIAL** por Bandeja/Historial y acciones futuras. Véase [ENTREGA_HU08.md](ENTREGA_HU08.md).

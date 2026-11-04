@@ -70,9 +70,11 @@
 .surface { padding: 26px; border: 1px solid var(--line); background: #fff; border-radius: 12px; min-width: 0; margin-bottom: 22px; }
 .helper-text { color: var(--muted); font-size: 13px; line-height: 1.7; }
 .content-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.content-tabs [aria-selected="false"]:not(:disabled) { background: white; color: #244bdb; border: 1px solid #c9d5e6; }
 .content-tabs [aria-selected="true"] { background: #244bdb; color: white; }
 .text-registration-form { display: grid; gap: 12px; }
 .text-registration-form label { font-weight: 650; }
+.text-registration-form input { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #c9d5e6; border-radius: 8px; padding: 12px 14px; font: inherit; font-size: 16px; color: #172235; background: #fff; }
 .text-registration-form .helper-text { margin: 0; }
 .text-registration-form textarea { width: 100%; min-width: 0; min-height: 230px; resize: vertical; border: 1px solid #c9d5e6; border-radius: 8px; padding: 16px; font: inherit; font-size: 16px; line-height: 1.65; color: #172235; background: #fff; }
 .text-registration-form button { justify-self: end; }

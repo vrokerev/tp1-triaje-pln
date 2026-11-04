@@ -16,6 +16,9 @@ def record_data(content: Content, analysis: Analysis):
         raw_text=content.raw_text,
         created_at=content.created_at,
         analysis_status=analysis.request_status,
+        source_url=content.source_url,
+        text_origin=content.text_origin,
+        extraction_status=content.extraction_status,
     )
 
 
@@ -27,13 +30,15 @@ def find_request(session: Session, key: UUID):
     ).first()
 
 
-def replay(row, user_id: UUID, raw_text: str):
+def replay(row, user_id: UUID, raw_text: str, source_url=None, text_origin=None):
     content, analysis = row
     if (
         content.created_by != user_id
         or analysis.requested_by != user_id
-        or content.content_type != "TEXT"
+        or content.content_type != ("URL" if source_url is not None else "TEXT")
         or content.raw_text != raw_text
+        or content.source_url != source_url
+        or (source_url is not None and content.text_origin != text_origin)
     ):
         raise HTTPException(
             409, "La solicitud no coincide con un registro disponible. Inicie un nuevo registro."
@@ -41,7 +46,15 @@ def replay(row, user_id: UUID, raw_text: str):
     return {**record_data(content, analysis), "replayed": True}
 
 
-def register_text(session: Session, user_id: UUID, key: UUID, raw_text: str):
+def register_text(
+    session: Session,
+    user_id: UUID,
+    key: UUID,
+    raw_text: str,
+    source_url=None,
+    text_origin=None,
+    validate_automatic=None,
+):
     # FOR SHARE impide que cambie el rol del creador durante la escritura.
     user = session.scalar(
         select(User)
@@ -53,9 +66,23 @@ def register_text(session: Session, user_id: UUID, key: UUID, raw_text: str):
         raise HTTPException(403, "Solo un Verificador activo puede registrar contenido")
     existing = find_request(session, key)
     if existing:
-        return replay(existing, user.id, raw_text)
+        return replay(existing, user.id, raw_text, source_url, text_origin)
+    if source_url is not None and text_origin == "AUTOMATIC":
+        if validate_automatic is None or not validate_automatic():
+            raise HTTPException(
+                422, "La recuperación venció o cambió. Recupere otra vez o aporte texto manual."
+            )
     try:
-        content = Content(created_by=user.id, content_type="TEXT", raw_text=raw_text)
+        automatic = source_url is not None and text_origin == "AUTOMATIC"
+        content = Content(
+            created_by=user.id,
+            content_type="URL" if source_url is not None else "TEXT",
+            raw_text=raw_text,
+            source_url=source_url,
+            text_origin=text_origin,
+            extracted_text=raw_text if automatic else None,
+            extraction_status="READY" if automatic else "NOT_REQUESTED",
+        )
         session.add(content)
         session.flush()
         case_id = uuid4()
@@ -79,7 +106,7 @@ def register_text(session: Session, user_id: UUID, key: UUID, raw_text: str):
         session.rollback()
         existing = find_request(session, key)
         if existing:
-            return replay(existing, user_id, raw_text)
+            return replay(existing, user_id, raw_text, source_url, text_origin)
         raise
 
 
@@ -90,7 +117,7 @@ def get_content(session: Session, user_id: UUID, content_id: UUID):
         .where(
             Content.id == content_id,
             Content.created_by == user_id,
-            Content.content_type == "TEXT",
+            Content.content_type.in_(["TEXT", "URL"]),
             Analysis.requested_by == user_id,
         )
     ).first()
