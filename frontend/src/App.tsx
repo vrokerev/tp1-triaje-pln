@@ -14,7 +14,8 @@ export default function App() {
           <Route path="/estado" element={<Foundation />} />
           <Route path="/inicio" element={<ProtectedArea view="inicio" />} />
           <Route path="/bandeja" element={<ProtectedArea view="bandeja" />} />
-          <Route path="/nuevo-analisis" element={<ProtectedArea view="nuevo-analisis" />} />
+          <Route path="/nuevo-analisis" element={<ProtectedArea role="VERIFIER" view="nuevo-analisis" />} />
+          <Route path="/contenidos/:contentId" element={<ProtectedArea role="VERIFIER" view="content-detail" />} />
           <Route path="/procesamiento" element={<ProtectedArea view="procesamiento" />} />
           <Route path="/resultado" element={<ProtectedArea view="resultado" />} />
           <Route path="/historial" element={<ProtectedArea view="historial" />} />

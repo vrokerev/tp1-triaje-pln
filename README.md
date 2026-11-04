@@ -1,6 +1,6 @@
 # TP1 ISW · Fundamentos, autenticación y administración
 
-HU-01 a HU-05 funcionales y **HU-06 parcialmente cumplida**. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye autenticación, roles y relación Supervisor–Verificador reales dentro de un layout adaptable compartido. Las ocho vistas del prototipo tienen presentación y navegación; las funciones posteriores muestran «Funcionalidad pendiente de implementación». No se simulan análisis ni persistencia. Véase la [entrega HU-06](docs/ENTREGA_HU06.md) para criterios y escenarios pendientes. HU-07 no se inició. El diagnóstico se conserva en `/estado`.
+HU-01 a HU-05 y **HU-07 funcionales**; **HU-06 continúa PARCIAL**. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye autenticación, roles, jerarquía y registro de texto con caso pendiente, confirmación y consulta privada después de recargar. Las funciones posteriores siguen identificadas como pendientes; no se ejecuta ni simula PLN. Véase la [entrega HU-07](docs/ENTREGA_HU07.md) y la [matriz HU-06 actualizada](docs/ENTREGA_HU06.md). HU-08 no se inició. El diagnóstico se conserva en `/estado`.
 
 ## Requisitos en Windows
 
@@ -92,13 +92,14 @@ Pruebas E2E con ambos servidores encendidos; Chromium se descarga en `.local/pla
 
 El test E2E de fundamentos ejecuta escritorio y móvil contra API/BD reales, sin interceptar respuestas. Los tests unitarios React que usan dobles HTTP verifican interacciones/mensajes, no acreditan persistencia o autenticación real.
 
-Pruebas HU-03 a HU-06 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
+Pruebas HU-03 a HU-07 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --admin
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --supervision
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --responsive
+.\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --text
 ```
 
 El runner genera claves aleatorias solo en memoria, migra un esquema aislado, prueba los tres roles y elimina exclusivamente sus recursos de prueba. No guarda claves, cookies, traces o videos. Las capturas se toman sin contraseña y el XML se sanitiza. Requiere haber instalado Chromium con `scripts/e2e.ps1 -InstallBrowser`. Los servidores temporales se terminan al finalizar; los servicios principales siguen funcionando.
@@ -172,22 +173,42 @@ Layout, sidebar de escritorio, encabezado, menú móvil y controles de sesión c
 | `/ingresar` | Inicio/login real, público |
 | `/inicio` | Inicio autenticado común |
 | `/verificacion` | Área Verificador existente, conservada |
-| `/bandeja`, `/nuevo-analisis`, `/procesamiento`, `/resultado`, `/historial` | Presentaciones futuras sin datos de negocio; sesión válida de cualquier rol; sin permisos nuevos sobre operaciones |
+| `/bandeja`, `/procesamiento`, `/resultado`, `/historial` | Presentaciones futuras; sesión válida. Procesamiento puede consultar el caso propio pendiente con `?contenido=UUID`; no ejecuta PLN |
+| `/nuevo-analisis` | Formulario de texto funcional, solo Verificador |
+| `/contenidos/:id` | Detalle recuperado de PostgreSQL, solo el Verificador creador |
 | `/supervision` | Área exclusiva Supervisor/Editor; gestión de casos pendiente |
 | `/administracion` | Solo ADMIN; usuarios, roles, historial de roles y supervisores reales |
 
-Las restricciones existentes siguen comprobándose en FastAPI. Para las presentaciones comunes se valida la sesión/rol actual mediante el endpoint existente del área del usuario; no hay endpoints nuevos ni API de análisis. El formulario de Nuevo análisis está deshabilitado con explicación. Procesamiento no muestra progreso ficticio y Resultado no muestra score ni prioridad inventados. Bandeja/Historial muestran estructura de columnas sin registros consultados; no se presentan como consultas implementadas.
+Las restricciones existentes siguen comprobándose en FastAPI. HU-07 habilita únicamente texto en Nuevo análisis; Enlace, Archivo/imagen y contexto adicional siguen pendientes. Procesamiento no muestra progreso ficticio y Resultado no muestra score ni prioridad inventados. Bandeja/Historial mantienen estructuras sin consulta real de registros. La matriz original HU-06 se actualizó con el formulario y consulta de texto funcionales; todavía no está DONE.
 
 HU-06 **no está DONE**: E3 exige consultar registros/acciones de una Bandeja o Historial real. Esa evidencia y las acciones esenciales de vistas futuras siguen dependiendo de las siguientes HU. Las pruebas de tablas administrativas acreditan su adaptación actual, pero no sustituyen el escenario original.
 
-Verificación final: **156 pruebas aprobadas** (81 backend, 29 frontend y 46 E2E). Las 24 nuevas E2E cubren 360, 390, 768, 1280 y 1440 px, más reflujo equivalente a 200 % (viewport CSS 720×480, escala de dispositivo 2). Esto no se presenta como una comprobación del zoom nativo del navegador. Se incluyen 16 capturas de las ocho vistas a 390/1280 px.
+HU-06 se entregó con 156 pruebas aprobadas. HU-07 eleva la verificación a **200 aprobadas** (105 backend, 39 frontend y 56 E2E). Se conserva la matriz de cinco anchos y reflujo equivalente a 200 %; no se presenta como zoom nativo. Las 10 E2E nuevas registran/recuperan texto real y prueban permisos, red e idempotencia en 360, 390, 768, 1280 y 1440 px. Se añaden ocho capturas de registro/confirmación/detalle/estado pendiente a 390/1280 px.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/verify-hu06-preservation.py
-.\.venv\Scripts\python.exe scripts/verify-hu06-delivery.py
+.\.venv\Scripts\python.exe scripts/verify-hu07-preservation.py
+.\.venv\Scripts\python.exe scripts/verify-hu07-delivery.py
 ```
 
-El primer comando compara usuarios, relaciones y datos previos con la firma privada capturada para esta entrega; excluye las sesiones creadas/revocadas por las comprobaciones. Si después realiza cambios legítimos desde Administración, la comparación detectará esos cambios: no es una validación que deba pasar después de modificar los datos. El segundo consolida evidencias y revisa que no haya secretos en archivos de Git/no ignorados. No restablece cuentas ni datos.
+Los comandos actuales HU-07 comparan registros preexistentes y credenciales con firmas privadas, permitiendo nuevas altas de contenido; excluyen sesiones creadas/revocadas por las comprobaciones. Si cambia legítimamente roles o relaciones, la comparación detectará esos cambios y no debe interpretarse como una regresión automática. El segundo consolida evidencias actuales y revisa secretos. No restablecen cuentas ni datos; los verificadores HU-06 anteriores quedan como herramientas de la entrega histórica.
+
+## HU-07: registrar y recuperar texto
+
+Abrir `/ingresar` con la cuenta Verificador → Nuevo análisis → Texto → escribir o pegar contenido → **Registrar contenido**. Se muestra «Contenido registrado correctamente. Análisis de PLN pendiente», UUID internos y enlaces **Abrir contenido registrado** y **Continuar al procesamiento**. El detalle vuelve a consultar PostgreSQL y sigue disponible después de recargar. Ninguna operación llama a Foundry ni calcula prioridades, scores o decisiones editoriales.
+
+- `POST /api/v1/contents/text`: sesión VERIFIER, Origin permitido y JSON `{raw_text, idempotency_key}`. Crea Content + Analysis pendiente en una sola transacción; 201 en creación, 200 en reintento idéntico.
+- `GET /api/v1/contents/{content_id}`: sesión VERIFIER y propiedad del registro; ajeno/inexistente devuelve el mismo 404. Supervisor/Administrador reciben 403. El creador se toma de la sesión, nunca del navegador.
+
+Máximo 100 000 caracteres Unicode; el límite de transporte es 1 500 000 bytes, incluso sin Content-Length. Se rechazan vacío, solo espacios, NUL y Unicode inválido; se conserva el texto enviado sin trim/normalización. HTML se almacena/presenta como texto literal.
+
+Una clave UUID se conserva en memoria mientras se reintenta el mismo texto. UNIQUE en `Analysis.idempotency_key` evita duplicados incluso concurrentes; cambiar el texto o iniciar explícitamente **Registrar otro contenido** crea una acción nueva. No se deduplican globalmente textos iguales. Al fallar se conserva el formulario; no se guardan borradores ni textos en localStorage/sessionStorage. Una recarga completa pierde un borrador o clave todavía no confirmados: copie el texto antes de abandonar un envío incierto.
+
+Se reutilizan las tablas existentes. El caso tiene estado `PENDING`, sin prioridad/score/modelo; `internal/<UUID>` satisface el campo técnico obligatorio existente, sin implementar la codificación de HU-11. No hay migración nueva. El detalle mínimo no implementa Bandeja, búsqueda, Historial ni asignación de casos.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify-hu07-preservation.py
+.\.venv\Scripts\python.exe scripts/verify-hu07-delivery.py
+```
 
 ## Configuración de sesión y futuro despliegue
 

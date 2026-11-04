@@ -9,6 +9,8 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.admin.router import router as admin_router
 from app.auth.router import LoginLimiter, router
+from app.contents.limits import TextBodyLimitMiddleware
+from app.contents.router import router as content_router
 from app.core.config import Settings, load_settings
 from app.database import build_engine
 
@@ -26,6 +28,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.engine = engine
     app.state.settings = config
     app.state.login_limiter = LoginLimiter()
+    app.add_middleware(TextBodyLimitMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=config.cors_origins,
@@ -69,4 +72,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(router)
     app.include_router(admin_router)
+    app.include_router(content_router)
     return app

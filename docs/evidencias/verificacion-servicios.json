@@ -1,12 +1,13 @@
 {
-  "verified_at": "2026-11-04T09:39:29.905774-05:00",
+  "verified_at": "2026-11-04T10:40:44.173225-05:00",
   "scope": [
     "HU-01",
     "HU-02",
     "HU-03",
     "HU-04",
     "HU-05",
-    "HU-06"
+    "HU-06",
+    "HU-07"
   ],
   "hu06_status": "partial: visual shell implemented; future business scenarios pending",
   "python": "3.12.4",

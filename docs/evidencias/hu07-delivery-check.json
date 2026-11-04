@@ -1,0 +1,88 @@
+{
+  "verified_at": "2026-11-04T15:40:47.246188+00:00",
+  "hu07_status": "COMPLETE",
+  "hu06_status": "PARTIAL",
+  "tests": {
+    "backend-tests.xml": {
+      "passed": 105,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu06-e2e-tests.xml": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu07-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 200,
+  "screenshots": [
+    {
+      "path": "docs/evidencias/hu07-formulario-390.png",
+      "sha256": "bea256abf98b18b70fc199e3472d9ea24b6ca7daa832b45a25239dc69e19d3c7"
+    },
+    {
+      "path": "docs/evidencias/hu07-formulario-1280.png",
+      "sha256": "2c79470e3a40da843741b0bde012c096408f20b437605dfe9a0493d17471ff1a"
+    },
+    {
+      "path": "docs/evidencias/hu07-confirmacion-390.png",
+      "sha256": "dd9ff8878dea9bd7654f6d847fc870d3428ae807e0fc41668a047faeb2cd2868"
+    },
+    {
+      "path": "docs/evidencias/hu07-confirmacion-1280.png",
+      "sha256": "40f28f307aaad4d9f2b6b871fe8347939029cfb2a7f4401503364fb65711d17f"
+    },
+    {
+      "path": "docs/evidencias/hu07-detalle-390.png",
+      "sha256": "fe945bfc051f01d92039a80554566d72904812efe2f1d791a1b36a3305d303ba"
+    },
+    {
+      "path": "docs/evidencias/hu07-detalle-1280.png",
+      "sha256": "21f931c9867a70afae7d59a9ef9cb44d9507f7049e96bfdfa2dfa406f167e6ce"
+    },
+    {
+      "path": "docs/evidencias/hu07-pendiente-390.png",
+      "sha256": "c38bf3b4516299b88613a2136c28003591565f41d883da0b829a1619e217fae0"
+    },
+    {
+      "path": "docs/evidencias/hu07-pendiente-1280.png",
+      "sha256": "937cd30be5461ff09d3951c587daa55c64a630fa29be669f83a5e5a8c444df5d"
+    }
+  ],
+  "postgresql_revision": "0002_auth_sessions",
+  "new_migration_required": false,
+  "existing_records_and_demo_credentials_preserved": true,
+  "secrets_absent_from_git_files": true,
+  "contexto_unchanged": true,
+  "business_scope": "TEXT content + pending case, private retrieval, no PLN execution"
+}

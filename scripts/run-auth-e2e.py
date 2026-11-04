@@ -23,8 +23,11 @@ root = Path(__file__).resolve().parents[1]
 is_admin = "--admin" in sys.argv
 is_supervision = "--supervision" in sys.argv
 is_responsive = "--responsive" in sys.argv
+is_text = "--text" in sys.argv
 config_file = (
-    "tests/playwright.responsive.config.ts"
+    "tests/playwright.text.config.ts"
+    if is_text
+    else "tests/playwright.responsive.config.ts"
     if is_responsive
     else "tests/playwright.supervision.config.ts"
     if is_supervision
@@ -67,18 +70,20 @@ try:
         command.upgrade(config, "head")
     passwords = {email: secrets.token_urlsafe(24) for email in DEMO_ACCOUNTS.values()}
     prepare_accounts(engine, passwords.__getitem__)
-    if is_supervision or is_responsive:
+    if is_supervision or is_responsive or is_text:
         from app.auth.security import hash_password
         from app.models import User
         from sqlalchemy.orm import Session
 
-        email = "demo.editor2@tp1.invalid"
+        email = (
+            "demo.verificador2@tp1.invalid" if is_text else "demo.editor2@tp1.invalid"
+        )
         passwords[email] = secrets.token_urlsafe(24)
         with Session(engine) as session:
             session.add(
                 User(
                     email=email,
-                    role="SUPERVISOR",
+                    role="VERIFIER" if is_text else "SUPERVISOR",
                     is_demo=True,
                     is_active=True,
                     password_hash=hash_password(passwords[email]),
@@ -116,9 +121,12 @@ try:
             for role, email in DEMO_ACCOUNTS.items()
         }
     )
-    if is_supervision or is_responsive:
+    if is_supervision or is_responsive or is_text:
         entries = json.loads(env["AUTH_E2E_CREDENTIALS"])
-        entries["SUPERVISOR2"] = {"email": email, "password": passwords[email]}
+        entries["VERIFIER2" if is_text else "SUPERVISOR2"] = {
+            "email": email,
+            "password": passwords[email],
+        }
         env["AUTH_E2E_CREDENTIALS"] = json.dumps(entries)
     api = subprocess.Popen(
         [
@@ -174,7 +182,9 @@ try:
     )
     exit_code = result.returncode
     report = root / (
-        "docs/evidencias/hu06-e2e-tests.xml"
+        "docs/evidencias/hu07-e2e-tests.xml"
+        if is_text
+        else "docs/evidencias/hu06-e2e-tests.xml"
         if is_responsive
         else "docs/evidencias/hu05-e2e-tests.xml"
         if is_supervision

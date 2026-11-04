@@ -5,6 +5,7 @@ import AppLayout from '../src/ui/AppLayout'
 import PendingView, { pendingViews } from '../src/ui/PendingView'
 import Confirmation from '../src/ui/Confirmation'
 import type { Identity, Role } from '../src/auth-api'
+import TextRegistration from '../src/TextRegistration'
 
 // Datos de presentación exclusivamente unitarios; no acreditan identidad ni persistencia.
 for (const view of Object.keys(pendingViews) as (keyof typeof pendingViews)[]) {
@@ -12,10 +13,18 @@ for (const view of Object.keys(pendingViews) as (keyof typeof pendingViews)[]) {
     render(<MemoryRouter><PendingView view={view} /></MemoryRouter>)
     expect(screen.getByText('Funcionalidad pendiente de implementación')).toBeInTheDocument()
     for (const button of screen.queryAllByRole('button')) expect(button).toBeDisabled()
-    if (view === 'nuevo-analisis') expect(screen.getByLabelText('Contenido a analizar')).toBeDisabled()
     expect(screen.getByRole('link', { name: 'Volver a Inicio' })).toHaveAttribute('href', '/inicio')
   })
 }
+
+it('HU-06/07: Nuevo análisis habilita texto y mantiene otras modalidades pendientes', () => {
+  render(<MemoryRouter><TextRegistration /></MemoryRouter>)
+  expect(screen.getByLabelText('Contenido textual *')).toBeEnabled()
+  expect(screen.getByRole('tab', { name: 'Texto' })).toHaveAttribute('aria-selected', 'true')
+  expect(screen.getByRole('tab', { name: 'Enlace (pendiente)' })).toBeDisabled()
+  expect(screen.getByRole('tab', { name: 'Archivo / imagen (pendiente)' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Registrar contenido' })).toBeEnabled()
+})
 
 for (const role of ['VERIFIER', 'SUPERVISOR', 'ADMIN'] as Role[]) {
   it(`HU-06: navegación ${role} distingue vistas y operaciones restringidas`, () => {

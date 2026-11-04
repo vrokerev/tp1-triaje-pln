@@ -6,7 +6,7 @@ import { keepDialogFocus } from './dialogFocus'
 
 const common = [
   ['/inicio', 'Inicio', false], ['/bandeja', 'Bandeja', true],
-  ['/nuevo-analisis', 'Nuevo análisis', true], ['/procesamiento', 'Procesamiento', true],
+  ['/nuevo-analisis', 'Nuevo análisis', false], ['/procesamiento', 'Procesamiento', true],
   ['/resultado', 'Resultado', true], ['/historial', 'Historial', true],
 ] as const
 
@@ -31,7 +31,7 @@ export default function AppLayout({ user, heading, children, actions }: {
   }, [])
   function navigation() {
     return <nav aria-label="Navegación principal">
-      {(user ? common : [['/ingresar', 'Inicio', false] as const]).map(([path, label, pending]) =>
+      {(user ? common.filter(([path]) => path !== '/nuevo-analisis' || user.role === 'VERIFIER') : [['/ingresar', 'Inicio', false] as const]).map(([path, label, pending]) =>
         <NavLink key={path} to={path} onClick={close}><span>{label}</span>{pending && <small>Pendiente</small>}</NavLink>)}
       {user?.role === 'SUPERVISOR' && <NavLink to="/supervision" onClick={close}><span>Supervisión</span><small>Pendiente</small></NavLink>}
       {user?.role === 'ADMIN' && <NavLink to="/administracion" onClick={close}>Administración</NavLink>}

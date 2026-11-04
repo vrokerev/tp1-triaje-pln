@@ -2,7 +2,9 @@
 
 Fecha: 4 de noviembre de 2026, America/Bogota. Proyecto: `C:\Users\PC\Desktop\TESIS APLICACION`.
 
-**Estado: PARCIAL.** Se completó el trabajo de presentación, navegación y adaptación autorizado, manteniendo HU-01 a HU-05 reales. No se declara DONE: faltan acciones esenciales de vistas posteriores y el escenario original E3 de consultar registros/acciones de Bandeja o Historial reales. No se implementó HU-07.
+**Estado: PARCIAL.** Se completó el trabajo de presentación, navegación y adaptación autorizado, manteniendo HU-01 a HU-05 reales. No se declara DONE: faltan acciones esenciales de vistas posteriores y el escenario original E3 de consultar registros/acciones de Bandeja o Historial reales.
+
+**Actualización tras HU-07:** el formulario de texto de Nuevo análisis, su registro en FastAPI/PostgreSQL, la confirmación, el detalle privado y la continuación al estado pendiente ya son funcionales. HU-06 sigue PARCIAL por Bandeja/Historial y las acciones posteriores. Los resultados de 156 pruebas siguientes corresponden a la entrega original HU-06; la entrega HU-07 actualiza el total a 200. Véase [ENTREGA_HU07.md](ENTREGA_HU07.md).
 
 ## Resumen y verificación inicial
 
@@ -38,7 +40,7 @@ Pruebas/herramientas nuevas: `frontend/tests/responsive.test.tsx`, `tests/e2e/re
 |---|---|---|
 | Inicio / login | Formulario accesible, validación y autenticación PostgreSQL, sesión y logout; Inicio autenticado y accesos de navegación | No se simulan nuevas operaciones |
 | Bandeja | Layout, encabezado, navegación y estructura de columnas adaptable | Consulta de análisis, búsqueda, filtros, orden y contadores |
-| Nuevo análisis | Presentación de formato/contenido/contexto y etiquetas; formulario deshabilitado con explicación | Registro de texto/enlace/archivo, contexto, persistencia y solicitud de análisis |
+| Nuevo análisis | HU-07: formulario de texto, POST real, persistencia de contenido/caso pendiente, confirmación, consulta privada y recarga | Enlace, archivo, contexto adicional y ejecución de PLN siguen pendientes |
 | Procesamiento | Panel de estado vacío explícito; navegación | Seguimiento real; no hay spinner/progreso ni transición automática ficticios |
 | Resultado | Panel vacío de recomendación/evidencia | PLN, prioridad, score, explicación, indicadores y decisiones editoriales |
 | Historial | Panel y estructura prevista de columnas | Consulta de versiones/eventos de un análisis real |
@@ -83,7 +85,7 @@ Descripción original: «Como usuario del sistema, quiero utilizar las pantallas
 | CA literal | Evidencia actual | Estado honesto |
 |---|---|---|
 | CA01: Las vistas previstas —Inicio, Bandeja, Nuevo análisis, Procesamiento, Resultado, Historial, Supervisión y Administración— se adaptan al tamaño de pantalla. | Ocho presentaciones renderizadas; cinco anchos y reflujo equivalente; 16 capturas escritorio/móvil | Cumplido para la presentación de las ocho vistas; no implica negocio futuro implementado |
-| CA02: Los formularios y acciones esenciales permanecen accesibles sin superposición de componentes. | Login, logout, roles, último ADMIN, asignación/reasignación y confirmaciones operativas probadas en todos los anchos; formulario futuro deshabilitado | **Parcial**: acciones reales existentes accesibles; acciones esenciales futuras todavía no disponibles |
+| CA02: Los formularios y acciones esenciales permanecen accesibles sin superposición de componentes. | Login, logout, roles, último ADMIN, jerarquía y, con HU-07, registro/consulta de texto real con confirmación y recarga, probados en cinco anchos | **Parcial**: Nuevo análisis/texto ya funcional; acciones de Bandeja, Historial y otras historias siguen pendientes |
 | CA03: Las tablas extensas disponen de una adaptación o desplazamiento que permite consultar sus datos. | Tablas administrativas reales desplazables, incluidas última columna y acciones; estructuras futuras también desplazables | **Parcial**: cobertura real en Administración; falta consultar datos reales de Bandeja/Historial |
 | CA04: La navegación mantiene una estructura coherente y legible entre escritorio y móvil. | Layout compartido, sidebar/menú, navegación por teclado/rol y rutas comunes/restringidas, recarga/URL directa | Cumplido para la navegación implementada |
 
@@ -93,8 +95,8 @@ No se redujeron criterios para declarar DONE. Para cerrar CA02/CA03 y la HU comp
 
 | Escenario | DADO / CUANDO / ENTONCES originales | Evidencia y límite |
 |---|---|---|
-| E1 — Vista de escritorio | abro una pantalla del sistema en un navegador de escritorio / navego entre los módulos permitidos / los menús, formularios y acciones se muestran y funcionan | Login/roles/jerarquía/logout y navegación reales pasan en 1280/1440. Las pantallas posteriores son navegables, con acciones pendientes. **Cobertura parcial del escenario en todas las vistas** |
-| E2 — Vista móvil | abro la misma pantalla en un navegador móvil / consulto el contenido y utilizo una acción principal / puedo completar la interacción sin que los controles queden ocultos | Login, confirmaciones, roles, reasignación, recarga y logout pasan a 360/390, además de 768 y reflujo. **Parcial para las acciones principales de vistas futuras** |
+| E1 — Vista de escritorio | abro una pantalla del sistema en un navegador de escritorio / navego entre los módulos permitidos / los menús, formularios y acciones se muestran y funcionan | Login/roles/jerarquía/logout y HU-07 registro/consulta de texto pasan en 1280/1440. Otras pantallas siguen pendientes. **Cobertura parcial del escenario en todas las vistas** |
+| E2 — Vista móvil | abro la misma pantalla en un navegador móvil / consulto el contenido y utilizo una acción principal / puedo completar la interacción sin que los controles queden ocultos | Login, roles, jerarquía y HU-07 registro/consulta/recarga de texto pasan a 360/390 y 768. La matriz anterior de reflujo se conserva. **Parcial para las acciones principales de vistas futuras** |
 | E3 — Tabla con varias columnas | consulto una bandeja o historial desde una pantalla estrecha / reviso los registros y sus acciones / puedo acceder a todas las columnas o sus equivalentes adaptados | La adaptación de tablas se verifica en Administración real, pero **el escenario original sigue pendiente**: faltan Bandeja/Historial de análisis con registros/acciones implementados. Un placeholder no lo sustituye |
 
 Las pruebas E2E aprobadas comprueban el alcance que existe; no convierten los escenarios pendientes en aprobados por simulación.

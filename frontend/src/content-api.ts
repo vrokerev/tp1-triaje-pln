@@ -1,0 +1,25 @@
+import { ApiError, authRequest } from './auth-api'
+
+export interface ContentRecord {
+  content_id: string; analysis_id: string; created_by: string; raw_text: string;
+  created_at: string; analysis_status: string
+}
+export const MAX_TEXT_CHARACTERS = 100_000
+
+export async function contentRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  try { return await authRequest<T>(path, init) }
+  catch (error) {
+    if (error instanceof ApiError) {
+      const messages: Record<number, string> = {
+        401: 'La sesión venció. Conserve su texto antes de volver a ingresar.',
+        403: 'Esta operación está disponible exclusivamente para el Verificador.',
+        404: 'Contenido no disponible o sin autorización para consultarlo.',
+        413: 'La solicitud supera el tamaño permitido. El texto se conserva.',
+        422: 'Revise el texto: es obligatorio, admite hasta 100 000 caracteres y no puede contener caracteres nulos.',
+        503: 'No se pudo confirmar la operación. El texto se conserva; reintente la misma solicitud.',
+      }
+      throw new ApiError(error.status, messages[error.status] ?? error.message)
+    }
+    throw new Error('No se pudo confirmar la respuesta del servidor. El texto se conserva; reintente sin cambiarlo para evitar duplicados.')
+  }
+}

@@ -1,12 +1,14 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import Administration from './Administration'
 import { ApiError, authRequest } from './auth-api'
 import type { Identity, Role } from './auth-api'
 import AppLayout from './ui/AppLayout'
 import PendingView, { pendingViews } from './ui/PendingView'
 import type { PendingViewKey } from './ui/PendingView'
+import TextRegistration from './TextRegistration'
+import ContentDetail from './ContentDetail'
 
 interface AuthContextValue {
   user: Identity | null
@@ -91,8 +93,10 @@ export function Login() {
   </section></Shell>
 }
 
-export function ProtectedArea({ role, view }: { role?: Role; view?: PendingViewKey | 'inicio' }) {
+export function ProtectedArea({ role, view }: { role?: Role; view?: PendingViewKey | 'inicio' | 'nuevo-analisis' | 'content-detail' }) {
   const navigate = useNavigate()
+  const params = useParams()
+  const [query] = useSearchParams()
   const { user, loading, setUser } = useContext(Context)
   const accessRole = role ?? user?.role
   const [state, setState] = useState<'checking' | 'allowed' | 'forbidden' | 'error'>('checking')
@@ -140,17 +144,17 @@ export function ProtectedArea({ role, view }: { role?: Role; view?: PendingViewK
     finally { setBusy(false) }
   }
 
-  const heading = view && view !== 'inicio' ? pendingViews[view].title : role === 'ADMIN' ? 'Administración' : role === 'SUPERVISOR' ? 'Supervisión' : 'Inicio'
+  const heading = view === 'content-detail' ? 'Contenido registrado' : view === 'nuevo-analisis' ? 'Nuevo análisis' : view && view !== 'inicio' ? pendingViews[view].title : role === 'ADMIN' ? 'Administración' : role === 'SUPERVISOR' ? 'Supervisión' : 'Inicio'
   return <Shell heading={heading} actions={<button onClick={() => void logout()} disabled={busy}>{busy ? 'Cerrando…' : 'Cerrar sesión'}</button>}><section className="role-section">
     <div className="role-top"><div><p className="access-caption">ACCESO AUTENTICADO</p><p>{user.email}</p></div></div>
     {state === 'checking' && <p role="status">Verificando permiso con el servidor…</p>}
     {state === 'allowed' && user.role === accessRole && <>
-      {view && view !== 'inicio' ? <PendingView view={view} /> : <><div className="role-card"><h1>{view === 'inicio' ? 'Inicio' : `Área de ${user.role_label}`}</h1><p>Sesión iniciada correctamente.</p>
+      {view === 'nuevo-analisis' ? <TextRegistration /> : view === 'content-detail' ? <ContentDetail contentId={params.contentId ?? ''} /> : view === 'procesamiento' && query.get('contenido') ? <ContentDetail contentId={query.get('contenido')!} processing /> : view && view !== 'inicio' ? <PendingView view={view} /> : <><div className="role-card"><h1>{view === 'inicio' ? 'Inicio' : `Área de ${user.role_label}`}</h1><p>Sesión iniciada correctamente.</p>
       {user.is_demo && <p className="demo-label">Cuenta local de demostración · Datos de prueba</p>}
       <p>Tu sesión está activa. {role === 'ADMIN' ? 'Gestiona usuarios, roles y supervisores desde Administración.' : 'Las funciones de análisis y revisión se incorporarán en las siguientes historias autorizadas.'}</p></div>
       {role === 'ADMIN' && !view && <Administration onPermissionChange={recheckPermission} />}
       {role === 'SUPERVISOR' && !view && <PendingView view="supervision" secondaryHeading />}
-      {(view === 'inicio' || role === 'VERIFIER') && <div className="workspace-links"><Link to="/bandeja">Explorar Bandeja <small>Vista pendiente</small></Link><Link to="/nuevo-analisis">Nuevo análisis <small>Vista pendiente</small></Link><Link to="/historial">Explorar Historial <small>Vista pendiente</small></Link><Link to={user.destination}>Ir a mi área <small>{user.role_label}</small></Link></div>}
+      {(view === 'inicio' || role === 'VERIFIER') && <div className="workspace-links"><Link to="/bandeja">Explorar Bandeja <small>Vista pendiente</small></Link>{user.role === 'VERIFIER' && <Link to="/nuevo-analisis">Nuevo análisis <small>Registrar texto</small></Link>}<Link to="/historial">Explorar Historial <small>Vista pendiente</small></Link><Link to={user.destination}>Ir a mi área <small>{user.role_label}</small></Link></div>}
       </>}</>}
     {state === 'forbidden' && <div role="alert" className="role-card"><h1>Acceso no autorizado</h1><p>Su rol no permite abrir esta área.</p><Link to={user.destination}>Volver a mi área</Link></div>}
     {state === 'error' && <p role="alert">No se pudo verificar el acceso. Compruebe su conexión y vuelva a cargar.</p>}

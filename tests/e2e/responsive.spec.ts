@@ -6,7 +6,7 @@ const api = 'http://127.0.0.1:18081/api/v1'
 const credentials = JSON.parse(process.env.AUTH_E2E_CREDENTIALS || '{}')
 const views = [
   ['bandeja', 'Bandeja de análisis', 'Bandeja Pendiente'],
-  ['nuevo-analisis', 'Nuevo análisis', 'Nuevo análisis Pendiente'],
+  ['nuevo-analisis', 'Nuevo análisis', 'Nuevo análisis'],
   ['procesamiento', 'Procesamiento', 'Procesamiento Pendiente'],
   ['resultado', 'Resultado del análisis', 'Resultado Pendiente'],
   ['historial', 'Historial', 'Historial Pendiente'],
@@ -46,11 +46,10 @@ test('HU-06: ocho vistas, navegación real y alcance explícito en todas las res
     await navigate(page, navName)
     await expect(page).toHaveURL(base + '/' + route)
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
-    await expect(page.getByText('Funcionalidad pendiente de implementación')).toBeVisible()
     if (route === 'nuevo-analisis') {
-      await expect(page.getByLabel('Contenido a analizar')).toBeDisabled()
-      await expect(page.getByRole('button', { name: 'Solicitar análisis (pendiente)', exact: true })).toBeDisabled()
-    }
+      await expect(page.getByLabel('Contenido textual')).toBeEnabled()
+      await expect(page.getByRole('button', { name: 'Registrar contenido', exact: true })).toBeEnabled()
+    } else await expect(page.getByText('Funcionalidad pendiente de implementación')).toBeVisible()
     await snapshot(page, route)
     await page.reload()
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
