@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, aliased
 
 from app.admin.service import ROLE_CHANGE, change_role, user_summary
+from app.admin.supervision import assign_supervisor, list_supervision
 from app.auth.router import check_origin, current_user, db_session
 from app.models import AuditLog, User
 
@@ -21,10 +22,38 @@ class RoleInput(BaseModel):
     expected_role: Role | None = None
 
 
+class SupervisorInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+    supervisor_id: UUID
+    # Obligatorio aunque sea null: evita sobrescribir una relación que cambió entretanto.
+    expected_supervisor_id: UUID | None
+
+
 def require_admin(user: User = Depends(current_user)):
     if user.role != "ADMIN":
         raise HTTPException(403, "Solo un administrador puede consultar o modificar usuarios")
     return user
+
+
+@router.get("/supervision", tags=["HU-05"])
+def get_supervision(actor: User = Depends(require_admin), session: Session = Depends(db_session)):
+    return list_supervision(session)
+
+
+@router.patch("/{user_id}/supervisor", tags=["HU-05"], dependencies=[Depends(check_origin)])
+def update_supervisor(
+    user_id: UUID,
+    data: SupervisorInput,
+    actor: User = Depends(require_admin),
+    session: Session = Depends(db_session),
+):
+    try:
+        return assign_supervisor(
+            session, actor.id, user_id, data.supervisor_id, data.expected_supervisor_id
+        )
+    except SQLAlchemyError:
+        session.rollback()
+        raise HTTPException(503, "No se pudo guardar la relación. Inténtelo nuevamente.") from None
 
 
 @router.get("")

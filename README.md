@@ -1,6 +1,6 @@
 # TP1 ISW · Fundamentos, autenticación y administración
 
-Implementación de HU-01 a HU-04. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye login, cierre de sesión y administración de roles con auditoría y permisos aplicados por el backend. El diagnóstico frontend → API → PostgreSQL se conserva en `/estado`. Véase la [entrega de HU-04](docs/ENTREGA_HU04.md). HU-05 y las historias posteriores no están implementadas.
+Implementación de HU-01 a HU-05. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye autenticación, administración de roles y relación Supervisor–Verificador persistida, con permisos aplicados por el backend. El diagnóstico frontend → API → PostgreSQL se conserva en `/estado`. Véase la [entrega de HU-05](docs/ENTREGA_HU05.md). HU-06 y las historias posteriores no están implementadas.
 
 ## Requisitos en Windows
 
@@ -30,6 +30,7 @@ docker compose up -d --wait
 .\.venv\Scripts\python.exe -m alembic -c .\backend\alembic.ini upgrade head
 .\.venv\Scripts\python.exe -m alembic -c .\backend\alembic.ini current
 .\.venv\Scripts\python.exe -m app.demo_credentials
+.\.venv\Scripts\python.exe -m app.demo_supervisor
 ```
 
 `setup-local.ps1` genera `.env` privado con secretos aleatorios exclusivamente locales y `frontend/.env` con URL pública de API. Conserva archivos existentes; no imprime secretos. `.env.example` y `frontend/.env.example` son plantillas sin credenciales reales. No copiar secretos a Git, frontend, capturas o informes. No borrar/regenerar `.env` si ya existe un volumen PostgreSQL: la contraseña inicial del volumen no cambia por editar la variable.
@@ -91,11 +92,12 @@ Pruebas E2E con ambos servidores encendidos; Chromium se descarga en `.local/pla
 
 El test E2E de fundamentos ejecuta escritorio y móvil contra API/BD reales, sin interceptar respuestas. Los tests unitarios React que usan dobles HTTP verifican interacciones/mensajes, no acreditan persistencia o autenticación real.
 
-Pruebas HU-03 y HU-04 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
+Pruebas HU-03, HU-04 y HU-05 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --admin
+.\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --supervision
 ```
 
 El runner genera claves aleatorias solo en memoria, migra un esquema aislado, prueba los tres roles y elimina exclusivamente sus recursos de prueba. No guarda claves, cookies, traces o videos. Las capturas se toman sin contraseña y el XML se sanitiza. Requiere haber instalado Chromium con `scripts/e2e.ps1 -InstallBrowser`. Los servidores temporales se terminan al finalizar; los servicios principales siguen funcionando.
@@ -104,15 +106,16 @@ El runner genera claves aleatorias solo en memoria, migra un esquema aislado, pr
 
 El sistema valida credenciales en PostgreSQL. Usa Argon2id y cookie HttpOnly con identificador aleatorio; guarda solo SHA-256 del identificador de sesión. La cookie vence en 60 minutos y el logout revoca el registro en BD. No se guardan tokens en localStorage/sessionStorage. Solo `/health`, `/health/ready` y los recursos estáticos de la SPA son públicos; los endpoints de identidad y de cada área requieren sesión válida.
 
-Tres cuentas identificadas como **datos de prueba**:
+Cuatro cuentas identificadas como **datos de prueba**:
 
 | Rol | Correo |
 |---|---|
 | Verificador | demo.verificador@tp1.invalid |
 | Supervisor/Editor | demo.editor@tp1.invalid |
+| Supervisor/Editor (segunda cuenta demo) | demo.editor2@tp1.invalid |
 | Administrador | demo.admin@tp1.invalid |
 
-**Las tres cuentas ya están preparadas y verificadas con login real.** Abra [inicio de sesión](http://127.0.0.1:5173/ingresar) y consulte las claves únicamente en el archivo privado local:
+**Las cuatro cuentas ya están preparadas y verificadas con login real. Las tres anteriores conservaron sus contraseñas.** Abra [inicio de sesión](http://127.0.0.1:5173/ingresar) y consulte las claves únicamente en el archivo privado local:
 
 `C:\Users\PC\Desktop\TESIS APLICACION\docs\local\ACCESOS_DEMO_LOCAL.txt`
 
@@ -132,7 +135,9 @@ Verificación automática de las cuentas preparadas (con frontend/backend inicia
 .\.venv\Scripts\python.exe .\scripts\verify-demo-accounts.py
 ```
 
-Comprueba hash/estado/rol en PostgreSQL, login HTTP y navegador, acceso permitido, denegación de otros roles, logout y rechazo de la cookie revocada. La evidencia pública contiene solo resultados, nunca claves ni cookies.
+Comprueba las cuatro cuentas: hash/estado/rol en PostgreSQL, login HTTP y navegador, acceso permitido, denegación de otros roles, logout y rechazo de la cookie revocada. La evidencia pública contiene solo resultados, nunca claves ni cookies. Compara además la firma local de las tres cuentas anteriores para acreditar que sus credenciales y roles se conservaron.
+
+La segunda cuenta se prepara con `.\.venv\Scripts\python.exe -m app.demo_supervisor`. Crea únicamente `demo.editor2@tp1.invalid` con Argon2id y clave criptográfica de 32 caracteres, añadida al mismo archivo privado. No cambia las primeras tres cuentas ni rota claves existentes. Es idempotente: si la segunda cuenta ya existe y su clave privada es verificable, la conserva. Si hay conflicto con una cuenta no-demo, rol/estado inesperado o falta la clave privada existente, aborta sin sobrescribirla. El preparador anterior conserva esta entrada adicional cuando actualiza el archivo.
 
 Si se pierde el archivo privado, ejecutar de nuevo `app.demo_credentials`: generará otras claves exclusivamente para esas tres cuentas demo y revocará sus sesiones previas. El comando interactivo antiguo `app.demo_accounts --reset` sigue disponible por compatibilidad, pero no actualiza este archivo; si se utiliza, ejecutar después el preparador automático para recuperar un archivo coherente.
 
@@ -142,9 +147,20 @@ Demostración HU-04: ingresar como Administrador → `/administracion` → cambi
 
 `GET /api/v1/users`, `PATCH /api/v1/users/{id}/role` y `GET /api/v1/users/role-history` requieren Administrador. PATCH recibe `role` (`VERIFIER`, `SUPERVISOR`, `ADMIN`) y opcionalmente `expected_role` para detectar cambios concurrentes obsoletos. Los errores 401/403/404/409/422/503 no exponen datos sensibles. La respuesta de usuario nunca incluye hashes. El historial admite `user_id` y `limit` (1–100).
 
-Cada cambio efectivo confirma usuario y auditoría en una sola transacción. Una repetición sin cambio no agrega eventos. El backend recupera el rol actual en PostgreSQL en cada solicitud: una sesión abierta obtiene sus nuevos permisos sin esperar a expirar. Un bloqueo de tabla serializa las modificaciones y protege al último administrador incluso con peticiones simultáneas. Los vínculos de supervisión existentes se conservan; los cambios incompatibles se rechazan, sin implementar HU-05.
+Cada cambio efectivo confirma usuario y auditoría en una sola transacción. Una repetición sin cambio no agrega eventos. El backend recupera el rol actual en PostgreSQL en cada solicitud: una sesión abierta obtiene sus nuevos permisos sin esperar a expirar. Un bloqueo de tabla serializa las modificaciones y protege al último administrador incluso con peticiones simultáneas. Los vínculos de supervisión gestionados por HU-05 se conservan; los cambios incompatibles se rechazan. Después de asignar supervisor, no se puede promover al verificador ni degradar al supervisor que todavía tiene verificadores asociados.
 
 La UI confirma antes de guardar, evita envíos repetidos, indica carga/éxito/error y permite actualizar. En móvil las tablas tienen desplazamiento horizontal interno; la página no se desborda. El historial muestra los últimos 100 cambios en hora de Perú. Se reutilizan `users` y `audit_logs`: no se necesita una migración nueva; Alembic sigue en `0002_auth_sessions` y `alembic check` pasa.
+
+## HU-05: supervisores y verificadores
+
+Dentro de Administración se incluye **Supervisores y verificadores**. Muestra cada Verificador y su supervisor vigente o «Sin supervisor», los candidatos con rol Supervisor/Editor, confirmación, carga, éxito y errores. Los candidatos se consultan en PostgreSQL. En móvil la tabla tiene desplazamiento horizontal interno.
+
+- `GET /api/v1/users/supervision`: snapshot de verificadores con supervisor actual y candidatos Supervisor/Editor; solo ADMIN.
+- `PATCH /api/v1/users/{id}/supervisor`: solo ADMIN, Origin permitido y JSON con `supervisor_id` UUID y `expected_supervisor_id` UUID o null (campo obligatorio). Null significa que se observó inicialmente «Sin supervisor». Un conflicto de concurrencia devuelve 409; actualice la jerarquía antes de reintentar.
+
+El backend valida existencia y roles de ambos usuarios, rechaza autoasignación, usuarios incompatibles y permisos insuficientes. Reutiliza `users.supervisor_id`, su FK y el bloqueo transaccional compartido con HU-04; relación y evento técnico se guardan juntos. No modifica contenido, análisis ni asignaciones de casos. Se conserva la revisión `0002_auth_sessions`, sin migración nueva. No hay desasignación/eliminación automática de relaciones.
+
+Demostración: Administrador → Administración → Supervisores y verificadores → elegir `demo.editor@tp1.invalid` → Guardar supervisor → Confirmar asignación → recargar → elegir `demo.editor2@tp1.invalid` → guardar y recargar. Cerrar sesión e ingresar como Verificador: no puede administrar la jerarquía. Un rol incompatible se prueba mediante la prueba automatizada/API; la UI ofrece solo candidatos válidos. La conservación de análisis se acredita en PostgreSQL mediante fixtures aisladas; HU-07 y la pantalla de casos aún no existen.
 
 ## Configuración de sesión y futuro despliegue
 
@@ -171,7 +187,9 @@ backend/app/models.py         ocho entidades y restricciones físicas
 backend/app/main.py           composición FastAPI, salud y routers protegidos
 backend/app/auth/             hashing, sesiones, roles y permisos HU-03
 backend/app/admin/            consulta, cambio transaccional y auditoría HU-04
+backend/app/admin/supervision.py  consulta y relación Supervisor–Verificador HU-05
 backend/app/demo_credentials.py  preparación automática de demos, solo local
+backend/app/demo_supervisor.py  segundo supervisor demo sin rotar claves anteriores
 backend/migrations/           migración Alembic estática y versionada
 backend/tests/                configuración/API, PostgreSQL y objetos
 tests/e2e/                    recorrido real de frontend a BD

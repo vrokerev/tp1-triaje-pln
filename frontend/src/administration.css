@@ -15,6 +15,8 @@
 .demo-chip { display: inline-block; font-size: 10px; color: #80601b; background: #fff5dc; padding: 1px 7px; border-radius: 4px; margin-top: 6px; }
 .account-active { color: #25754e; }.account-inactive { color: #7a6470; }
 .role-history { margin-top: 30px; }.role-history > p { margin-bottom: 16px; }
+.supervision-choices { font-size: 12px; color: #64738b; overflow-wrap: anywhere; line-height: 1.8; }
+.admin-table .supervisor-select { width: 240px; }
 .admin-success, .admin-error { border-radius: 7px; padding: 13px 16px; font-size: 13px; overflow-wrap: anywhere; }
 .admin-success { background: #eaf7ef; color: #246744; }.admin-error { background: #fff0f1; color: #983948; }
 .role-confirm { background: #f6f8ff; border: 1px solid #ccd8fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; }

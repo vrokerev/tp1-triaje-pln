@@ -127,6 +127,10 @@ def prepare_private_accounts(engine, directory: Path | None = None):
                         "contraseña": password,
                     }
                 )
+            # HU-05 puede añadir un segundo supervisor; conservar su acceso privado.
+            entries.extend(
+                record for email, record in previous.items() if email not in DEMO_ACCOUNTS.values()
+            )
             if any(item["changed"] for item in statuses) or not path.exists():
                 payload = {
                     "uso": "Exclusivamente demostración local; no compartir ni subir a Git.",

@@ -34,7 +34,7 @@ try:
                     "SELECT email, role, is_active, is_demo, "
                     "password_hash LIKE '$argon2id$%' AS argon2id "
                     "FROM users WHERE is_demo = true AND email IN "
-                    "('demo.verificador@tp1.invalid','demo.editor@tp1.invalid','demo.admin@tp1.invalid') "
+                    "('demo.verificador@tp1.invalid','demo.editor@tp1.invalid','demo.admin@tp1.invalid','demo.editor2@tp1.invalid') "
                     "ORDER BY email"
                 )
             ).mappings()
@@ -93,7 +93,7 @@ package = json.loads((root / "frontend/package-lock.json").read_text(encoding="u
 node = root / ".tools/node-v24.22.1-win-x64/node.exe"
 result = {
     "verified_at": datetime.now(ZoneInfo("America/Bogota")).isoformat(),
-    "scope": ["HU-01", "HU-02", "HU-03", "HU-04"],
+    "scope": ["HU-01", "HU-02", "HU-03", "HU-04", "HU-05"],
     "python": platform.python_version(),
     "node": subprocess.check_output([str(node), "--version"], text=True).strip(),
     "backend_packages": {

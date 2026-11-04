@@ -1,10 +1,10 @@
-<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="3.493059">
-<testsuite name="foundation.spec.ts" timestamp="2026-11-04T03:15:52.128Z" hostname="desktop" tests="1" failures="0" skipped="0" time="0.617" errors="0">
-<testcase name="HU-01: frontend → FastAPI → PostgreSQL migrado, sin respuestas simuladas" classname="foundation.spec.ts" time="0.617">
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="3.2794830000000004">
+<testsuite name="foundation.spec.ts" timestamp="2026-11-04T13:04:35.821Z" hostname="desktop" tests="1" failures="0" skipped="0" time="0.549" errors="0">
+<testcase name="HU-01: frontend → FastAPI → PostgreSQL migrado, sin respuestas simuladas" classname="foundation.spec.ts" time="0.549">
 </testcase>
 </testsuite>
-<testsuite name="foundation.spec.ts" timestamp="2026-11-04T03:15:52.128Z" hostname="mobile" tests="1" failures="0" skipped="0" time="0.636" errors="0">
-<testcase name="HU-01: frontend → FastAPI → PostgreSQL migrado, sin respuestas simuladas" classname="foundation.spec.ts" time="0.636">
+<testsuite name="foundation.spec.ts" timestamp="2026-11-04T13:04:35.821Z" hostname="mobile" tests="1" failures="0" skipped="0" time="0.676" errors="0">
+<testcase name="HU-01: frontend → FastAPI → PostgreSQL migrado, sin respuestas simuladas" classname="foundation.spec.ts" time="0.676">
 </testcase>
 </testsuite>
 </testsuites>

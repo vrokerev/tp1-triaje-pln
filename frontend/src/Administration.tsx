@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, authRequest } from './auth-api'
 import type { Role } from './auth-api'
+import Supervision from './Supervision'
 import './administration.css'
 
 export const roleLabels: Record<Role, string> = { VERIFIER: 'Verificador', SUPERVISOR: 'Supervisor/Editor', ADMIN: 'Administrador' }
@@ -17,6 +18,7 @@ export default function Administration({ onPermissionChange }: Props) {
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null)
   const [confirmation, setConfirmation] = useState<{ user: UserSummary; role: Role } | null>(null)
   const inFlight = useRef(false)
+  const [revision, setRevision] = useState(0)
 
   async function handleError(error: unknown) {
     setNotice({ text: error instanceof ApiError ? error.message : 'No se pudo conectar con el servidor.', error: true })
@@ -36,6 +38,7 @@ export default function Administration({ onPermissionChange }: Props) {
       setUsers(nextUsers)
       setHistory(nextHistory)
       setDrafts({})
+      setRevision(previous => previous + 1)
     } catch (error) { await handleError(error) }
     finally { setLoading(false) }
   }
@@ -58,7 +61,7 @@ export default function Administration({ onPermissionChange }: Props) {
     finally { inFlight.current = false; setSaving(false) }
   }
 
-  return <div className="admin-panel">
+  return <><div className="admin-panel">
     <div className="admin-heading"><div><h2>Usuarios y roles</h2><p>Gestiona los permisos de las cuentas registradas.</p></div>
       <button className="secondary-button" onClick={() => { setNotice(null); void load() }} disabled={loading || saving}>Actualizar lista</button></div>
     {notice && <p role={notice.error ? 'alert' : 'status'} className={notice.error ? 'admin-error' : 'admin-success'}>{notice.text}</p>}
@@ -94,5 +97,5 @@ export default function Administration({ onPermissionChange }: Props) {
         </tbody></table>
       </div>}
     </section>
-  </div>
+  </div><Supervision revision={revision} onPermissionChange={onPermissionChange} onSaved={load} /></>
 }

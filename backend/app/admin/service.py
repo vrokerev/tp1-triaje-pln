@@ -26,13 +26,18 @@ def user_summary(user: User):
     }
 
 
+def current_admin(session: Session, actor_id: UUID):
+    actor = session.get(User, actor_id, populate_existing=True)
+    if actor is None or not actor.is_active or actor.role != "ADMIN":
+        raise HTTPException(403, "Solo un administrador puede modificar usuarios")
+    return actor
+
+
 def change_role(
     session: Session, actor_id: UUID, user_id: UUID, role: str, expected_role: str | None
 ):
     lock_user_roles(session)
-    actor = session.get(User, actor_id, populate_existing=True)
-    if actor is None or not actor.is_active or actor.role != "ADMIN":
-        raise HTTPException(403, "Solo un administrador puede modificar roles")
+    actor = current_admin(session, actor_id)
     target = session.get(User, user_id, populate_existing=True)
     if target is None:
         raise HTTPException(404, "Usuario no encontrado")
@@ -48,7 +53,7 @@ def change_role(
         )
         if count <= 1:
             raise HTTPException(409, "Debe conservar al menos un administrador activo")
-    # Se preservan vínculos existentes; no se crean o reasignan supervisores (HU-05).
+    # HU-04 conserva vínculos gestionados por HU-05; no los elimina al cambiar roles.
     if target.supervisor_id is not None and role != "VERIFIER":
         raise HTTPException(
             409, "El usuario tiene una relación de supervisión vigente; no se modificó su rol"

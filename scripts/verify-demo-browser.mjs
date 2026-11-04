@@ -19,7 +19,11 @@ try {
       if (account.codigo_rol === 'ADMIN') {
         await page.getByRole('heading', { name: 'Usuarios y roles', exact: true }).waitFor()
         await page.getByRole('combobox').first().waitFor()
-        await page.screenshot({ path: 'docs/evidencias/hu04-demo-admin-local.png', fullPage: true })
+        if (accounts.length > 3) {
+          await page.getByRole('heading', { name: 'Supervisores y verificadores', exact: true }).waitFor()
+          await page.getByRole('combobox', { name: 'Supervisor para demo.verificador@tp1.invalid', exact: true }).waitFor()
+        }
+        await page.screenshot({ path: `docs/evidencias/${process.env.TP1_DEMO_SCREENSHOT_PREFIX || 'hu04'}-demo-admin-local.png`, fullPage: true })
       } else {
         await page.goto('http://127.0.0.1:5173/administracion')
         await page.getByRole('heading', { name: 'Acceso no autorizado', exact: true }).waitFor()

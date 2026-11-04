@@ -1,10 +1,11 @@
 {
-  "verified_at": "2026-11-03T22:16:07.150670-05:00",
+  "verified_at": "2026-11-04T08:04:40.280370-05:00",
   "scope": [
     "HU-01",
     "HU-02",
     "HU-03",
-    "HU-04"
+    "HU-04",
+    "HU-05"
   ],
   "python": "3.12.4",
   "node": "v24.22.1",
@@ -37,6 +38,13 @@
       {
         "email": "demo.admin@tp1.invalid",
         "role": "ADMIN",
+        "is_active": true,
+        "is_demo": true,
+        "argon2id": true
+      },
+      {
+        "email": "demo.editor2@tp1.invalid",
+        "role": "SUPERVISOR",
         "is_active": true,
         "is_demo": true,
         "argon2id": true

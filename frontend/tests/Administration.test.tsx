@@ -7,6 +7,7 @@ const user = { id: 'target-id', email: 'ui@example.invalid', role: 'VERIFIER', r
 function setup(patchStatus = 200) {
   const callback = vi.fn().mockResolvedValue(undefined)
   const fetcher = vi.fn(async (url: string, options?: RequestInit) => {
+    if (url.endsWith('/users/supervision')) return { ok: true, status: 200, json: async () => ({ verifiers: [], supervisors: [] }) }
     if (options?.method === 'PATCH') return { ok: patchStatus === 200, status: patchStatus, json: async () => patchStatus === 200 ? { user: { ...user, role: 'SUPERVISOR' }, changed: true } : { detail: 'El rol cambió desde su consulta. Actualice la lista.' } }
     return { ok: true, status: 200, json: async () => url.endsWith('/role-history') ? [] : [user] }
   })
@@ -63,7 +64,7 @@ it('HU-04 CA05: limpia datos y revalida identidad al perder autorización', asyn
   const callback = vi.fn().mockResolvedValue(undefined)
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 403 }))
   render(<Administration onPermissionChange={callback} />)
-  expect(await screen.findByRole('alert')).toBeInTheDocument()
+  expect((await screen.findAllByRole('alert')).every(alert => alert.textContent?.includes('No tiene permiso'))).toBe(true)
   await waitFor(() => expect(callback).toHaveBeenCalled())
   expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
 })

@@ -1,4 +1,4 @@
-"""Comprueba las tres cuentas locales con HTTP/navegador reales sin revelar secretos."""
+"""Comprueba cuentas locales con HTTP/navegador reales sin revelar secretos."""
 
 import json
 import os
@@ -12,6 +12,7 @@ from app.core.config import PROJECT_ROOT, load_settings
 from app.database import build_engine
 from app.demo_accounts import DEMO_ACCOUNTS
 from app.demo_credentials import FILENAME, read_private_accounts, secure_directory
+from app.demo_supervisor import SECOND_EMAIL, original_signature
 from app.models import User
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -26,9 +27,10 @@ def verify():
     secure_directory(directory)
     private = directory / FILENAME
     accounts = read_private_accounts(private)
-    assert set(accounts) == set(DEMO_ACCOUNTS.values()), (
-        "Falta el archivo privado completo"
-    )
+    expected = {email: role for role, email in DEMO_ACCOUNTS.items()}
+    if SECOND_EMAIL in accounts:
+        expected[SECOND_EMAIL] = "SUPERVISOR"
+    assert set(accounts) == set(expected), "Falta el archivo privado completo"
     ignored = subprocess.run(
         ["git", "check-ignore", "--quiet", str(private)], cwd=root, check=False
     )
@@ -38,7 +40,12 @@ def verify():
     engine = build_engine(settings)
     results = []
     try:
-        for role, email in DEMO_ACCOUNTS.items():
+        baseline = root / ".local/hu05-demo-baseline.json"
+        if SECOND_EMAIL in accounts and baseline.exists():
+            assert original_signature(engine, accounts) == json.loads(
+                baseline.read_text(encoding="utf-8")
+            ), "Las cuentas originales deben conservarse"
+        for email, role in expected.items():
             record = accounts[email]
             with Session(engine) as session:
                 user = session.scalar(select(User).where(User.email == email))
@@ -93,6 +100,7 @@ def verify():
         os.environ,
         TP1_PRIVATE_DEMO_ACCOUNTS=json.dumps(list(accounts.values())),
         PLAYWRIGHT_BROWSERS_PATH=str(root / ".local/playwright"),
+        TP1_DEMO_SCREENSHOT_PREFIX="hu05" if SECOND_EMAIL in accounts else "hu04",
     )
     browser = subprocess.run(
         [
@@ -117,11 +125,19 @@ def verify():
         "private_file_ignored_and_untracked": True,
         "private_acl_verified": True,
     }
-    (root / "docs/evidencias/hu04-demo-verification.json").write_text(
+    evidence["original_credentials_unchanged"] = bool(
+        SECOND_EMAIL in accounts and baseline.exists()
+    )
+    report_name = (
+        "hu05-demo-verification.json"
+        if SECOND_EMAIL in accounts
+        else "hu04-demo-verification.json"
+    )
+    (root / "docs/evidencias" / report_name).write_text(
         json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(
-        "Tres cuentas demo verificadas: PostgreSQL, login HTTP/navegador, permisos y logout/revocación. Sin cambios de roles."
+        f"{len(accounts)} cuentas demo verificadas: PostgreSQL, login HTTP/navegador, permisos y logout/revocación. Sin cambios de roles ni claves."
     )
 
 
