@@ -2,6 +2,8 @@
 
 HU-08 implementa el registro privado de enlaces con extracción real HTTP/HTTPS, revisión explícita del texto, alternativa manual y persistencia transaccional en PostgreSQL. Solo un Verificador activo puede utilizar las operaciones. El caso se crea `PENDING`, sin ejecución de PLN, prioridad, score, modelo, código periodístico HU-11 ni asignación editorial. No se implementa HU-09.
 
+Implementación registrada en el commit local `a086c8a`; repositorio sin publicación remota.
+
 ## Fuentes y decisiones
 
 Se revisaron HU-08 completa (cinco criterios y tres Gherkin) de `Contexto/HU_TP1_30_Historias_Usuario.docx`, Memoria, Capstone, modelo `Content`/`Analysis`, componentes Content Intake/Repository/Security y prototipo Nuevo análisis (figura con modalidades Texto/Enlace/Archivo). Los originales permanecen intactos; `verify-foundation.py` compara sus 18 hashes. El commit previo verificado fue `53e722e`: 200 pruebas aprobadas antes de editar.
