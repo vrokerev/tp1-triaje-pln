@@ -1,4 +1,4 @@
-"""E2E HU-03 contra PostgreSQL real, esquema/servidores propios y claves solo en memoria."""
+"""E2E HU-03/04 contra PostgreSQL real, esquema/servidores propios y claves en memoria."""
 
 import json
 import os
@@ -20,6 +20,12 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
 root = Path(__file__).resolve().parents[1]
+is_admin = "--admin" in sys.argv
+config_file = (
+    "tests/playwright.admin.config.ts"
+    if is_admin
+    else "tests/playwright.auth.config.ts"
+)
 settings = load_settings()
 if settings.environment != "development":
     raise RuntimeError("Ejecutar exclusivamente en entorno local de desarrollo")
@@ -115,7 +121,7 @@ try:
             str(root / "frontend/node_modules/@playwright/test/cli.js"),
             "test",
             "--config",
-            "tests/playwright.auth.config.ts",
+            config_file,
         ],
         cwd=root,
         env=env,
@@ -123,7 +129,11 @@ try:
         check=False,
     )
     exit_code = result.returncode
-    report = root / "docs/evidencias/hu03-e2e-tests.xml"
+    report = root / (
+        "docs/evidencias/hu04-e2e-tests.xml"
+        if is_admin
+        else "docs/evidencias/hu03-e2e-tests.xml"
+    )
     if report.exists():
         # Sanitizar también un eventual mensaje de fallo del runner de pruebas.
         content = report.read_text(encoding="utf-8")
@@ -132,7 +142,7 @@ try:
         report.write_text(content, encoding="utf-8")
         summary = ET.fromstring(content)
         print(
-            f"HU-03 E2E: {summary.get('tests')} pruebas; {summary.get('failures')} fallos; {summary.get('errors')} errores."
+            f"E2E: {summary.get('tests')} pruebas; {summary.get('failures')} fallos; {summary.get('errors')} errores."
         )
 finally:
     for child in reversed(children):

@@ -1,0 +1,83 @@
+from typing import Literal
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, ConfigDict
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session, aliased
+
+from app.admin.service import ROLE_CHANGE, change_role, user_summary
+from app.auth.router import check_origin, current_user, db_session
+from app.models import AuditLog, User
+
+router = APIRouter(prefix="/api/v1/users", tags=["HU-04"])
+Role = Literal["VERIFIER", "SUPERVISOR", "ADMIN"]
+
+
+class RoleInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+    role: Role
+    expected_role: Role | None = None
+
+
+def require_admin(user: User = Depends(current_user)):
+    if user.role != "ADMIN":
+        raise HTTPException(403, "Solo un administrador puede consultar o modificar usuarios")
+    return user
+
+
+@router.get("")
+def list_users(actor: User = Depends(require_admin), session: Session = Depends(db_session)):
+    return [
+        user_summary(user) for user in session.scalars(select(User).order_by(User.email, User.id))
+    ]
+
+
+@router.patch("/{user_id}/role", dependencies=[Depends(check_origin)])
+def update_role(
+    user_id: UUID,
+    data: RoleInput,
+    actor: User = Depends(require_admin),
+    session: Session = Depends(db_session),
+):
+    try:
+        return change_role(session, actor.id, user_id, data.role, data.expected_role)
+    except SQLAlchemyError:
+        session.rollback()
+        raise HTTPException(
+            503, "No se pudo guardar el cambio de rol. Inténtelo nuevamente."
+        ) from None
+
+
+@router.get("/role-history")
+def role_history(
+    user_id: UUID | None = None,
+    limit: int = Query(100, ge=1, le=100),
+    actor: User = Depends(require_admin),
+    session: Session = Depends(db_session),
+):
+    author, target = aliased(User), aliased(User)
+    query = (
+        select(AuditLog, author.email, target.email)
+        .outerjoin(author, AuditLog.user_id == author.id)
+        .outerjoin(target, AuditLog.entity_id == target.id)
+        .where(AuditLog.action == ROLE_CHANGE, AuditLog.entity_type == "user")
+    )
+    if user_id:
+        query = query.where(AuditLog.entity_id == user_id)
+    return [
+        {
+            "id": str(event.id),
+            "actor_id": str(event.user_id),
+            "actor_email": actor_email,
+            "user_id": str(event.entity_id),
+            "user_email": target_email,
+            "old_role": event.details.get("old_role"),
+            "new_role": event.details.get("new_role"),
+            "created_at": event.created_at.isoformat(),
+        }
+        for event, actor_email, target_email in session.execute(
+            query.order_by(AuditLog.created_at.desc(), AuditLog.id.desc()).limit(limit)
+        )
+    ]

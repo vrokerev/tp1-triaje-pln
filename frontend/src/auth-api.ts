@@ -16,6 +16,10 @@ export async function authRequest<T>(path: string, init: RequestInit = {}): Prom
     headers: { 'Content-Type': 'application/json', ...init.headers },
   })
   if (!response.ok) {
+    if (response.status === 409) {
+      const data = await response.json().catch(() => ({})) as { detail?: unknown }
+      throw new ApiError(409, typeof data.detail === 'string' && data.detail.length <= 240 ? data.detail : 'El cambio no se pudo aplicar. Actualice la lista.')
+    }
     const message = response.status === 401 ? 'Correo o contraseña incorrectos' :
       response.status === 403 ? 'No tiene permiso para acceder a esta área' :
       response.status === 429 ? 'Demasiados intentos. Espere un minuto.' :

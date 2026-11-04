@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
+import Administration from './Administration'
 import { ApiError, authRequest } from './auth-api'
 import type { Identity, Role } from './auth-api'
 
@@ -28,13 +29,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <Context.Provider value={{ user, loading, setUser }}>{children}</Context.Provider>
 }
 
-function Shell({ children }: { children: ReactNode }) {
+function Shell({ children, heading = 'Inicio' }: { children: ReactNode; heading?: string }) {
+  const { user } = useContext(Context)
   return <div className="auth-layout">
     <aside className="auth-side"><Link to="/" className="brand">TRIAJE PLN<span>Aplicación web</span></Link>
       <div className="side-copy"><p>Revisión con criterio humano.</p><small>Una herramienta para apoyar el triaje periodístico y conservar su trazabilidad.</small></div>
       <Link to="/estado">Estado del entorno</Link>
+      {user?.role === 'ADMIN' && <Link to="/administracion" className="admin-nav">Administración</Link>}
     </aside>
-    <div className="auth-main"><header>Inicio <span>TP1 · Ingeniería de Software</span></header>{children}</div>
+    <div className="auth-main"><header>{heading} <span>TP1 · Ingeniería de Software</span></header>{children}</div>
   </div>
 }
 
@@ -93,6 +96,7 @@ export function Login() {
 }
 
 export function ProtectedArea({ role }: { role: Role }) {
+  const navigate = useNavigate()
   const { user, loading, setUser } = useContext(Context)
   const [state, setState] = useState<'checking' | 'allowed' | 'forbidden' | 'error'>('checking')
   const [logoutError, setLogoutError] = useState('')
@@ -109,9 +113,19 @@ export function ProtectedArea({ role }: { role: Role }) {
       else setState(error instanceof ApiError && error.status === 403 ? 'forbidden' : 'error')
     })
     return () => controller.abort()
-  }, [role, user?.id])
+  }, [role, user?.id, user?.role])
   if (loading) return <Shell><p className="auth-loading">Comprobando sesión…</p></Shell>
   if (!user) return <Navigate to="/ingresar" replace />
+
+  async function recheckPermission() {
+    try {
+      const fresh = await authRequest<Identity>('/auth/me')
+      setUser(fresh)
+      if (fresh.role !== role) navigate(fresh.destination, { replace: true })
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) setUser(null)
+    }
+  }
 
   async function logout() {
     if (busy) return
@@ -129,13 +143,14 @@ export function ProtectedArea({ role }: { role: Role }) {
     finally { setBusy(false) }
   }
 
-  return <Shell><section className="role-section">
+  return <Shell heading={role === 'ADMIN' ? 'Administración' : 'Inicio'}><section className="role-section">
     <div className="role-top"><div><p className="access-caption">ACCESO AUTENTICADO</p><p>{user.email}</p></div>
       <button onClick={() => void logout()} disabled={busy}>{busy ? 'Cerrando…' : 'Cerrar sesión'}</button></div>
     {state === 'checking' && <p role="status">Verificando permiso con el servidor…</p>}
-    {state === 'allowed' && <div className="role-card"><h1>Área de {user.role_label}</h1><p>Sesión iniciada correctamente.</p>
+    {state === 'allowed' && user.role === role && <><div className="role-card"><h1>Área de {user.role_label}</h1><p>Sesión iniciada correctamente.</p>
       {user.is_demo && <p className="demo-label">Cuenta local de demostración · Datos de prueba</p>}
-      <p>La autenticación está disponible. Las funciones operativas se incorporarán en las siguientes historias autorizadas.</p></div>}
+      {role !== 'ADMIN' && <p>La autenticación está disponible. Las funciones operativas se incorporarán en las siguientes historias autorizadas.</p>}</div>
+      {role === 'ADMIN' && <Administration onPermissionChange={recheckPermission} />}</>}
     {state === 'forbidden' && <div role="alert" className="role-card"><h1>Acceso no autorizado</h1><p>Su rol no permite abrir esta área.</p><Link to={user.destination}>Volver a mi área</Link></div>}
     {state === 'error' && <p role="alert">No se pudo verificar el acceso. Compruebe su conexión y vuelva a cargar.</p>}
     {logoutError && <p role="alert">{logoutError}</p>}

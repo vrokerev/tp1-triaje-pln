@@ -1,0 +1,25 @@
+.auth-layout { grid-template-columns: 238px minmax(0, 1fr); }
+.auth-main { min-width: 0; }
+.admin-panel { margin-top: 28px; padding: 28px; background: white; border: 1px solid #dee5ef; border-radius: 12px; min-width: 0; }
+.admin-heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 20px; }
+.admin-heading p, .role-history > p { font-size: 13px; color: #728198; margin: 6px 0; }
+.admin-panel button { background: #254fe0; color: #fff; border: 1px solid transparent; padding: 10px 14px; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; }
+.admin-panel .secondary-button { color: #344766; border-color: #d8e1ef; background: #fff; }
+.admin-table-scroll { overflow-x: auto; max-width: 100%; border: 1px solid #e5eaf3; border-radius: 8px; }
+.admin-table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 12px; text-align: left; }
+.admin-table th { background: #f7f9fd; font-size: 11px; color: #64738b; font-weight: 650; padding: 14px; white-space: nowrap; }
+.admin-table td { border-top: 1px solid #e9edf5; padding: 16px 14px; vertical-align: middle; line-height: 1.6; }
+.admin-table strong { display: block; font-size: 12px; font-weight: 600; }
+.admin-table .user-id { font-family: Consolas, monospace; font-size: 10px; color: #7b879b; margin-top: 4px; }
+.admin-table select { width: 160px; max-width: none; background: #fff; padding: 9px; border: 1px solid #d8e1ef; border-radius: 6px; color: #24364f; font: inherit; }
+.demo-chip { display: inline-block; font-size: 10px; color: #80601b; background: #fff5dc; padding: 1px 7px; border-radius: 4px; margin-top: 6px; }
+.account-active { color: #25754e; }.account-inactive { color: #7a6470; }
+.role-history { margin-top: 30px; }.role-history > p { margin-bottom: 16px; }
+.admin-success, .admin-error { border-radius: 7px; padding: 13px 16px; font-size: 13px; overflow-wrap: anywhere; }
+.admin-success { background: #eaf7ef; color: #246744; }.admin-error { background: #fff0f1; color: #983948; }
+.role-confirm { background: #f6f8ff; border: 1px solid #ccd8fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+.role-confirm h3 { margin: 0 0 10px; font-size: 16px; }.role-confirm p { font-size: 13px; overflow-wrap: anywhere; }.role-confirm button { margin-right: 10px; }
+@media(max-width: 680px) {
+  .admin-panel { padding: 18px; }.admin-heading { flex-direction: column; align-items: stretch; gap: 10px; }
+  .admin-table-scroll:focus-visible { outline: 2px solid #7298ef; outline-offset: 2px; }
+}

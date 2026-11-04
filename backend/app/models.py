@@ -1,4 +1,4 @@
-"""Persistencia HU-02 y sesiones HU-03; no incluye administración de usuarios."""
+"""Persistencia HU-02, sesiones HU-03 y auditoría de roles HU-04."""
 
 from datetime import datetime
 from uuid import UUID, uuid4

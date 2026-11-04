@@ -11,16 +11,11 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.auth.models import AuthSession
+from app.auth.roles import DESTINATIONS, ROLES
 from app.auth.security import DUMMY_HASH, token_digest, verify_password
 from app.models import User
 
 COOKIE = "tp1_session"
-ROLES = {"VERIFIER": "Verificador", "SUPERVISOR": "Supervisor/Editor", "ADMIN": "Administrador"}
-DESTINATIONS = {
-    "VERIFIER": "/verificacion",
-    "SUPERVISOR": "/supervision",
-    "ADMIN": "/administracion",
-}
 router = APIRouter(prefix="/api/v1", tags=["HU-03"])
 
 

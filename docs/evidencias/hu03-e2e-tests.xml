@@ -1,22 +1,22 @@
-<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="14.384172000000001">
-<testsuite name="auth.spec.ts" timestamp="2026-11-04T02:29:47.148Z" hostname="auth-desktop" tests="4" failures="0" skipped="0" time="6.51" errors="0">
-<testcase name="HU-03: obligatorios, URL protegida y error genérico con servicios reales" classname="auth.spec.ts" time="2.237">
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="13.927370999999999">
+<testsuite name="auth.spec.ts" timestamp="2026-11-04T03:15:36.782Z" hostname="auth-desktop" tests="4" failures="0" skipped="0" time="6.042" errors="0">
+<testcase name="HU-03: obligatorios, URL protegida y error genérico con servicios reales" classname="auth.spec.ts" time="1.562">
 </testcase>
-<testcase name="HU-03: login, recarga, permisos y logout real Verificador" classname="auth.spec.ts" time="1.418">
+<testcase name="HU-03: login, recarga, permisos y logout real Verificador" classname="auth.spec.ts" time="1.47">
 </testcase>
-<testcase name="HU-03: login, recarga, permisos y logout real Supervisor/Editor" classname="auth.spec.ts" time="1.439">
+<testcase name="HU-03: login, recarga, permisos y logout real Supervisor/Editor" classname="auth.spec.ts" time="1.54">
 </testcase>
-<testcase name="HU-03: login, recarga, permisos y logout real Administrador" classname="auth.spec.ts" time="1.416">
+<testcase name="HU-03: login, recarga, permisos y logout real Administrador" classname="auth.spec.ts" time="1.47">
 </testcase>
 </testsuite>
-<testsuite name="auth.spec.ts" timestamp="2026-11-04T02:29:47.148Z" hostname="auth-mobile" tests="4" failures="0" skipped="0" time="5.441" errors="0">
-<testcase name="HU-03: obligatorios, URL protegida y error genérico con servicios reales" classname="auth.spec.ts" time="1.379">
+<testsuite name="auth.spec.ts" timestamp="2026-11-04T03:15:36.782Z" hostname="auth-mobile" tests="4" failures="0" skipped="0" time="5.656" errors="0">
+<testcase name="HU-03: obligatorios, URL protegida y error genérico con servicios reales" classname="auth.spec.ts" time="1.367">
 </testcase>
-<testcase name="HU-03: login, recarga, permisos y logout real Verificador" classname="auth.spec.ts" time="1.352">
+<testcase name="HU-03: login, recarga, permisos y logout real Verificador" classname="auth.spec.ts" time="1.502">
 </testcase>
-<testcase name="HU-03: login, recarga, permisos y logout real Supervisor/Editor" classname="auth.spec.ts" time="1.357">
+<testcase name="HU-03: login, recarga, permisos y logout real Supervisor/Editor" classname="auth.spec.ts" time="1.353">
 </testcase>
-<testcase name="HU-03: login, recarga, permisos y logout real Administrador" classname="auth.spec.ts" time="1.353">
+<testcase name="HU-03: login, recarga, permisos y logout real Administrador" classname="auth.spec.ts" time="1.434">
 </testcase>
 </testsuite>
 </testsuites>

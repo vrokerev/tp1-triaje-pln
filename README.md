@@ -1,6 +1,6 @@
-# TP1 ISW · Fundamentos y persistencia
+# TP1 ISW · Fundamentos, autenticación y administración
 
-Implementación de HU-01, HU-02 y HU-03. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye login y cierre de sesión con permisos por rol. No incluye administración de usuarios, jerarquías, registro de casos ni PLN. El diagnóstico frontend → API → PostgreSQL se conserva en `/estado`. Véase la [entrega de HU-03](docs/ENTREGA_HU03.md).
+Implementación de HU-01 a HU-04. React/Vite/TypeScript, FastAPI/Python, SQLAlchemy/Alembic y PostgreSQL real. Incluye login, cierre de sesión y administración de roles con auditoría y permisos aplicados por el backend. El diagnóstico frontend → API → PostgreSQL se conserva en `/estado`. Véase la [entrega de HU-04](docs/ENTREGA_HU04.md). HU-05 y las historias posteriores no están implementadas.
 
 ## Requisitos en Windows
 
@@ -29,6 +29,7 @@ python -m venv .venv
 docker compose up -d --wait
 .\.venv\Scripts\python.exe -m alembic -c .\backend\alembic.ini upgrade head
 .\.venv\Scripts\python.exe -m alembic -c .\backend\alembic.ini current
+.\.venv\Scripts\python.exe -m app.demo_credentials
 ```
 
 `setup-local.ps1` genera `.env` privado con secretos aleatorios exclusivamente locales y `frontend/.env` con URL pública de API. Conserva archivos existentes; no imprime secretos. `.env.example` y `frontend/.env.example` son plantillas sin credenciales reales. No copiar secretos a Git, frontend, capturas o informes. No borrar/regenerar `.env` si ya existe un volumen PostgreSQL: la contraseña inicial del volumen no cambia por editar la variable.
@@ -90,10 +91,11 @@ Pruebas E2E con ambos servidores encendidos; Chromium se descarga en `.local/pla
 
 El test E2E de fundamentos ejecuta escritorio y móvil contra API/BD reales, sin interceptar respuestas. Los tests unitarios React que usan dobles HTTP verifican interacciones/mensajes, no acreditan persistencia o autenticación real.
 
-Pruebas HU-03 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación):
+Pruebas HU-03 y HU-04 de navegador en esquema PostgreSQL y servidores temporales propios (puertos 18081/5174, sin tocar los datos de aplicación; ejecutar secuencialmente):
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py
+.\.venv\Scripts\python.exe .\scripts\run-auth-e2e.py --admin
 ```
 
 El runner genera claves aleatorias solo en memoria, migra un esquema aislado, prueba los tres roles y elimina exclusivamente sus recursos de prueba. No guarda claves, cookies, traces o videos. Las capturas se toman sin contraseña y el XML se sanitiza. Requiere haber instalado Chromium con `scripts/e2e.ps1 -InstallBrowser`. Los servidores temporales se terminan al finalizar; los servicios principales siguen funcionando.
@@ -110,31 +112,45 @@ Tres cuentas identificadas como **datos de prueba**:
 | Supervisor/Editor | demo.editor@tp1.invalid |
 | Administrador | demo.admin@tp1.invalid |
 
-Prepararlas de forma interactiva, con contraseñas propias de demostración (12–128 caracteres), ingresadas sin eco:
+**Las tres cuentas ya están preparadas y verificadas con login real.** Abra [inicio de sesión](http://127.0.0.1:5173/ingresar) y consulte las claves únicamente en el archivo privado local:
+
+`C:\Users\PC\Desktop\TESIS APLICACION\docs\local\ACCESOS_DEMO_LOCAL.txt`
+
+Contiene URL, rol, correo, contraseña e instrucciones. Está fuera de Git y su DACL permite acceso únicamente al usuario local. No adjuntarlo a la entrega ni compartir capturas de su contenido. No es necesario crear cuentas ni definir claves manualmente.
+
+Para preparar otro entorno local, o reparar las tres cuentas demo después de una demostración:
 
 ```powershell
-.\.venv\Scripts\python.exe -m app.demo_accounts
+.\.venv\Scripts\python.exe -m app.demo_credentials
 ```
 
-Es idempotente: si ya existen marcadas como demo y con el rol esperado, las conserva y no pide ni modifica claves. Si hay una cuenta no-demo en uno de esos correos, aborta toda la operación. No expone registro público ni permite crear otros usuarios.
+Genera claves criptográficas de 32 caracteres y guarda solo Argon2id en PostgreSQL. Es idempotente: reutiliza la clave privada si coincide con el hash; no duplica usuarios ni invalida sesiones sin necesidad. Solo crea/repara las tres direcciones demo, restaura sus roles y estado activo y revoca sus sesiones si cambia una clave o repara su estado/rol. Una cuenta no-demo con el mismo correo aborta toda la operación. Solo funciona en `ENVIRONMENT=development`; falla antes de escribir claves si no puede restringir el directorio privado. No expone registro público.
 
-Para restablecer **explícitamente** sus contraseñas y revocar las sesiones de esas cuentas:
+Verificación automática de las cuentas preparadas (con frontend/backend iniciados; no cambia sus roles):
 
 ```powershell
-.\.venv\Scripts\python.exe -m app.demo_accounts --reset
+.\.venv\Scripts\python.exe .\scripts\verify-demo-accounts.py
 ```
 
-Se solicitan y confirman las tres claves mediante entrada oculta; no se imprimen ni se guardan en archivos. No cambia roles, jerarquías ni el estado activo de cuentas existentes. No use contraseñas personales o de otros servicios.
+Comprueba hash/estado/rol en PostgreSQL, login HTTP y navegador, acceso permitido, denegación de otros roles, logout y rechazo de la cookie revocada. La evidencia pública contiene solo resultados, nunca claves ni cookies.
 
-En esta entrega las tres cuentas ya fueron creadas con claves aleatorias no impresas ni conservadas. **Antes de la primera demostración humana, use `--reset` para definir sus claves.** No hay una contraseña por defecto que pueda recuperarse del repositorio. La opción `--random` sirve para preparar cuentas sin claves conocidas; conserva las existentes y no sustituye el paso interactivo para usarlas.
+Si se pierde el archivo privado, ejecutar de nuevo `app.demo_credentials`: generará otras claves exclusivamente para esas tres cuentas demo y revocará sus sesiones previas. El comando interactivo antiguo `app.demo_accounts --reset` sigue disponible por compatibilidad, pero no actualiza este archivo; si se utiliza, ejecutar después el preparador automático para recuperar un archivo coherente.
 
-Demostración: abrir `/ingresar`, probar campos vacíos y credenciales incorrectas; ingresar con cada rol y verificar su destino; recargar, intentar URL de otro rol, cerrar sesión y abrir de nuevo una URL protegida. Los destinos son áreas mínimas de acceso autorizado; no implementan HU-04/05 ni las funciones de revisión posteriores.
+Demostración HU-04: ingresar como Administrador → `/administracion` → cambiar la cuenta demo Verificador a Supervisor/Editor → confirmar → recargar → mostrar el historial → restaurarla a Verificador. Cerrar sesión e ingresar con Verificador o Supervisor/Editor; `/administracion` debe mostrar acceso no autorizado. No cambie la cuenta demo Administrador durante la demostración; el backend protege al último administrador activo.
+
+## HU-04: administración real
+
+`GET /api/v1/users`, `PATCH /api/v1/users/{id}/role` y `GET /api/v1/users/role-history` requieren Administrador. PATCH recibe `role` (`VERIFIER`, `SUPERVISOR`, `ADMIN`) y opcionalmente `expected_role` para detectar cambios concurrentes obsoletos. Los errores 401/403/404/409/422/503 no exponen datos sensibles. La respuesta de usuario nunca incluye hashes. El historial admite `user_id` y `limit` (1–100).
+
+Cada cambio efectivo confirma usuario y auditoría en una sola transacción. Una repetición sin cambio no agrega eventos. El backend recupera el rol actual en PostgreSQL en cada solicitud: una sesión abierta obtiene sus nuevos permisos sin esperar a expirar. Un bloqueo de tabla serializa las modificaciones y protege al último administrador incluso con peticiones simultáneas. Los vínculos de supervisión existentes se conservan; los cambios incompatibles se rechazan, sin implementar HU-05.
+
+La UI confirma antes de guardar, evita envíos repetidos, indica carga/éxito/error y permite actualizar. En móvil las tablas tienen desplazamiento horizontal interno; la página no se desborda. El historial muestra los últimos 100 cambios en hora de Perú. Se reutilizan `users` y `audit_logs`: no se necesita una migración nueva; Alembic sigue en `0002_auth_sessions` y `alembic check` pasa.
 
 ## Configuración de sesión y futuro despliegue
 
 Variables no secretas opcionales: `ENVIRONMENT=development`, `SESSION_COOKIE_SECURE=false`, `SESSION_COOKIE_SAMESITE=strict`, `SESSION_TTL_MINUTES=60`. En producción debe usarse `ENVIRONMENT=production`, `SESSION_COOKIE_SECURE=true`, HTTPS y CORS_ORIGINS concretos. El backend rechaza configuración productiva sin cookie Secure. No requiere clave JWT porque la sesión es opaca y se valida en PostgreSQL.
 
-Se recomienda alojar frontend y API bajo el mismo sitio mediante dominio propio o proxy `/api`. Si se usan sitios diferentes, `SESSION_COOKIE_SAMESITE=none` requiere Secure y sigue vigente la validación estricta de Origin para POST; las políticas de bloqueo de cookies de terceros de algunos navegadores hacen preferible mismo sitio. No hay dependencia de memoria del servidor para conservar sesiones, por lo que el almacenamiento compartido sirve para varias instancias Azure.
+Se recomienda alojar frontend y API bajo el mismo sitio mediante dominio propio o proxy `/api`. Si se usan sitios diferentes, `SESSION_COOKIE_SAMESITE=none` requiere Secure y sigue vigente la validación estricta de Origin para POST y PATCH; las políticas de bloqueo de cookies de terceros de algunos navegadores hacen preferible mismo sitio. No hay dependencia de memoria del servidor para conservar sesiones, por lo que el almacenamiento compartido sirve para varias instancias Azure.
 
 Login/logout requieren Origin permitido, con JSON y CORS credencializado. Las respuestas privadas llevan no-store. El límite de 30 intentos/minuto por IP es por proceso: antes de exposición pública revisar protección distribuida/proxy y retención de sesiones vencidas. No hay logs de contraseñas/cookies ni claves en el frontend.
 
@@ -152,17 +168,21 @@ frontend/                     React, estilos, cliente health y pruebas UI
 backend/app/core/config.py    configuración validada sin exponer secretos
 backend/app/database.py       Base SQLAlchemy y motor PostgreSQL
 backend/app/models.py         ocho entidades y restricciones físicas
-backend/app/main.py           composición FastAPI y dos rutas de salud
+backend/app/main.py           composición FastAPI, salud y routers protegidos
+backend/app/auth/             hashing, sesiones, roles y permisos HU-03
+backend/app/admin/            consulta, cambio transaccional y auditoría HU-04
+backend/app/demo_credentials.py  preparación automática de demos, solo local
 backend/migrations/           migración Alembic estática y versionada
 backend/tests/                configuración/API, PostgreSQL y objetos
 tests/e2e/                    recorrido real de frontend a BD
 scripts/                      configuración y herramientas locales
 docs/                         análisis, decisiones y evidencia
+docs/local/                   credenciales privadas, excluidas de Git
 compose.yaml                  PostgreSQL y Azurite locales
 .gitignore                    excluye secretos, dependencias y datos locales
 ```
 
-Los modelos preparan relaciones futuras sin implementar sus funcionalidades. HU-03 añade hashing, sesiones y permisos por rol; permisos por equipo/caso, extracción, asignación editorial, revisión inmutable y Foundry siguen pendientes de sus HU autorizadas. La migración 0002 añade auth_sessions y users.is_demo, sin eliminar datos ni reescribir contraseñas existentes.
+Los modelos preparan relaciones futuras sin implementar sus funcionalidades. HU-03 añade hashing, sesiones y permisos por rol; HU-04 reutiliza usuarios y auditoría existentes. Permisos por equipo/caso, extracción, asignación editorial, revisión inmutable y Foundry siguen pendientes de sus HU autorizadas. La migración 0002 añade auth_sessions y users.is_demo, sin eliminar datos ni reescribir contraseñas existentes.
 
 Evidencia de conectividad y conservación de fuentes, con los servidores iniciados:
 

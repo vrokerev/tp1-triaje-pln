@@ -20,7 +20,10 @@ def test_health_starts_without_business_endpoints():
         assert client.get("/health/ready").status_code == 503
         paths = set(client.get("/openapi.json").json()["paths"])
         assert {"/health", "/health/ready"}.issubset(paths)
-        assert not any("/users" in path or "/register" in path for path in paths)
+        assert not any("/register" in path or "/supervisors" in path for path in paths)
+        operations = client.get("/openapi.json").json()["paths"]
+        assert set(operations["/api/v1/users"]) == {"get"}
+        assert set(operations["/api/v1/users/{user_id}/role"]) == {"patch"}
 
 
 def test_incomplete_configuration_is_safe():
