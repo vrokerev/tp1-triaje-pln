@@ -1,0 +1,111 @@
+"""HU-13: bounded strict JSON and schema validation. Never repairs or calls a model."""
+
+import hashlib
+import json
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+
+VERSION = "tp1-triage-normalization-v1"
+MAX_BYTES = 32768
+LABELS = {"LOW": "Baja", "MEDIUM": "Media", "HIGH": "Alta"}
+Level = Literal["LOW", "MEDIUM", "HIGH"]
+
+
+class NormalizationFailure(Exception):
+    def __init__(self, code):
+        self.code = code
+        super().__init__(code)
+
+
+def valid_text(value):
+    if not value.strip() or any(ord(char) < 32 and char not in "\n\t\r" for char in value):
+        raise ValueError("Texto obligatorio o caracteres de control inválidos")
+    value.encode("utf-8")
+    return value
+
+
+class Indicator(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+    indicator_type: Annotated[str, Field(min_length=1, max_length=100)]
+    severity: Level
+    evidence_text: Annotated[str, Field(min_length=1, max_length=4000)]
+    _text = field_validator("indicator_type", "evidence_text")(valid_text)
+
+
+class Output(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+    priority_level: Level
+    priority_score: Annotated[int, Field(strict=True, ge=0, le=100)]
+    indicators: Annotated[list[Indicator], Field(max_length=20)]
+    explanation: Annotated[str, Field(min_length=1, max_length=2000)]
+    _text = field_validator("explanation")(valid_text)
+
+
+def reject_constant(value):
+    raise NormalizationFailure("NORMALIZATION_JSON_INVALID")
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise NormalizationFailure("NORMALIZATION_DUPLICATE_KEYS")
+        result[key] = value
+    return result
+
+
+def source_hash(raw):
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def validate_output(raw: str, source_text: str):
+    try:
+        if not isinstance(raw, str) or len(raw.encode("utf-8")) > MAX_BYTES:
+            raise NormalizationFailure("NORMALIZATION_LIMIT")
+        # Bound nesting BEFORE json.loads. Brackets within strings are not structure.
+        depth, quoted, escaped = 0, False, False
+        for char in raw:
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == '"':
+                    quoted = False
+            elif char == '"':
+                quoted = True
+            elif char in "[{":
+                depth += 1
+                if depth > 8:
+                    raise NormalizationFailure("NORMALIZATION_LIMIT")
+            elif char in "]}":
+                depth -= 1
+        payload = json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant)
+        result = Output.model_validate(payload)
+        if any(indicator.evidence_text not in source_text for indicator in result.indicators):
+            raise NormalizationFailure("NORMALIZATION_EVIDENCE_MISMATCH")
+        return result
+    except ValidationError as failure:
+        fields = {
+            error["loc"][0]
+            for error in failure.errors(include_input=False, include_context=False)
+            if error["loc"]
+        }
+        field = next(
+            (
+                key
+                for key in ("priority_level", "priority_score", "indicators", "explanation")
+                if key in fields
+            ),
+            None,
+        )
+        code = {
+            "priority_level": "NORMALIZATION_PRIORITY_INVALID",
+            "priority_score": "NORMALIZATION_SCORE_INVALID",
+            "indicators": "NORMALIZATION_INDICATORS_INVALID",
+            "explanation": "NORMALIZATION_EXPLANATION_INVALID",
+        }.get(field, "NORMALIZATION_CONTRACT_INVALID")
+        raise NormalizationFailure(code) from None
+    except (ValueError, TypeError, RecursionError, UnicodeError):
+        raise NormalizationFailure("NORMALIZATION_JSON_INVALID") from None

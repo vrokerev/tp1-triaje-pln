@@ -1,0 +1,32 @@
+<testsuites id="" name="" tests="10" failures="0" skipped="0" errors="0" time="33.795839">
+<testsuite name="text-content.spec.ts" timestamp="2026-11-04T19:54:17.115Z" hostname="text-360" tests="2" failures="0" skipped="0" time="5.351" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.3">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="3.051">
+</testcase>
+</testsuite>
+<testsuite name="text-content.spec.ts" timestamp="2026-11-04T19:54:17.115Z" hostname="text-390" tests="2" failures="0" skipped="0" time="5.755" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.675">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="3.08">
+</testcase>
+</testsuite>
+<testsuite name="text-content.spec.ts" timestamp="2026-11-04T19:54:17.115Z" hostname="text-768" tests="2" failures="0" skipped="0" time="5.493" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.395">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="3.098">
+</testcase>
+</testsuite>
+<testsuite name="text-content.spec.ts" timestamp="2026-11-04T19:54:17.115Z" hostname="text-1280" tests="2" failures="0" skipped="0" time="5.912" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.858">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="3.054">
+</testcase>
+</testsuite>
+<testsuite name="text-content.spec.ts" timestamp="2026-11-04T19:54:17.115Z" hostname="text-1440" tests="2" failures="0" skipped="0" time="5.361" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.229">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="3.132">
+</testcase>
+</testsuite>
+</testsuites>

@@ -120,3 +120,4 @@
 @media (prefers-reduced-motion: reduce) { .auth-layout *, .confirmation-dialog * { scroll-behavior: auto !important; } }
 .inference-panel { margin: 1.5rem 0; padding: 1rem; border: 1px solid #c7d2fe; border-radius: 12px; }
 .unvalidated-output { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; padding: 1rem; background: #f5f7fb; }
+.unvalidated-output.normalized-document { max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }

@@ -93,7 +93,8 @@ def test_success_sources_commit_reload_and_contract(storage_env, provider, mode)
         state = response.json()
         assert (
             state["transport_status"] == "RESPONSE_RECEIVED"
-            and state["request_status"] == "REQUESTED"
+            and state["request_status"] == "FAILED"
+            and state["normalization_status"] == "INVALID"
         )
         assert state["analysis_code"] == record["analysis_code"]
         assert state["analysis_created_at"] == record["analysis_created_at"]

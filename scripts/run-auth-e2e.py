@@ -37,11 +37,14 @@ is_url = "--url" in sys.argv
 is_file = "--file" in sys.argv
 is_context = "--context" in sys.argv
 is_identity = "--identity" in sys.argv
-is_inference = "--inference" in sys.argv
+is_normalization = "--normalization" in sys.argv
+is_inference = "--inference" in sys.argv or is_normalization
 provider_fixture = None
 fixtures = None
 config_file = (
-    "tests/playwright.inference.config.ts"
+    "tests/playwright.normalization.config.ts"
+    if is_normalization
+    else "tests/playwright.inference.config.ts"
     if is_inference
     else "tests/playwright.identity.config.ts"
     if is_identity
@@ -202,6 +205,42 @@ try:
             "password": passwords[email],
         }
         env["AUTH_E2E_CREDENTIALS"] = json.dumps(entries)
+    if is_normalization:
+        from app.models import Analysis, Content
+        from hu12_fixture import normalization_output
+
+        legacy = {}
+        with Session(engine) as session:
+            owner = session.scalar(
+                __import__("sqlalchemy")
+                .select(User)
+                .where(User.email == DEMO_ACCOUNTS["VERIFIER"])
+            )
+            for width in (360, 390, 768, 1280, 1440):
+                raw = "TEXTO FICTICIO HISTÓRICO HU13_HIGH para normalización local."
+                item = Content(created_by=owner.id, content_type="TEXT", raw_text=raw)
+                session.add(item)
+                session.flush()
+                case_id = uuid4()
+                session.add(
+                    Analysis(
+                        id=case_id,
+                        code="controlled-legacy/" + case_id.hex,
+                        idempotency_key=uuid4(),
+                        content_id=item.id,
+                        requested_by=owner.id,
+                        request_status="REQUESTED",
+                        inference_status="RESPONSE_RECEIVED",
+                        provider_name="CONTROLLED_PROVIDER_TEST",
+                        model_name="Phi-4-mini-instruct",
+                        prompt_version="tp1-triage-v1",
+                        provider_response={"content": normalization_output(raw)},
+                        provider_metadata={"provider_mode": "CONTROLLED_PROVIDER_TEST"},
+                    )
+                )
+                legacy[str(width)] = str(item.id)
+            session.commit()
+        env["HU13_LEGACY_CONTENTS"] = json.dumps(legacy)
     if is_url or is_context or is_identity or is_inference:
         from hu08_fixture import FixtureServers
 
@@ -283,7 +322,9 @@ try:
     )
     exit_code = result.returncode
     report = root / (
-        "docs/evidencias/hu12-e2e-tests.xml"
+        "docs/evidencias/hu13-e2e-tests.xml"
+        if is_normalization
+        else "docs/evidencias/hu12-e2e-tests.xml"
         if is_inference
         else "docs/evidencias/hu11-e2e-tests.xml"
         if is_identity

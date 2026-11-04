@@ -10,6 +10,7 @@ import type { PendingViewKey } from './ui/PendingView'
 import TextRegistration from './TextRegistration'
 import ContentDetail from './ContentDetail'
 import AnalysisLookup from './AnalysisLookup'
+import NormalizedResult from './NormalizedResult'
 
 interface AuthContextValue {
   user: Identity | null
@@ -150,7 +151,7 @@ export function ProtectedArea({ role, view }: { role?: Role; view?: PendingViewK
     <div className="role-top"><div><p className="access-caption">ACCESO AUTENTICADO</p><p>{user.email}</p></div></div>
     {state === 'checking' && <p role="status">Verificando permiso con el servidor…</p>}
     {state === 'allowed' && user.role === accessRole && <>
-      {view === 'nuevo-analisis' ? <TextRegistration /> : view === 'content-detail' ? <ContentDetail contentId={params.contentId ?? ''} /> : view === 'procesamiento' && query.get('contenido') ? <ContentDetail contentId={query.get('contenido')!} processing /> : view && view !== 'inicio' ? <PendingView view={view}>{view === 'bandeja' && user.role === 'VERIFIER' && <AnalysisLookup />}</PendingView> : <><div className="role-card"><h1>{view === 'inicio' ? 'Inicio' : `Área de ${user.role_label}`}</h1><p>Sesión iniciada correctamente.</p>
+      {view === 'nuevo-analisis' ? <TextRegistration /> : view === 'content-detail' ? <ContentDetail contentId={params.contentId ?? ''} /> : view === 'procesamiento' && query.get('contenido') ? <ContentDetail contentId={query.get('contenido')!} processing /> : view === 'resultado' && query.get('analisis') ? <NormalizedResult analysisId={query.get('analisis')!} /> : view && view !== 'inicio' ? <PendingView view={view}>{view === 'bandeja' && user.role === 'VERIFIER' && <AnalysisLookup />}</PendingView> : <><div className="role-card"><h1>{view === 'inicio' ? 'Inicio' : `Área de ${user.role_label}`}</h1><p>Sesión iniciada correctamente.</p>
       {user.is_demo && <p className="demo-label">Cuenta local de demostración · Datos de prueba</p>}
       <p>Tu sesión está activa. {role === 'ADMIN' ? 'Gestiona usuarios, roles y supervisores desde Administración.' : 'Las funciones de análisis y revisión se incorporarán en las siguientes historias autorizadas.'}</p></div>
       {role === 'ADMIN' && !view && <Administration onPermissionChange={recheckPermission} />}

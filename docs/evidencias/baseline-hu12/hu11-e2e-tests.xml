@@ -1,0 +1,42 @@
+<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="46.96338299999999">
+<testsuite name="analysis-identity.spec.ts" timestamp="2026-11-04T19:57:56.221Z" hostname="identity-360" tests="3" failures="0" skipped="0" time="8.294" errors="0">
+<testcase name="HU-11 E1/E2/E3 texto: códigos distintos, fecha persistida, retry, detalle/procesamiento y Bandeja" classname="analysis-identity.spec.ts" time="3.603">
+</testcase>
+<testcase name="HU-11 enlace: extracción real controlada, código/fecha estables y consulta privada" classname="analysis-identity.spec.ts" time="2.381">
+</testcase>
+<testcase name="HU-11 archivo: original intacto, fecha/código visibles, retry tras red y recarga" classname="analysis-identity.spec.ts" time="2.31">
+</testcase>
+</testsuite>
+<testsuite name="analysis-identity.spec.ts" timestamp="2026-11-04T19:57:56.221Z" hostname="identity-390" tests="3" failures="0" skipped="0" time="8.794" errors="0">
+<testcase name="HU-11 E1/E2/E3 texto: códigos distintos, fecha persistida, retry, detalle/procesamiento y Bandeja" classname="analysis-identity.spec.ts" time="3.854">
+</testcase>
+<testcase name="HU-11 enlace: extracción real controlada, código/fecha estables y consulta privada" classname="analysis-identity.spec.ts" time="2.529">
+</testcase>
+<testcase name="HU-11 archivo: original intacto, fecha/código visibles, retry tras red y recarga" classname="analysis-identity.spec.ts" time="2.411">
+</testcase>
+</testsuite>
+<testsuite name="analysis-identity.spec.ts" timestamp="2026-11-04T19:57:56.221Z" hostname="identity-768" tests="3" failures="0" skipped="0" time="8.043" errors="0">
+<testcase name="HU-11 E1/E2/E3 texto: códigos distintos, fecha persistida, retry, detalle/procesamiento y Bandeja" classname="analysis-identity.spec.ts" time="3.598">
+</testcase>
+<testcase name="HU-11 enlace: extracción real controlada, código/fecha estables y consulta privada" classname="analysis-identity.spec.ts" time="2.389">
+</testcase>
+<testcase name="HU-11 archivo: original intacto, fecha/código visibles, retry tras red y recarga" classname="analysis-identity.spec.ts" time="2.056">
+</testcase>
+</testsuite>
+<testsuite name="analysis-identity.spec.ts" timestamp="2026-11-04T19:57:56.221Z" hostname="identity-1280" tests="3" failures="0" skipped="0" time="8.632" errors="0">
+<testcase name="HU-11 E1/E2/E3 texto: códigos distintos, fecha persistida, retry, detalle/procesamiento y Bandeja" classname="analysis-identity.spec.ts" time="3.711">
+</testcase>
+<testcase name="HU-11 enlace: extracción real controlada, código/fecha estables y consulta privada" classname="analysis-identity.spec.ts" time="2.511">
+</testcase>
+<testcase name="HU-11 archivo: original intacto, fecha/código visibles, retry tras red y recarga" classname="analysis-identity.spec.ts" time="2.41">
+</testcase>
+</testsuite>
+<testsuite name="analysis-identity.spec.ts" timestamp="2026-11-04T19:57:56.221Z" hostname="identity-1440" tests="3" failures="0" skipped="0" time="7.567" errors="0">
+<testcase name="HU-11 E1/E2/E3 texto: códigos distintos, fecha persistida, retry, detalle/procesamiento y Bandeja" classname="analysis-identity.spec.ts" time="3.282">
+</testcase>
+<testcase name="HU-11 enlace: extracción real controlada, código/fecha estables y consulta privada" classname="analysis-identity.spec.ts" time="2.241">
+</testcase>
+<testcase name="HU-11 archivo: original intacto, fecha/código visibles, retry tras red y recarga" classname="analysis-identity.spec.ts" time="2.044">
+</testcase>
+</testsuite>
+</testsuites>

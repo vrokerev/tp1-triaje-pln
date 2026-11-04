@@ -8,6 +8,61 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import httpx
 
 
+def normalization_output(text):
+    """HU-13 explicit provider simulations. No model or genuine news evaluation."""
+    markers = [
+        "HU13_HIGH",
+        "HU13_MEDIUM",
+        "HU13_LOW",
+        "HU13_EMPTY",
+        "HU13_SCORE_BAD",
+        "HU13_PRIORITY_BAD",
+        "HU13_MISSING",
+        "HU13_NOT_JSON",
+        "HU13_TYPES",
+        "HU13_MALICIOUS",
+    ]
+    marker = next((item for item in markers if item in text), None)
+    if marker is None:
+        return None
+    if marker == "HU13_NOT_JSON":
+        return "RESPUESTA CONTROLADA HU-13 que no es JSON."
+    level = (
+        "MEDIUM"
+        if marker == "HU13_MEDIUM"
+        else "LOW"
+        if marker in ("HU13_LOW", "HU13_EMPTY")
+        else "HIGH"
+    )
+    value = {
+        "priority_level": level,
+        "priority_score": 50 if level == "MEDIUM" else 0 if level == "LOW" else 83,
+        "indicators": [
+            {
+                "indicator_type": "CONTROLLED_TEST_SIGNAL",
+                "severity": "MEDIUM",
+                "evidence_text": text[:80],
+            }
+        ],
+        "explanation": "RESPUESTA CONTROLADA HU-13. Ejemplo ficticio para probar el contrato, no una inferencia real. Requiere revisión humana.",
+    }
+    if marker == "HU13_EMPTY":
+        value["indicators"] = []
+    if marker == "HU13_SCORE_BAD":
+        value["priority_score"] = 101
+    if marker == "HU13_PRIORITY_BAD":
+        value["priority_level"] = "URGENT"
+    if marker == "HU13_MISSING":
+        del value["explanation"]
+    if marker == "HU13_TYPES":
+        value["priority_score"] = "83"
+    if marker == "HU13_MALICIOUS":
+        value["explanation"] = (
+            '<img src=x onerror="window.hu13Executed=true"> CONTROLADO: texto no confiable, sin ejecución.'
+        )
+    return json.dumps(value, ensure_ascii=False)
+
+
 class LoopbackTransport(httpx.AsyncBaseTransport):
     def __init__(self, port):
         self.port = port
@@ -78,6 +133,12 @@ class ProviderServer:
                         },
                     }
                 )
+                if fixture.payload is None:
+                    controlled = normalization_output(
+                        json.loads(body["messages"][1]["content"])["untrusted_content"]
+                    )
+                    if controlled is not None:
+                        payload["choices"][0]["message"]["content"] = controlled
                 try:
                     self.send_response(status)
                     self.send_header("Content-Type", "application/json")

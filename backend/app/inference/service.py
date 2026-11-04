@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.inference import prompt
+from app.inference.normalization_service import normalization_state, normalize
 from app.inference.provider import ProviderFailure
 from app.models import Analysis, Content
 
@@ -70,7 +71,7 @@ def snapshot(case, provider):
         message=MESSAGES.get(code)
         if code
         else (
-            "Respuesta técnica recibida. Pendiente de normalización HU-13; no es una recomendación validada."
+            "Respuesta técnica recibida. Su estado de validación estructural se informa por separado."
             if status == "RESPONSE_RECEIVED"
             else "Solicitud iniciada al proveedor."
             if status == "RUNNING"
@@ -78,6 +79,7 @@ def snapshot(case, provider):
         ),
         metadata=case.provider_metadata,
         result_available=case.provider_response is not None,
+        **normalization_state(case),
     )
 
 
@@ -191,4 +193,6 @@ async def run(engine, provider, analysis_id, user_id):
         if error
         else 200
     )
+    if not error:
+        normalize(engine, analysis_id, user_id)
     return get_status(engine, provider, analysis_id, user_id), code

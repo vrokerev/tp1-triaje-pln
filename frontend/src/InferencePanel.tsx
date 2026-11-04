@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export interface InferenceState {
   analysis_id: string; analysis_code: string; request_status: string; transport_status: string
@@ -6,6 +7,9 @@ export interface InferenceState {
   model_name?: string | null; prompt_version?: string | null; error_code?: string | null
   result_available: boolean; unvalidated_output?: string; normalized?: boolean
   metadata?: { response_model?: string; duration_ms?: number; usage?: Record<string, number> } | null
+  normalization_status?: 'NOT_STARTED' | 'VALID' | 'INVALID' | 'ERROR'
+  normalization_message?: string; normalization_error_code?: string | null
+  normalized_result_available?: boolean; can_normalize?: boolean
 }
 
 async function request(path: string, init: RequestInit = {}): Promise<InferenceState> {
@@ -23,6 +27,7 @@ export default function InferencePanel({ analysisId, onState }: { analysisId: st
   const [state, setState] = useState<InferenceState | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [normalizing, setNormalizing] = useState(false)
   const [output, setOutput] = useState<string | null>(null)
   const active = useRef(false)
   const alive = useRef(true)
@@ -73,6 +78,19 @@ export default function InferencePanel({ analysisId, onState }: { analysisId: st
     try { const next = await request(`${encodeURIComponent(analysisId)}/technical-result`); if (alive.current) setOutput(next.unvalidated_output ?? null) }
     catch (failure) { if (alive.current) setError(failure instanceof Error ? failure.message : 'No se pudo consultar la respuesta técnica.') }
   }
+  async function normalize() {
+    if (active.current || !state?.can_normalize) return
+    active.current = true; setNormalizing(true); setError('')
+    try {
+      const next = await request(`${encodeURIComponent(analysisId)}/normalize`, { method: 'POST', body: '{}' })
+      if (alive.current) { setState(next); callback.current?.(next.request_status) }
+    } catch (failure) {
+      if (alive.current) {
+        setError(failure instanceof Error ? failure.message : 'No se pudo validar la respuesta almacenada.')
+        try { await refresh() } catch { /* Explicit state refresh remains available. */ }
+      }
+    } finally { active.current = false; if (alive.current) setNormalizing(false) }
+  }
   return <section className="inference-panel" aria-labelledby="inference-title">
     <h3 id="inference-title">Integración de PLN · Estado técnico</h3>
     {state?.provider_mode === 'CONTROLLED_PROVIDER_TEST' && <p className="pending-banner" role="note"><strong>PROVEEDOR DE PRUEBA CONTROLADO · SIN INFERENCIA REAL DE FOUNDRY</strong></p>}
@@ -83,12 +101,19 @@ export default function InferencePanel({ analysisId, onState }: { analysisId: st
       <div className="record-actions"><button type="button" disabled={!state.can_run || busy} onClick={() => void run()}>{busy ? 'Solicitud en curso…' : 'Solicitar procesamiento'}</button>
         <button type="button" disabled={busy} onClick={() => void refresh().then(() => setError('')).catch(() => setError('No se pudo consultar el estado técnico.'))}>Consultar estado técnico</button>
         {state.result_available && <button type="button" onClick={() => void result()}>Ver respuesta técnica sin validar</button>}</div>
-      {state.model_name && <p>Modelo configurado: {state.model_name}. Plantilla: {state.prompt_version}. No se ha validado el contrato editorial.</p>}
+      {state.model_name && <p>Modelo configurado: {state.model_name}. Plantilla: {state.prompt_version}. {state.normalization_status === 'VALID' ? 'Contrato estructural validado; requiere revisión humana.' : 'No hay un contrato estructural validado disponible.'}</p>}
+      {state.transport_status === 'RESPONSE_RECEIVED' && state.normalization_status && <section aria-label="Normalización de respuesta"><h4>Validación estructural · HU-13</h4>
+        <p data-testid="normalization-state">Estado de normalización: <strong>{state.normalization_status}</strong></p>
+        <p role={state.normalization_status === 'INVALID' || state.normalization_status === 'ERROR' ? 'alert' : 'status'}>{state.normalization_message}</p>
+        {state.can_normalize && <button type="button" disabled={normalizing || busy} onClick={() => void normalize()}>{normalizing ? 'Validando respuesta…' : 'Validar respuesta almacenada'}</button>}
+        {state.normalized_result_available && <Link className="text-link" to={`/resultado?analisis=${encodeURIComponent(analysisId)}`}>Ver resultado estructurado (técnico)</Link>}
+        <p className="helper-text">Esta validación utiliza la respuesta almacenada; no realiza otra inferencia. Un contrato válido no acredita veracidad factual.</p>
+      </section>}
     </>}
     {busy && <p role="status">Solicitud iniciada desde el navegador. Se muestra el estado que confirma el backend; no se estima un porcentaje de avance.</p>}
     {error && <p role="alert" className="admin-error">{error}</p>}
     {!state && error && <button type="button" onClick={() => void refresh().then(() => setError('')).catch(() => setError('No se pudo consultar el estado técnico. Vuelva a consultar.'))}>Consultar estado técnico</button>}
-    {output !== null && <section aria-label="Respuesta técnica no normalizada"><h4>Salida no validada · Requiere HU-13 y revisión humana</h4><pre className="unvalidated-output">{output}</pre></section>}
-    <p className="helper-text">El resultado editorial y el seguimiento avanzado siguen pendientes. Una respuesta de transporte no acredita exactitud factual. No se repiten llamadas al abrir o recargar el caso.</p>
+    {output !== null && <section aria-label="Respuesta técnica no normalizada"><h4>Salida no validada · Respuesta técnica original</h4><pre className="unvalidated-output">{output}</pre></section>}
+    <p className="helper-text">La presentación funcional de prioridad/score y el seguimiento avanzado siguen pendientes. Una respuesta de transporte no acredita exactitud factual. No se repiten llamadas al abrir o recargar el caso.</p>
   </section>
 }

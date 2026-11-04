@@ -86,7 +86,7 @@ assert {
     "audit_logs",
     "auth_sessions",
 } == set(database["tables"])
-assert database["revision"] == "0006_inference_transport"
+assert database["revision"] == "0008_indicator_order"
 assert endpoints["http://127.0.0.1:18080/health/ready"]["body"]["status"] == "ready"
 
 package = json.loads((root / "frontend/package-lock.json").read_text(encoding="utf-8"))
@@ -106,6 +106,7 @@ result = {
         "HU-10",
         "HU-11",
         "HU-12",
+        "HU-13",
     ],
     "hu06_status": "partial: visual shell implemented; future business scenarios pending",
     "python": platform.python_version(),

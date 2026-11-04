@@ -1,8 +1,8 @@
-# TP1 ISW · Registro e integración técnica de PLN
+# TP1 ISW · Registro, integración y normalización estricta de PLN
 
-HU-01 a HU-05, HU-07, HU-08, HU-10 y HU-11 completadas. **HU-12 PARCIAL: integración cloud pendiente de verificación.** Implementados adaptador de producción Microsoft Foundry/Phi-4-mini-instruct, solicitud explícita desde Procesamiento y persistencia técnica. No se efectuaron llamadas cloud ni se generaron prioridades validadas. **HU-06 y HU-09 permanecen PARCIALES** por sus pendientes originales. Véase [ENTREGA_HU12.md](docs/ENTREGA_HU12.md) para matriz, configuración, pruebas y demostración; la principal informa que falta configurar/autorizar el proveedor.
+**HU-13 COMPLETADA:** valida estrictamente JSON, niveles LOW/MEDIUM/HIGH, score entero 0..100, indicadores/evidencia y explicación; conserva el raw y persiste un resultado estructurado asociado al mismo caso. Traduce niveles a Baja/Media/Alta para la consulta técnica. No implementa las experiencias funcionales HU-14/HU-15. **HU-06, HU-09 y HU-12 siguen PARCIALES** por sus pendientes originales. No se ha invocado Foundry auténtico ni consumido servicios facturables.
 
-Aplicación principal: http://127.0.0.1:5173/ingresar. Demo aislada **con proveedor HTTP controlado, sin inferencia real**: http://127.0.0.1:5176/ingresar, cuando esté iniciada con `scripts/run-inference-demo.py`. Conserva el archivo de las cuatro credenciales y los datos principales.
+Principal: http://127.0.0.1:5173/ingresar. Demo controlada HU-13: http://127.0.0.1:5176/ingresar, con las mismas credenciales locales y el esquema/casos anteriores conservados. [ENTREGA_HU13.md](docs/ENTREGA_HU13.md) contiene matriz original, contratos, límites, pruebas, comandos y guion del profesor. La principal mantiene Foundry sin configurar y no procesa automáticamente los 15 casos históricos.
 
 ## Requisitos en Windows
 
@@ -343,9 +343,9 @@ Las respuestas existentes de registro y detalle añaden `analysis_code` y `analy
 El preparador HU-11 crea o recupera cuatro casos ficticios mediante la API con claves de idempotencia fijas por cuenta; no cambia credenciales. Las verificaciones de conservación requieren las firmas privadas `.local` capturadas antes de la migración en este equipo: no se distribuyen ni sirven como línea base reconstruida en otro equipo. Para una instalación limpia, las pruebas automatizadas de migración crean su propio esquema histórico aislado. Consulte [el guion, matriz y comandos de regresión completos](docs/ENTREGA_HU11.md).
 
 
-## HU-12: transporte PLN y límites actuales
+## HU-12: entrega histórica de transporte PLN
 
-Migración aditiva `0006_inference_transport`, sin cambios en UUID/código/fechas/contenido existentes. `POST /api/v1/analyses/{id}/run` admite solo `{}`, sesión VERIFIER, Origin y caso propio. `/status` y `/technical-result` son consultas privadas. Una respuesta técnica queda `REQUESTED / RESPONSE_RECEIVED`, pendiente de HU-13. Los fallos se conservan; no hay reenvío automático ni reintento avanzado HU-18.
+Migración aditiva `0006_inference_transport`, sin cambios en UUID/código/fechas/contenido existentes. `POST /api/v1/analyses/{id}/run` admite solo `{}`, sesión VERIFIER, Origin y caso propio. `/status` y `/technical-result` son consultas privadas. En HU-12 una respuesta técnica quedaba `REQUESTED / RESPONSE_RECEIVED`; HU-13 añade ahora su normalización automática y los estados VALID/INVALID/ERROR. Los fallos se conservan; no hay reenvío automático ni reintento avanzado HU-18.
 
 Las variables nuevas de `.env.example` pertenecen solo al backend. No se modificó `.env`. Faltan endpoint/deployment/clave/límites efectivos y autorización de consumo. La API v1 compatible no cambia el modelo de la tesis por GPT. Límites conservadores: 12 000 caracteres, 24 000 bytes de mensajes, 512 tokens de salida, timeout 30 s, dos solicitudes activas y diez diarias. Se rechaza sin truncar lo que excede el presupuesto. Confirmar cuotas, costos y límites reales antes de habilitar Foundry.
 
@@ -360,4 +360,25 @@ Las variables nuevas de `.env.example` pertenecen solo al backend. No se modific
 
 La demo utiliza 5176/18084 y un esquema propio; mismas claves locales en usuarios de prueba independientes. `HU12_SLOW` dentro de un texto ficticio permite observar RUNNING y respuesta controlada; `HU12_FAIL` produce fallo controlado. No usar esos marcadores en producción. Ctrl+C detiene/limpia solo recursos de esa demo. No iniciar otra instancia mientras esos puertos estén ocupados. El verificador de demo deja tres casos de respuesta/fallo/pendiente y URLs públicas sin credenciales en `docs/evidencias/hu12-demo-verification.json`.
 
-La batería actual es **586 pruebas aprobadas**, con la integración auténtica Foundry registrada aparte como **NO EJECUTADA**. Ejecutar `verify-hu12-delivery.py` después de la regresión completa documentada. Los verificadores HU-07..11 corresponden a sus entregas históricas y conteos anteriores; para la entrega vigente usar HU-12. Las comparaciones de conservación HU-12 requieren las firmas previas privadas de este equipo. HU-13 no está implementada.
+La batería actual es **586 pruebas aprobadas**, con la integración auténtica Foundry registrada aparte como **NO EJECUTADA**. Ejecutar `verify-hu12-delivery.py` después de la regresión completa documentada. Los verificadores HU-07..11 corresponden a sus entregas históricas y conteos anteriores; para la entrega vigente usar HU-12. Las comparaciones de conservación HU-12 requieren las firmas previas privadas de este equipo. En esa entrega histórica HU-13 seguía pendiente; el estado vigente se documenta en la sección HU-13.
+
+
+## HU-13: normalización y demo vigente
+
+Revisiones aditivas `0007_normalized_result` y `0008_indicator_order`. La respuesta técnica original se conserva separada de los campos estructurados e indicadores relacionados. Normalización automática tras una nueva respuesta completa de HU-12; `POST /api/v1/analyses/{id}/normalize` valida una respuesta ya guardada sin otra inferencia. `GET .../normalized-result` solo devuelve un resultado VALID confirmado. Doble clic/concurrencia son idempotentes; la salida válida es inmutable.
+
+Estados locales NOT_STARTED/VALID/INVALID/ERROR separados de RESPONSE_RECEIVED y fallos externos. Score inválido, prioridad desconocida o JSON mal formado no se reparan ni se presentan como resultado válido. La consulta técnica de `/resultado?analisis=...` no sustituye HU-14/15 ni afirma veracidad factual.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run-normalization-demo.py
+# Otra terminal, con la demo activa:
+.\.venv\Scripts\python.exe scripts/verify-hu13-demo.py
+.\.venv\Scripts\python.exe scripts/run-auth-e2e.py --normalization
+.\.venv\Scripts\python.exe -m pytest -c backend/pyproject.toml backend/tests/test_normalization.py -q --tb=short
+```
+
+La demo usa 5176/18084; no iniciar un segundo runner en esos puertos. Reutiliza el esquema anterior y conserva datos/objetos al detenerse con Ctrl+C. En otro equipo sin manifiesto previo crea un esquema de prueba independiente y las cuatro cuentas locales de demostración; no cambia usuarios principales. El manifiesto local permite conservarla entre reinicios. No ejecutar el antiguo runner HU-12 para reemplazar una demo ya activa.
+
+Marcadores de respuestas ficticias del proveedor: HU13_HIGH, HU13_MEDIUM, HU13_LOW, HU13_EMPTY, HU13_SCORE_BAD, HU13_PRIORITY_BAD, HU13_MISSING, HU13_NOT_JSON, HU13_TYPES y HU13_MALICIOUS. Son exclusivamente fixtures del proveedor controlado; no afectan el adaptador de producción. Las diez URLs preparadas están en `docs/evidencias/hu13-demo-verification.json`.
+
+Batería vigente: **708 aprobadas** (457 backend, 115 frontend, 136 Chromium). Para consolidar después de la regresión completa usar `verify-hu13-delivery.py`; verificadores anteriores conservan sus conteos históricos. Las firmas previas de conservación solo existen en este equipo. HU-12 permanece PARCIAL por Foundry auténtico no verificado; HU-09 por Azure Blob cloud; HU-06 por Bandeja/Historial y acciones futuras. Ninguna de esas dependencias se cierra con validación JSON. No se avanzó a HU-14/HU-15.

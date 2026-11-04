@@ -104,6 +104,14 @@ class Analysis(Identity, Base):
     __tablename__ = "analyses"
     __table_args__ = (
         CheckConstraint(
+            "normalization_status IS NULL OR normalization_status IN ('VALID','INVALID','ERROR')",
+            name="normalization_domain",
+        ),
+        CheckConstraint(
+            "normalization_status IS DISTINCT FROM 'VALID' OR (normalization_schema_version IS NOT NULL AND normalization_source_sha256 IS NOT NULL AND normalization_checked_at IS NOT NULL AND priority_level IS NOT NULL AND priority_score IS NOT NULL AND explanation IS NOT NULL AND model_name IS NOT NULL AND prompt_version IS NOT NULL)",
+            name="normalization_valid_fields",
+        ),
+        CheckConstraint(
             "inference_status IS NULL OR inference_status IN ('RUNNING','RESPONSE_RECEIVED','FAILED')",
             name="inference_domain",
         ),
@@ -170,11 +178,25 @@ class Analysis(Identity, Base):
     provider_metadata: Mapped[dict | None] = mapped_column(JSONB)
     provider_responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     execution_deadline: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    normalization_status: Mapped[str | None] = mapped_column(String(16))
+    normalization_schema_version: Mapped[str | None] = mapped_column(String(64))
+    normalization_source_sha256: Mapped[str | None] = mapped_column(String(64))
+    normalization_error_code: Mapped[str | None] = mapped_column(String(64))
+    normalization_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class RiskIndicator(Identity, Base):
     __tablename__ = "risk_indicators"
     __table_args__ = (
+        UniqueConstraint(
+            "analysis_id",
+            "normalization_position",
+            name="uq_risk_indicators_normalization_position",
+        ),
+        CheckConstraint(
+            "normalization_position IS NULL OR normalization_position BETWEEN 0 AND 19",
+            name="normalization_position_range",
+        ),
         CheckConstraint("severity IN ('LOW','MEDIUM','HIGH')", name="severity_domain"),
         CheckConstraint("length(btrim(indicator_type)) > 0", name="type_not_empty"),
         CheckConstraint("length(btrim(evidence_text)) > 0", name="evidence_not_empty"),
@@ -185,6 +207,7 @@ class RiskIndicator(Identity, Base):
     indicator_type: Mapped[str] = mapped_column(String(100))
     severity: Mapped[str] = mapped_column(String(10))
     evidence_text: Mapped[str] = mapped_column(Text)
+    normalization_position: Mapped[int | None] = mapped_column(Integer)
 
 
 class AnalysisAssignment(Identity, Base):

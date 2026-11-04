@@ -243,3 +243,12 @@ El repositorio permanece local. El commit de esta entrega identifica HU-06 como 
 | Procesamiento técnico de un caso seleccionado, solicitud y fallos | Verificado en cinco anchos; proveedor externo controlado |
 | Identidad/fecha, recarga y salida técnica rotulada no validada | Verificado; no acredita inferencia cloud |
 | Bandeja general, Historial y resultado editorial/seguimiento avanzado | Pendiente; HU-06 PARCIAL |
+
+
+**Actualización HU-13:** Procesamiento distingue validación VALID/INVALID/ERROR y permite validar raw histórico sin inferencia adicional; Resultado ofrece una consulta técnica estructurada privada, con niveles traducidos y datos persistidos, recarga y texto HTML inerte. Se verifican cinco anchos (360/390/768/1280/1440). La presentación funcional de prioridad/score HU-14/15, Bandeja general e Historial siguen pendientes. HU-06 permanece **PARCIAL**, al igual que HU-09 y HU-12 por sus dependencias cloud. Véase [ENTREGA_HU13.md](ENTREGA_HU13.md).
+
+| Ampliación responsive HU-13 | Estado |
+|---|---|
+| Normalización válida/inválida, validación local y vista técnica de resultado | Verificado en cinco anchos con proveedor controlado |
+| Identidad, recarga, datos estructurados y texto no confiable inerte | Verificado con FastAPI/PostgreSQL reales |
+| Bandeja/Historial y presentación formal HU-14/HU-15 | Pendiente; HU-06 continúa PARCIAL |

@@ -7,8 +7,8 @@ from sqlalchemy.orm import Session
 
 from app.auth.router import check_origin, db_session
 from app.contents.router import require_verifier
-from app.inference import service
-from app.inference.schemas import InferenceState, TechnicalResult
+from app.inference import normalization_service, service
+from app.inference.schemas import InferenceState, NormalizedResult, TechnicalResult
 from app.models import User
 
 router = APIRouter(prefix="/api/v1/analyses", tags=["HU-12"])
@@ -70,3 +70,32 @@ def result(analysis_id: UUID, request: Request, user: User = Depends(require_ver
         )
     except SQLAlchemyError:
         raise HTTPException(503, "No se pudo consultar la respuesta técnica.") from None
+
+
+@router.post(
+    "/{analysis_id}/normalize", response_model=InferenceState, dependencies=[Depends(check_origin)]
+)
+def normalize(
+    analysis_id: UUID,
+    data: RunInput,
+    request: Request,
+    user: User = Depends(require_verifier),
+    session: Session = Depends(db_session),
+):
+    user_id = user.id
+    session.close()
+    try:
+        normalization_service.normalize(request.app.state.engine, analysis_id, user_id)
+        return service.get_status(
+            request.app.state.engine, request.app.state.inference_provider, analysis_id, user_id
+        )
+    except SQLAlchemyError:
+        raise HTTPException(503, "No se pudo consultar o guardar la normalización.") from None
+
+
+@router.get("/{analysis_id}/normalized-result", response_model=NormalizedResult)
+def normalized_result(analysis_id: UUID, request: Request, user: User = Depends(require_verifier)):
+    try:
+        return normalization_service.get_result(request.app.state.engine, analysis_id, user.id)
+    except SQLAlchemyError:
+        raise HTTPException(503, "No se pudo consultar el resultado estructurado.") from None
