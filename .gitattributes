@@ -10,3 +10,5 @@
 *.pdf binary
 *.png binary
 *.jpg binary
+# Preserve the exact historical Git bytes, including XML line endings.
+docs/evidencias/baseline-hu13/* -text

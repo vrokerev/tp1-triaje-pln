@@ -1,0 +1,27 @@
+{
+  "verified_at": "2026-11-04T16:27:21.480070+00:00",
+  "scope": "ISOLATED DEMO on 18082/5175; not main database",
+  "roles_verified": [
+    "VERIFIER",
+    "SUPERVISOR",
+    "ADMIN",
+    "SUPERVISOR"
+  ],
+  "controlled_real_https_and_pg": [
+    {
+      "content_id": "c7624da5-0f52-4e95-a6ff-be5ab5915f6c",
+      "analysis_id": "a598d1d5-a510-45c7-8eda-c35c09ee6616",
+      "text_origin": "AUTOMATIC",
+      "extraction_status": "READY",
+      "analysis_status": "PENDING"
+    },
+    {
+      "content_id": "d0f702d1-60ba-46ef-99ea-60cfa0ae8d23",
+      "analysis_id": "f5b1e198-4b15-4158-b469-50c56c2b5729",
+      "text_origin": "MANUAL",
+      "extraction_status": "NOT_REQUESTED",
+      "analysis_status": "PENDING"
+    }
+  ],
+  "passwords_or_tokens_in_report": false
+}

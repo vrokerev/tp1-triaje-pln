@@ -89,6 +89,11 @@ def test_identity_all_sources_commit_new_connection_timestamp_and_context(storag
         assert lookup.status_code == 200
         assert lookup.json()["analysis_created_at"] == record["analysis_created_at"]
         assert set(lookup.json()) == {
+            "priority_available",
+            "priority_level",
+            "priority_label",
+            "priority_message",
+            "priority_provider_mode",
             "content_id",
             "analysis_id",
             "analysis_code",

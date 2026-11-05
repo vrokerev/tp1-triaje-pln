@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.inference import prompt
 from app.inference.normalization_service import normalization_state, normalize
+from app.inference.priority import priority_presentation
 from app.inference.provider import ProviderFailure
 from app.models import Analysis, Content
 
@@ -52,6 +53,8 @@ def snapshot(case, provider):
     if status == "NOT_STARTED" and not provider.ready:
         code = "NOT_CONFIGURED"
     return dict(
+        **priority_presentation(case),
+        content_id=case.content_id,
         analysis_id=str(case.id),
         analysis_code=case.formal_code,
         analysis_created_at=case.created_at,

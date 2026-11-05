@@ -107,6 +107,7 @@ result = {
         "HU-11",
         "HU-12",
         "HU-13",
+        "HU-14",
     ],
     "hu06_status": "partial: visual shell implemented; future business scenarios pending",
     "python": platform.python_version(),

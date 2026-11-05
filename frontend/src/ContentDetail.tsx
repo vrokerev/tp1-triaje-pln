@@ -6,6 +6,7 @@ import { downloadAttachment } from './file-api'
 import { CONTEXT_FIELDS } from './ContentContextFields'
 import AnalysisIdentity from './AnalysisIdentity'
 import InferencePanel from './InferencePanel'
+import PriorityCard from './PriorityCard'
 
 export default function ContentDetail({ contentId, processing = false }: { contentId: string; processing?: boolean }) {
   const [record, setRecord] = useState<ContentRecord | null>(null)
@@ -22,13 +23,14 @@ export default function ContentDetail({ contentId, processing = false }: { conte
     }).catch(failure => { if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'No se pudo consultar el contenido.') })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
-  }, [contentId, attempt])
+  }, [contentId, attempt, processing])
   return <section className="future-view" aria-labelledby="record-title"><div className="page-intro"><p className="access-caption">CONSULTA PRIVADA</p><h1 id="record-title">{processing ? 'Procesamiento' : 'Contenido registrado'}</h1><p>Consulta del registro desde PostgreSQL, disponible únicamente para su creador.</p></div>
     {loading && <p role="status">Consultando el contenido con el servidor…</p>}
     {error && <div className="surface"><p role="alert" className="admin-error">{error}</p><button onClick={() => setAttempt(value => value + 1)}>Volver a consultar</button></div>}
     {record && <section className="surface"><h2>{processing ? (record.analysis_status === 'PENDING' ? 'Caso registrado, PLN pendiente' : 'Estado del caso registrado') : 'Registro recuperado'}</h2>
       <p className="admin-success">{record.analysis_status === 'PENDING' ? 'Contenido registrado correctamente. Análisis de PLN pendiente.' : 'Contenido recuperado. Se muestra el texto y su estado almacenado.'}</p>
       <AnalysisIdentity record={record} showStatus={false} />
+      {!processing && <><PriorityCard value={record} /><Link className="text-link" to={`/resultado?analisis=${record.analysis_id}`}>{record.priority_available ? "Ver resultado del análisis" : "Ver estado del resultado"}</Link></>}
       <dl className="record-metadata"><div><dt>Tipo de contenido</dt><dd>{({ TEXT: 'Texto', URL: 'Enlace', FILE: 'Documento', IMAGE: 'Imagen' } as Record<string, string>)[record.content_type ?? ''] ?? 'No disponible'}</dd></div></dl>
       <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{record.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{record.analysis_id}</dd></div><div><dt>Estado almacenado del caso</dt><dd>{record.analysis_status}</dd></div><div><dt>Fecha y hora de registro del contenido</dt><dd>{new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'America/Lima' }).format(new Date(record.created_at))} (hora de Perú)</dd></div></dl>
       <section aria-labelledby="context-detail-title"><h3 id="context-detail-title">Información de contexto</h3><dl className="record-metadata context-metadata">{CONTEXT_FIELDS.map(field => <div key={field.key}><dt>{field.label}</dt><dd data-testid={`stored-${field.key}`}>{record[field.key] ?? 'No especificado'}</dd></div>)}</dl></section>

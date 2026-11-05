@@ -1,0 +1,32 @@
+<testsuites id="" name="" tests="10" failures="0" skipped="0" errors="0" time="62.507338">
+<testsuite name="file-content.spec.ts" timestamp="2026-11-04T20:44:52.448Z" hostname="file-360" tests="2" failures="0" skipped="0" time="11.199" errors="0">
+<testcase name="HU-09 E1/E2: cuatro formatos, OCR real, almacenamiento, detalle, recarga y descarga idéntica" classname="file-content.spec.ts" time="6.842">
+</testcase>
+<testcase name="HU-09 E3/E4: inválido, ausencia de texto, offline/reintento y descarga privada por sesión/rol" classname="file-content.spec.ts" time="4.357">
+</testcase>
+</testsuite>
+<testsuite name="file-content.spec.ts" timestamp="2026-11-04T20:44:52.448Z" hostname="file-390" tests="2" failures="0" skipped="0" time="11.428" errors="0">
+<testcase name="HU-09 E1/E2: cuatro formatos, OCR real, almacenamiento, detalle, recarga y descarga idéntica" classname="file-content.spec.ts" time="6.902">
+</testcase>
+<testcase name="HU-09 E3/E4: inválido, ausencia de texto, offline/reintento y descarga privada por sesión/rol" classname="file-content.spec.ts" time="4.526">
+</testcase>
+</testsuite>
+<testsuite name="file-content.spec.ts" timestamp="2026-11-04T20:44:52.448Z" hostname="file-768" tests="2" failures="0" skipped="0" time="11.371" errors="0">
+<testcase name="HU-09 E1/E2: cuatro formatos, OCR real, almacenamiento, detalle, recarga y descarga idéntica" classname="file-content.spec.ts" time="7.018">
+</testcase>
+<testcase name="HU-09 E3/E4: inválido, ausencia de texto, offline/reintento y descarga privada por sesión/rol" classname="file-content.spec.ts" time="4.353">
+</testcase>
+</testsuite>
+<testsuite name="file-content.spec.ts" timestamp="2026-11-04T20:44:52.448Z" hostname="file-1280" tests="2" failures="0" skipped="0" time="11.741" errors="0">
+<testcase name="HU-09 E1/E2: cuatro formatos, OCR real, almacenamiento, detalle, recarga y descarga idéntica" classname="file-content.spec.ts" time="7.159">
+</testcase>
+<testcase name="HU-09 E3/E4: inválido, ausencia de texto, offline/reintento y descarga privada por sesión/rol" classname="file-content.spec.ts" time="4.582">
+</testcase>
+</testsuite>
+<testsuite name="file-content.spec.ts" timestamp="2026-11-04T20:44:52.448Z" hostname="file-1440" tests="2" failures="0" skipped="0" time="11.319" errors="0">
+<testcase name="HU-09 E1/E2: cuatro formatos, OCR real, almacenamiento, detalle, recarga y descarga idéntica" classname="file-content.spec.ts" time="6.959">
+</testcase>
+<testcase name="HU-09 E3/E4: inválido, ausencia de texto, offline/reintento y descarga privada por sesión/rol" classname="file-content.spec.ts" time="4.36">
+</testcase>
+</testsuite>
+</testsuites>

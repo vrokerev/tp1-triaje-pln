@@ -1,7 +1,6 @@
 // Real FastAPI/PostgreSQL + HTTP provider DOUBLE. No genuine Foundry calls.
 import { test, expect } from '../../frontend/node_modules/@playwright/test'
 import type { Page } from '../../frontend/node_modules/@playwright/test'
-
 const base = process.env.AUTH_E2E_BASE_URL!
 const api = 'http://127.0.0.1:18081/api/v1'
 const credentials = JSON.parse(process.env.AUTH_E2E_CREDENTIALS || '{}')
@@ -36,7 +35,6 @@ async function capture(page: Page, label: string) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   if ([390, 1280].includes(page.viewportSize()!.width)) await page.screenshot({ path: `docs/evidencias/hu13-${label}-${page.viewportSize()!.width}.png`, fullPage: true })
 }
-
 test('HU-13 E1: JSON válido automático, resultado técnico, recarga y permisos reales', async ({ page, context }) => {
   await login(page)
   let runs = 0
@@ -45,13 +43,15 @@ test('HU-13 E1: JSON válido automático, resultado técnico, recarga y permisos
   await expect(page.getByTestId('normalization-state')).toHaveText('Estado de normalización: VALID')
   await capture(page, 'procesamiento-valido')
   const raw = await (await context.request.get(api + '/analyses/' + record.analysis_id + '/technical-result')).json()
-  await page.getByRole('link', { name: 'Ver resultado estructurado (técnico)' }).click()
+  await page.getByRole('link', { name: 'Ver resultado del análisis' }).click()
+  await page.getByText('Inspeccionar campos técnicos de HU-13').click()
   const block = page.getByTestId('normalized-document')
   await expect(block).toContainText('"priority_label": "Alta"')
   await expect(block).toContainText('"priority_score": 83')
   await expect(page.getByText(/SIN INFERENCIA REAL/)).toBeVisible()
   await expect(page.getByText(/no es porcentaje de falsedad/)).toBeVisible()
   await page.reload()
+  await page.getByText('Inspeccionar campos técnicos de HU-13').click()
   await expect(block).toContainText('tp1-triage-normalization-v1')
   await expect(page.getByTestId('analysis-code')).toHaveText(record.analysis_code)
   await expect(page.getByTestId('analysis-created-at')).toHaveAttribute('datetime', record.analysis_created_at)
@@ -66,14 +66,13 @@ test('HU-13 E1: JSON válido automático, resultado técnico, recarga y permisos
   await login(page, 'VERIFIER2')
   expect((await context.request.get(api + '/analyses/' + record.analysis_id + '/normalized-result')).status()).toBe(404)
 })
-
 test('HU-13 E2/E3: score fuera de rango y prioridad desconocida, raw intacto y sin resultado fabricado', async ({ page, context }) => {
   await login(page)
   for (const marker of ['HU13_SCORE_BAD', 'HU13_PRIORITY_BAD']) {
     const record = await create(page, marker)
     await expect(page.getByTestId('normalization-state')).toHaveText('Estado de normalización: INVALID')
     await expect(page.getByRole('alert')).toContainText(marker.includes('SCORE') ? 'score recibido es inválido' : 'prioridad recibida es inválida')
-    expect(await page.getByRole('link', { name: 'Ver resultado estructurado (técnico)' }).count()).toBe(0)
+    expect(await page.getByRole('link', { name: 'Ver resultado del análisis' }).count()).toBe(0)
     expect((await context.request.get(api + '/analyses/' + record.analysis_id + '/normalized-result')).status()).toBe(409)
     await page.getByRole('button', { name: 'Ver respuesta técnica sin validar' }).click()
     await expect(page.getByRole('heading', { name: /Salida no validada/ })).toBeVisible()
@@ -84,12 +83,12 @@ test('HU-13 E2/E3: score fuera de rango y prioridad desconocida, raw intacto y s
     if (marker === 'HU13_SCORE_BAD') await capture(page, 'normalizacion-rechazada')
   }
 })
-
 test('HU-13: Media/Baja, lista vacía y HTML como texto en vista técnica', async ({ page }) => {
   await login(page)
   for (const [marker, label] of [['HU13_MEDIUM','Media'], ['HU13_LOW','Baja'], ['HU13_EMPTY','Baja'], ['HU13_MALICIOUS','Alta']]) {
     await create(page, marker)
-    await page.getByRole('link', { name: 'Ver resultado estructurado (técnico)' }).click()
+    await page.getByRole('link', { name: 'Ver resultado del análisis' }).click()
+    await page.getByText('Inspeccionar campos técnicos de HU-13').click()
     await expect(page.getByTestId('normalized-document')).toContainText(`"priority_label": "${label}"`)
     if (marker === 'HU13_EMPTY') await expect(page.getByTestId('normalized-document')).toContainText('"indicators": []')
     if (marker === 'HU13_MALICIOUS') {
@@ -100,7 +99,6 @@ test('HU-13: Media/Baja, lista vacía y HTML como texto en vista técnica', asyn
     await capture(page, 'tipos-validos')
   }
 })
-
 test('HU-13: respuesta histórica guardada se valida por doble clic sin una nueva inferencia', async ({ page }) => {
   await login(page)
   let runs = 0; let normalizations = 0
@@ -110,7 +108,8 @@ test('HU-13: respuesta histórica guardada se valida por doble clic sin una nuev
   await expect(button).toBeEnabled()
   await button.click({ clickCount: 2 })
   await expect(page.getByTestId('normalization-state')).toHaveText('Estado de normalización: VALID')
-  await page.getByRole('link', { name: 'Ver resultado estructurado (técnico)' }).click()
+  await page.getByRole('link', { name: 'Ver resultado del análisis' }).click()
+  await page.getByText('Inspeccionar campos técnicos de HU-13').click()
   await expect(page.getByTestId('normalized-document')).toContainText('"priority_level": "HIGH"')
   expect(runs).toBe(0); expect(normalizations).toBe(1)
   await capture(page, 'respuesta-historica')

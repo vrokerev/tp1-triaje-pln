@@ -1,7 +1,8 @@
 import { ApiError, authRequest } from './auth-api'
+import type { PriorityPresentation } from './PriorityCard'
 import type { ContextPayload } from './ContentContextFields'
 
-export interface ContentRecord extends Partial<ContextPayload> {
+export interface ContentRecord extends Partial<ContextPayload>, Partial<PriorityPresentation> {
   content_id: string; analysis_id: string; created_by: string; raw_text: string;
   created_at: string; analysis_status: string
   analysis_code?: string; analysis_created_at?: string

@@ -6,12 +6,12 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.inference.normalization import (
-    LABELS,
     VERSION,
     NormalizationFailure,
     source_hash,
     validate_output,
 )
+from app.inference.priority import priority_presentation
 from app.models import RiskIndicator
 
 MESSAGES = {
@@ -40,11 +40,11 @@ def normalization_state(case):
         if case.normalization_error_code
         else (
             "Resultado estructurado válido y persistido. Requiere revisión humana; no acredita veracidad factual."
-            if status == "VALID"
+            if priority_presentation(case)["priority_available"]
             else "La respuesta almacenada está pendiente de validación estructural."
         ),
         normalized_at=case.normalization_checked_at if status == "VALID" else None,
-        normalized_result_available=status == "VALID",
+        normalized_result_available=priority_presentation(case)["priority_available"],
         can_normalize=case.inference_status == "RESPONSE_RECEIVED"
         and case.provider_response is not None
         and status in ("NOT_STARTED", "ERROR"),
@@ -143,7 +143,8 @@ def get_result(engine, analysis_id, user_id):
 
     with Session(engine) as session:
         case, content = owned(session, analysis_id, user_id)
-        if case.normalization_status != "VALID":
+        presentation = priority_presentation(case)
+        if not presentation["priority_available"]:
             raise HTTPException(409, "No hay un resultado estructurado válido para este caso.")
         indicators = session.scalars(
             select(RiskIndicator)
@@ -163,8 +164,7 @@ def get_result(engine, analysis_id, user_id):
             normalized_at=case.normalization_checked_at,
             source_sha256=case.normalization_source_sha256,
             provider_mode=case.provider_name or "UNKNOWN",
-            priority_level=case.priority_level,
-            priority_label=LABELS[case.priority_level],
+            **presentation,
             priority_score=case.priority_score,
             explanation=case.explanation,
             indicators=[

@@ -37,12 +37,15 @@ is_url = "--url" in sys.argv
 is_file = "--file" in sys.argv
 is_context = "--context" in sys.argv
 is_identity = "--identity" in sys.argv
+is_priority = "--priority" in sys.argv
 is_normalization = "--normalization" in sys.argv
-is_inference = "--inference" in sys.argv or is_normalization
+is_inference = "--inference" in sys.argv or is_normalization or is_priority
 provider_fixture = None
 fixtures = None
 config_file = (
-    "tests/playwright.normalization.config.ts"
+    "tests/playwright.priority.config.ts"
+    if is_priority
+    else "tests/playwright.normalization.config.ts"
     if is_normalization
     else "tests/playwright.inference.config.ts"
     if is_inference
@@ -322,7 +325,9 @@ try:
     )
     exit_code = result.returncode
     report = root / (
-        "docs/evidencias/hu13-e2e-tests.xml"
+        "docs/evidencias/hu14-e2e-tests.xml"
+        if is_priority
+        else "docs/evidencias/hu13-e2e-tests.xml"
         if is_normalization
         else "docs/evidencias/hu12-e2e-tests.xml"
         if is_inference

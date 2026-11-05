@@ -1,16 +1,31 @@
-import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ApiError, authRequest } from './auth-api'
 import AnalysisIdentity from './AnalysisIdentity'
+import PriorityCard from './PriorityCard'
+import type { PriorityPresentation } from './PriorityCard'
 import type { IdentityValues } from './AnalysisIdentity'
 
-interface Reference extends IdentityValues { content_id: string; analysis_id: string; content_type: string }
+interface Reference extends IdentityValues, Partial<PriorityPresentation> { content_id: string; analysis_id: string; content_type: string }
 export default function AnalysisLookup() {
-  const [code, setCode] = useState('')
+  const [params, setParams] = useSearchParams()
+  const initialCode = useRef(params.get('codigo') || '')
+  const [code, setCode] = useState(initialCode.current)
   const [record, setRecord] = useState<Reference | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const active = useRef(false)
+  useEffect(() => {
+    const value = initialCode.current
+    if (!/^AN-[0-9]{12}$/.test(value)) return
+    const controller = new AbortController()
+    active.current = true; setBusy(true)
+    void authRequest<Reference>(`/analyses/by-code/${encodeURIComponent(value)}`, { signal: controller.signal })
+      .then(data => { if (!controller.signal.aborted) setRecord(data) })
+      .catch(() => { if (!controller.signal.aborted) setError('Análisis no disponible o no se pudo consultar. Vuelva a intentarlo.') })
+      .finally(() => { if (!controller.signal.aborted) { active.current = false; setBusy(false) } })
+    return () => { controller.abort(); active.current = false }
+  }, [])
   async function submit(event: React.FormEvent) {
     event.preventDefault()
     if (active.current) return
@@ -18,7 +33,7 @@ export default function AnalysisLookup() {
     const value = code.trim()
     if (!/^AN-[0-9]{12}$/.test(value)) { setError('Ingrese AN- seguido de 12 dígitos.'); return }
     active.current = true; setBusy(true)
-    try { setRecord(await authRequest<Reference>(`/analyses/by-code/${encodeURIComponent(value)}`)) }
+    try { setRecord(await authRequest<Reference>(`/analyses/by-code/${encodeURIComponent(value)}`)); setParams({ codigo: value }, { replace: true }) }
     catch (failure) {
       setError(failure instanceof ApiError && failure.status === 404 ? 'Análisis no disponible.' : failure instanceof ApiError && failure.status === 401 ? 'La sesión venció. Vuelva a ingresar para consultar.' : failure instanceof ApiError && failure.status === 403 ? 'Esta consulta requiere el rol Verificador.' : 'No se pudo consultar el análisis. Conserve el código e intente nuevamente.')
     } finally { active.current = false; setBusy(false) }
@@ -31,6 +46,6 @@ export default function AnalysisLookup() {
       <button type="submit" disabled={busy}>{busy ? 'Consultando análisis…' : 'Consultar código'}</button>
     </form>
     {error && <p role="alert" className="admin-error">{error}</p>}
-    {record && <div aria-label="Análisis recuperado"><AnalysisIdentity record={record} /><Link className="text-link" to={`/contenidos/${record.content_id}`}>Abrir detalle del análisis</Link></div>}
+    {record && <table className="analysis-lookup-table"><caption>Resultado de consulta individual por código</caption><thead><tr><th scope="col">Análisis consultado</th></tr></thead><tbody><tr><td><div aria-label="Análisis recuperado"><AnalysisIdentity record={record} /><PriorityCard value={record} /><div className="record-actions"><Link className="text-link" to={`/contenidos/${record.content_id}`}>Abrir detalle del análisis</Link><Link className="text-link" to={`/resultado?analisis=${record.analysis_id}`}>{record.priority_available ? 'Ver resultado del análisis' : 'Ver estado del resultado'}</Link></div></div></td></tr></tbody></table>}
   </section>
 }

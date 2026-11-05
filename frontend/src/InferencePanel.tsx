@@ -106,7 +106,7 @@ export default function InferencePanel({ analysisId, onState }: { analysisId: st
         <p data-testid="normalization-state">Estado de normalización: <strong>{state.normalization_status}</strong></p>
         <p role={state.normalization_status === 'INVALID' || state.normalization_status === 'ERROR' ? 'alert' : 'status'}>{state.normalization_message}</p>
         {state.can_normalize && <button type="button" disabled={normalizing || busy} onClick={() => void normalize()}>{normalizing ? 'Validando respuesta…' : 'Validar respuesta almacenada'}</button>}
-        {state.normalized_result_available && <Link className="text-link" to={`/resultado?analisis=${encodeURIComponent(analysisId)}`}>Ver resultado estructurado (técnico)</Link>}
+        {state.normalized_result_available && <Link className="text-link" to={`/resultado?analisis=${encodeURIComponent(analysisId)}`}>Ver resultado del análisis</Link>}
         <p className="helper-text">Esta validación utiliza la respuesta almacenada; no realiza otra inferencia. Un contrato válido no acredita veracidad factual.</p>
       </section>}
     </>}

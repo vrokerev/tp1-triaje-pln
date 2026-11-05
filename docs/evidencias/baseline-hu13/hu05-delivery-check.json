@@ -1,0 +1,48 @@
+{
+  "verified_at": "2026-11-04T13:09:50.659742+00:00",
+  "tests": {
+    "backend-tests.xml": {
+      "passed": 81,
+      "failures": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 18,
+      "failures": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failures": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failures": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failures": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 121,
+  "files_scanned": 135,
+  "secrets_absent_from_tracked_and_unignored_files": true,
+  "private_file_excluded": true,
+  "original_demo_credentials_unchanged": true,
+  "contexto_unchanged": true,
+  "scope": [
+    "HU-01",
+    "HU-02",
+    "HU-03",
+    "HU-04",
+    "HU-05"
+  ]
+}

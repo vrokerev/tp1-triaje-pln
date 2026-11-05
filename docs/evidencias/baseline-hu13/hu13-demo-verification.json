@@ -1,0 +1,142 @@
+{
+  "verified_at": "2026-11-04T20:51:40.864048+00:00",
+  "provider_mode": "CONTROLLED_PROVIDER_TEST",
+  "real_cloud_call": false,
+  "fixtures": [
+    {
+      "fixture": "HU13_HIGH",
+      "analysis_code": "AN-000000000004",
+      "normalization_status": "VALID",
+      "normalization_error_code": null,
+      "raw_sha256": "dad532cf5e5085a89183a5873bcf4dfd7292b7b076593be16cd169a46a303259",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=fe09de0a-a9d2-4cb3-86e6-551458a4756e",
+      "priority_level": "HIGH",
+      "priority_label": "Alta",
+      "priority_score": 83,
+      "schema_version": "tp1-triage-normalization-v1",
+      "model_name": "Phi-4-mini-instruct",
+      "prompt_version": "tp1-triage-v1",
+      "normalized_at": "2026-11-04T20:39:35.839054Z",
+      "result_url": "http://127.0.0.1:5176/resultado?analisis=3cc97868-8f36-4717-8acb-6af81a90f192"
+    },
+    {
+      "fixture": "HU13_MEDIUM",
+      "analysis_code": "AN-000000000005",
+      "normalization_status": "VALID",
+      "normalization_error_code": null,
+      "raw_sha256": "86b83a69f19136834f85665dc748c48b8aada6e96d8851e17d15e14b3e4d17a8",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=c77c3fa9-02d0-455e-a949-fa2753c7cda4",
+      "priority_level": "MEDIUM",
+      "priority_label": "Media",
+      "priority_score": 50,
+      "schema_version": "tp1-triage-normalization-v1",
+      "model_name": "Phi-4-mini-instruct",
+      "prompt_version": "tp1-triage-v1",
+      "normalized_at": "2026-11-04T20:39:36.418004Z",
+      "result_url": "http://127.0.0.1:5176/resultado?analisis=6666ddd0-9b37-4976-b352-c1350d53dc1b"
+    },
+    {
+      "fixture": "HU13_LOW",
+      "analysis_code": "AN-000000000006",
+      "normalization_status": "VALID",
+      "normalization_error_code": null,
+      "raw_sha256": "1ac4b77f344eeec308ad957eedddab80457b0667f07673808067273c25fcbaec",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=a645ed67-f593-4c9e-84f1-fe3a1576bca1",
+      "priority_level": "LOW",
+      "priority_label": "Baja",
+      "priority_score": 0,
+      "schema_version": "tp1-triage-normalization-v1",
+      "model_name": "Phi-4-mini-instruct",
+      "prompt_version": "tp1-triage-v1",
+      "normalized_at": "2026-11-04T20:39:36.884808Z",
+      "result_url": "http://127.0.0.1:5176/resultado?analisis=572a5434-5b51-4124-b7b0-dff3fb0e0233"
+    },
+    {
+      "fixture": "HU13_EMPTY",
+      "analysis_code": "AN-000000000007",
+      "normalization_status": "VALID",
+      "normalization_error_code": null,
+      "raw_sha256": "db2aac3dcf0760231775e7b0d84343194e66e19977dec48445eff5fb8e76542c",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=d12d8186-6fa0-4310-a561-8cf338222dfc",
+      "priority_level": "LOW",
+      "priority_label": "Baja",
+      "priority_score": 0,
+      "schema_version": "tp1-triage-normalization-v1",
+      "model_name": "Phi-4-mini-instruct",
+      "prompt_version": "tp1-triage-v1",
+      "normalized_at": "2026-11-04T20:39:37.335364Z",
+      "result_url": "http://127.0.0.1:5176/resultado?analisis=77be14ff-36cb-4f05-b5f0-e1902d56d56e"
+    },
+    {
+      "fixture": "HU13_SCORE_BAD",
+      "analysis_code": "AN-000000000008",
+      "normalization_status": "INVALID",
+      "normalization_error_code": "NORMALIZATION_SCORE_INVALID",
+      "raw_sha256": "a30972d087d1f2818b9db7c95b0b392a00ce145e11cb33530e746e6386635447",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=e0dd054c-b094-4872-af7b-f5774f643248"
+    },
+    {
+      "fixture": "HU13_PRIORITY_BAD",
+      "analysis_code": "AN-000000000009",
+      "normalization_status": "INVALID",
+      "normalization_error_code": "NORMALIZATION_PRIORITY_INVALID",
+      "raw_sha256": "00347ae25e04a685293d9460adc102d866d478f28fc140c7bbd909f5036cf0f9",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=3015054d-d7d2-478d-ad08-c724abc2ec54"
+    },
+    {
+      "fixture": "HU13_MISSING",
+      "analysis_code": "AN-000000000010",
+      "normalization_status": "INVALID",
+      "normalization_error_code": "NORMALIZATION_EXPLANATION_INVALID",
+      "raw_sha256": "169e346ab708fdbebf1553e160afc629a12d66b79e77c1c0f0677e50934a4b85",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=b6b28058-bc4f-496f-b9ac-1764f00e3d1c"
+    },
+    {
+      "fixture": "HU13_NOT_JSON",
+      "analysis_code": "AN-000000000011",
+      "normalization_status": "INVALID",
+      "normalization_error_code": "NORMALIZATION_JSON_INVALID",
+      "raw_sha256": "d2d391b5d7afa22e713b0ef36a155597e4ef4a5834a693594d864578e10300a7",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=c896ae46-337d-453d-8e99-978a853c88e0"
+    },
+    {
+      "fixture": "HU13_TYPES",
+      "analysis_code": "AN-000000000012",
+      "normalization_status": "INVALID",
+      "normalization_error_code": "NORMALIZATION_SCORE_INVALID",
+      "raw_sha256": "6fb6d165531719e8629ae0b2daf3444a750fec9faba0eed1111bc3c96fdb4651",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=1cd52c92-5488-4526-bced-85fd0f97e888"
+    },
+    {
+      "fixture": "HU13_MALICIOUS",
+      "analysis_code": "AN-000000000013",
+      "normalization_status": "VALID",
+      "normalization_error_code": null,
+      "raw_sha256": "9f63a720d694b3e1ed3d0501b863cd15726c765b330f00db875450953b5c8058",
+      "identity_and_original_preserved": true,
+      "processing_url": "http://127.0.0.1:5176/procesamiento?contenido=003e1736-498d-4c82-b8e3-3e10afe3a5d3",
+      "priority_level": "HIGH",
+      "priority_label": "Alta",
+      "priority_score": 83,
+      "schema_version": "tp1-triage-normalization-v1",
+      "model_name": "Phi-4-mini-instruct",
+      "prompt_version": "tp1-triage-v1",
+      "normalized_at": "2026-11-04T20:39:40.262986Z",
+      "result_url": "http://127.0.0.1:5176/resultado?analisis=e2e1d033-4cf5-49f8-846a-6922fd801bcd"
+    }
+  ],
+  "previous_demo": {
+    "comparison": "Original columns/rows match pre-upgrade hashes",
+    "cases_preserved": 3,
+    "users_preserved": 4
+  }
+}

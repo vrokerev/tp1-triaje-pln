@@ -6,6 +6,8 @@ Fecha: 4 de noviembre de 2026, America/Bogota. Proyecto: `C:\Users\PC\Desktop\TE
 
 **Actualización tras HU-07:** el formulario de texto de Nuevo análisis, su registro en FastAPI/PostgreSQL, la confirmación, el detalle privado y la continuación al estado pendiente ya son funcionales. HU-06 sigue PARCIAL por Bandeja/Historial y las acciones posteriores. Los resultados de 156 pruebas siguientes corresponden a la entrega original HU-06; la entrega HU-07 actualiza el total a 200. Véase [ENTREGA_HU07.md](ENTREGA_HU07.md).
 
+**Actualización HU-14:** Resultado, detalle y la fila de consulta privada por código presentan la misma prioridad persistida. Esto aporta evidencia de navegación adaptable, pero **HU-06 permanece PARCIAL** por los escenarios de Bandeja/Historial y acciones posteriores pendientes. No se implementó un listado general. Véase [ENTREGA_HU14.md](ENTREGA_HU14.md).
+
 ## Resumen y verificación inicial
 
 Se comprobó Git limpio con `398e814`. Docker Engine 28.1.1, PostgreSQL/Azurite, FastAPI 18080 y Vite 5173 ya funcionaban y se reutilizaron, sin procesos duplicados ni reinicios/eliminaciones. `/health/ready` respondió ready. Antes de modificar el frontend se repitieron las **121 pruebas previas**: 81 backend, 18 frontend y 22 E2E, todas aprobadas. Las cuatro cuentas demo pasaron login HTTP/Chromium, permisos, logout y revocación sin reset de contraseñas.

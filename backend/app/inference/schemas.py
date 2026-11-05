@@ -2,12 +2,12 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel
-
 from app.inference.normalization import Indicator, Level
+from app.inference.priority import PriorityPresentation
 
 
-class InferenceState(BaseModel):
+class InferenceState(PriorityPresentation):
+    content_id: UUID
     analysis_id: UUID
     analysis_code: str
     analysis_created_at: datetime
@@ -38,7 +38,7 @@ class TechnicalResult(InferenceState):
     normalized: Literal[False]
 
 
-class NormalizedResult(BaseModel):
+class NormalizedResult(PriorityPresentation):
     analysis_id: UUID
     content_id: UUID
     analysis_code: str

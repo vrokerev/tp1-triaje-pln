@@ -1,8 +1,8 @@
 # TP1 ISW · Registro, integración y normalización estricta de PLN
 
-**HU-13 COMPLETADA:** valida estrictamente JSON, niveles LOW/MEDIUM/HIGH, score entero 0..100, indicadores/evidencia y explicación; conserva el raw y persiste un resultado estructurado asociado al mismo caso. Traduce niveles a Baja/Media/Alta para la consulta técnica. No implementa las experiencias funcionales HU-14/HU-15. **HU-06, HU-09 y HU-12 siguen PARCIALES** por sus pendientes originales. No se ha invocado Foundry auténtico ni consumido servicios facturables.
+**HU-14 COMPLETADA:** presentación de prioridad recomendada desde PostgreSQL para resultados HU-13 `VALID` y `PERSISTED`. Resultado, detalle y la consulta privada individual por código comparten Alta/Media/Baja y su significado de revisión humana. Pendientes o inválidos no reciben prioridad por defecto. El score y los indicadores conservan únicamente su inspección técnica HU-13; HU-15 no está implementada.
 
-Principal: http://127.0.0.1:5173/ingresar. Demo controlada HU-13: http://127.0.0.1:5176/ingresar, con las mismas credenciales locales y el esquema/casos anteriores conservados. [ENTREGA_HU13.md](docs/ENTREGA_HU13.md) contiene matriz original, contratos, límites, pruebas, comandos y guion del profesor. La principal mantiene Foundry sin configurar y no procesa automáticamente los 15 casos históricos.
+Principal: http://127.0.0.1:5173/ingresar. Demo controlada HU-13/HU-14: http://127.0.0.1:5176/ingresar. Mantiene sus cuentas y casos anteriores; añade cinco casos ficticios idempotentes. Credenciales exclusivamente en `docs/local/ACCESOS_DEMO_LOCAL.txt`, excluido de Git. [ENTREGA_HU14.md](docs/ENTREGA_HU14.md) contiene criterios originales, contratos, pruebas, capturas y guion del profesor; [ENTREGA_HU13.md](docs/ENTREGA_HU13.md) conserva la entrega histórica. **HU-06, HU-09 y HU-12 siguen PARCIALES**. No se ha invocado Foundry auténtico ni servicios facturables. La principal conserva sin procesar sus 15 casos históricos.
 
 ## Requisitos en Windows
 
@@ -367,7 +367,7 @@ La batería actual es **586 pruebas aprobadas**, con la integración auténtica 
 
 Revisiones aditivas `0007_normalized_result` y `0008_indicator_order`. La respuesta técnica original se conserva separada de los campos estructurados e indicadores relacionados. Normalización automática tras una nueva respuesta completa de HU-12; `POST /api/v1/analyses/{id}/normalize` valida una respuesta ya guardada sin otra inferencia. `GET .../normalized-result` solo devuelve un resultado VALID confirmado. Doble clic/concurrencia son idempotentes; la salida válida es inmutable.
 
-Estados locales NOT_STARTED/VALID/INVALID/ERROR separados de RESPONSE_RECEIVED y fallos externos. Score inválido, prioridad desconocida o JSON mal formado no se reparan ni se presentan como resultado válido. La consulta técnica de `/resultado?analisis=...` no sustituye HU-14/15 ni afirma veracidad factual.
+Estados locales NOT_STARTED/VALID/INVALID/ERROR separados de RESPONSE_RECEIVED y fallos externos. Score inválido, prioridad desconocida o JSON mal formado no se reparan ni se presentan como resultado válido. HU-13 aportó la consulta técnica de `/resultado?analisis=...`. HU-14 la amplía con prioridad recomendada y conserva el JSON en un desplegable. HU-15 sigue pendiente; ningún nivel acredita veracidad factual.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run-normalization-demo.py
@@ -381,4 +381,24 @@ La demo usa 5176/18084; no iniciar un segundo runner en esos puertos. Reutiliza 
 
 Marcadores de respuestas ficticias del proveedor: HU13_HIGH, HU13_MEDIUM, HU13_LOW, HU13_EMPTY, HU13_SCORE_BAD, HU13_PRIORITY_BAD, HU13_MISSING, HU13_NOT_JSON, HU13_TYPES y HU13_MALICIOUS. Son exclusivamente fixtures del proveedor controlado; no afectan el adaptador de producción. Las diez URLs preparadas están en `docs/evidencias/hu13-demo-verification.json`.
 
-Batería vigente: **708 aprobadas** (457 backend, 115 frontend, 136 Chromium). Para consolidar después de la regresión completa usar `verify-hu13-delivery.py`; verificadores anteriores conservan sus conteos históricos. Las firmas previas de conservación solo existen en este equipo. HU-12 permanece PARCIAL por Foundry auténtico no verificado; HU-09 por Azure Blob cloud; HU-06 por Bandeja/Historial y acciones futuras. Ninguna de esas dependencias se cierra con validación JSON. No se avanzó a HU-14/HU-15.
+Batería histórica al cierre de HU-13: **708 aprobadas** (457 backend, 115 frontend, 136 Chromium). `verify-hu13-delivery.py` conserva ese conteo; para la entrega actual usar `verify-hu14-delivery.py` tras completar la regresión. Las firmas previas de conservación solo existen en este equipo. HU-12 permanece PARCIAL por Foundry auténtico no verificado; HU-09 por Azure Blob cloud; HU-06 por Bandeja/Historial y acciones futuras. Ninguna de esas dependencias se cierra con validación JSON. La entrega original HU-13 no incluyó HU-14/HU-15; la ampliación HU-14 actual se documenta a continuación y HU-15 sigue sin implementar.
+
+## Demostración y verificación HU-14
+
+Batería actual: **762 aprobadas** —479 backend, 132 frontend y 151 Chromium—; 30 capturas en cinco anchos. Cuatro criterios y tres escenarios originales verificados. No se suman dos veces los subconjuntos HU-14.
+
+Reutilizar primero los servicios activos. Si la demo 5176/18084 está detenida, desde otra terminal:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run-normalization-demo.py
+```
+
+El runner conserva el esquema y los objetos al detenerlo con Ctrl+C. No regenera cuentas ni contraseñas. Con la demo activa:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify-hu14-demo.py
+.\.venv\Scripts\python.exe -m pytest -c backend/pyproject.toml backend/tests/test_priority.py -q
+.\.venv\Scripts\python.exe scripts/run-auth-e2e.py --priority
+```
+
+El primer comando prepara/recupera Alta, Media, Baja, pendiente e inválido mediante API y proveedor HTTP controlado, y escribe sus códigos/URLs en `docs/evidencias/hu14-demo-verification.json`. Bandeja sigue siendo una consulta exacta individual: abrir su fila → detalle → Resultado; recargar conserva el mismo nivel. Las comprobaciones de preservación de esta instalación usan firmas privadas capturadas antes de los cambios en `.local`; nunca reconstruyen una línea base después para afirmar preservación histórica.

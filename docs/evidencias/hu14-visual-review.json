@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-11-05T15:08:13.764521+00:00",
+  "review_method": "Opened actual Chromium screenshots with view_image; representative states across all five widths",
+  "reviewed_screenshots": {
+    "hu14-alta-360.png": "92bba034f81d5eaf90d2cfa3abd04255f1ae3b9cc3cb3ab5d259154f250e328f",
+    "hu14-alta-1280.png": "80f723205e3be8b8cfad6e2082675450a546d31d656d495a5808b5ee6173e5f1",
+    "hu14-media-390.png": "1aff5bc05dd04041122c30dbe41cd0ff95a727e4354a741a47a2be2db774d666",
+    "hu14-baja-768.png": "04001c468decaef3d2c76e54844d559185af48796eb0b0673e7a180b49ebb8eb",
+    "hu14-pendiente-1280.png": "8e17d4219a6d362f230b436b8659d19fb5a5daa7295d81f6873f509801736f6d",
+    "hu14-invalido-1440.png": "c5d6d51b114fc09a8bf729f93294187d3eb28a063727a91a77bbef6afdd7c482",
+    "hu14-consulta-individual-390.png": "1516873338591a671e8397349ba2a33d86075d962d2471e12af922b4be176068"
+  },
+  "observations": [
+    "Priority words complete, consistent with review semantics",
+    "Formal codes, dates and status readable",
+    "Pending/invalid have no level badge",
+    "Single-code lookup is explicitly distinguished from the future general list",
+    "No overlaps or clipped priority/code in reviewed captures"
+  ],
+  "automated_coverage": "30 actual PNG captures; all five widths; contrast >=4.5:1, keyboard focus >=2px, touch links >=44px, no document overflow or truncated code/level"
+}

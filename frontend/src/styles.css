@@ -168,3 +168,19 @@ footer {
     line-height:1.6
   }
 }
+
+/* HU-14: level text is always visible; score remains in HU-13's disclosure. */
+.priority-card { margin: 1.25rem 0; padding: 1.25rem; border: 1px solid #c8d5d0; border-radius: 16px; background: #fff; overflow-wrap: anywhere; }
+.priority-card h2 { margin-top: 0; font-size: 1.25rem; }
+.priority-badge { display: inline-block; padding: .55rem 1.2rem; border-radius: 8px; font-size: 1.6rem; border: 1px solid currentColor; }
+.priority-badge[data-level="HIGH"] { color: #761b32; background: #fce8ed; }
+.priority-badge[data-level="MEDIUM"] { color: #694400; background: #fff1cc; }
+.priority-badge[data-level="LOW"] { color: #23445b; background: #e9f1f6; }
+.priority-unavailable { font-weight: 700; color: #485653; }
+.technical-inspection { margin: 1.25rem 0; }
+.technical-inspection summary { cursor: pointer; padding: 1rem .5rem; min-height: 48px; font-weight: 700; }
+.analysis-lookup-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 1.25rem; }
+.analysis-lookup-table caption, .analysis-lookup-table th { text-align: left; padding: .75rem 0; }
+.analysis-lookup-table td { border-top: 1px solid #c8d5d0; padding-top: 1rem; overflow-wrap: anywhere; }
+
+.technical-inspection summary:focus-visible { outline: 3px solid #315bdc; outline-offset: 3px; }
