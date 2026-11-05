@@ -8,6 +8,8 @@ Fecha: 4 de noviembre de 2026, America/Bogota. Proyecto: `C:\Users\PC\Desktop\TE
 
 **Actualización HU-14:** Resultado, detalle y la fila de consulta privada por código presentan la misma prioridad persistida. Esto aporta evidencia de navegación adaptable, pero **HU-06 permanece PARCIAL** por los escenarios de Bandeja/Historial y acciones posteriores pendientes. No se implementó un listado general. Véase [ENTREGA_HU14.md](ENTREGA_HU14.md).
 
+**Actualización HU-15:** el puntaje persistido se presenta junto a la prioridad en Resultado, detalle y fila individual. HU-06 sigue **PARCIAL**: no se implementaron listados ni acciones generales de Bandeja/Historial. Véase [ENTREGA_HU15.md](ENTREGA_HU15.md).
+
 ## Resumen y verificación inicial
 
 Se comprobó Git limpio con `398e814`. Docker Engine 28.1.1, PostgreSQL/Azurite, FastAPI 18080 y Vite 5173 ya funcionaban y se reutilizaron, sin procesos duplicados ni reinicios/eliminaciones. `/health/ready` respondió ready. Antes de modificar el frontend se repitieron las **121 pruebas previas**: 81 backend, 18 frontend y 22 E2E, todas aprobadas. Las cuatro cuentas demo pasaron login HTTP/Chromium, permisos, logout y revocación sin reset de contraseñas.

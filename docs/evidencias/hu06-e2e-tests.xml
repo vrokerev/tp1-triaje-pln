@@ -1,62 +1,62 @@
-<testsuites id="" name="" tests="24" failures="0" skipped="0" errors="0" time="85.93338">
-<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:04:29.758Z" hostname="responsive-360" tests="4" failures="0" skipped="0" time="13.053" errors="0">
-<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="5.897">
+<testsuites id="" name="" tests="24" failures="0" skipped="0" errors="0" time="114.06713400000001">
+<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:55:10.940Z" hostname="responsive-360" tests="4" failures="0" skipped="0" time="16.416" errors="0">
+<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="7.373">
 </testcase>
-<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.365">
+<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.319">
 </testcase>
-<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="3.398">
+<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="4.617">
 </testcase>
-<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="1.393">
-</testcase>
-</testsuite>
-<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:04:29.758Z" hostname="responsive-390" tests="4" failures="0" skipped="0" time="13.315" errors="0">
-<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="6.244">
-</testcase>
-<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.276">
-</testcase>
-<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="3.362">
-</testcase>
-<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="1.433">
+<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="2.107">
 </testcase>
 </testsuite>
-<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:04:29.758Z" hostname="responsive-768" tests="4" failures="0" skipped="0" time="12.941" errors="0">
-<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="5.648">
+<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:55:10.940Z" hostname="responsive-390" tests="4" failures="0" skipped="0" time="17.178" errors="0">
+<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="8.324">
 </testcase>
-<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.359">
+<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.354">
 </testcase>
-<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="3.493">
+<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="4.344">
 </testcase>
-<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="1.441">
-</testcase>
-</testsuite>
-<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:04:29.758Z" hostname="responsive-1280" tests="4" failures="0" skipped="0" time="13.277" errors="0">
-<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="6.049">
-</testcase>
-<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.025">
-</testcase>
-<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="3.674">
-</testcase>
-<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="1.529">
+<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="2.156">
 </testcase>
 </testsuite>
-<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:04:29.758Z" hostname="responsive-1440" tests="4" failures="0" skipped="0" time="13.413" errors="0">
-<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="5.577">
+<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:55:10.940Z" hostname="responsive-768" tests="4" failures="0" skipped="0" time="16.524" errors="0">
+<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="7.143">
 </testcase>
-<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.299">
+<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.41">
 </testcase>
-<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="3.923">
+<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="4.866">
 </testcase>
-<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="1.614">
+<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="2.105">
 </testcase>
 </testsuite>
-<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:04:29.758Z" hostname="reflow-200-equivalent" tests="4" failures="0" skipped="0" time="13.265" errors="0">
-<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="5.953">
+<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:55:10.940Z" hostname="responsive-1280" tests="4" failures="0" skipped="0" time="16.78" errors="0">
+<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="7.695">
 </testcase>
-<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.331">
+<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.211">
 </testcase>
-<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="3.522">
+<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="4.702">
 </testcase>
-<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="1.459">
+<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="2.172">
+</testcase>
+</testsuite>
+<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:55:10.940Z" hostname="responsive-1440" tests="4" failures="0" skipped="0" time="16.868" errors="0">
+<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="7.032">
+</testcase>
+<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.487">
+</testcase>
+<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="5.167">
+</testcase>
+<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="2.182">
+</testcase>
+</testsuite>
+<testsuite name="responsive.spec.ts" timestamp="2026-11-05T15:55:10.940Z" hostname="reflow-200-equivalent" tests="4" failures="0" skipped="0" time="16.547" errors="0">
+<testcase name="HU-06: ocho vistas, navegación real y alcance explícito en todas las resoluciones" classname="responsive.spec.ts" time="7.182">
+</testcase>
+<testcase name="HU-06: teclado, menú, foco, diálogo y tabla operativa con desplazamiento" classname="responsive.spec.ts" time="2.61">
+</testcase>
+<testcase name="HU-06: roles y jerarquía conservan acciones reales desde el layout" classname="responsive.spec.ts" time="4.637">
+</testcase>
+<testcase name="HU-06: URLs directas sin sesión y ruta desconocida conservan protección" classname="responsive.spec.ts" time="2.118">
 </testcase>
 </testsuite>
 </testsuites>

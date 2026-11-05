@@ -94,10 +94,7 @@ def test_http_result_lookup_detail_and_status_share_committed_priority(
         assert persisted_snapshot(env[0], record) == before
         assert len(provider.calls) == 1
         lookup = reads(client, record)[2].json()
-        assert (
-            not {"priority_score", "explanation", "indicators", "provider_response", "raw_text"}
-            & lookup.keys()
-        )
+        assert not {"explanation", "indicators", "provider_response", "raw_text"} & lookup.keys()
 
 
 @pytest.mark.parametrize(

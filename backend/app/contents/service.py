@@ -8,12 +8,14 @@ from sqlalchemy.orm import Session
 
 from app.contents.context import CONTEXT_LIMITS, context_matches, context_values
 from app.inference.priority import priority_presentation
+from app.inference.score import score_presentation
 from app.models import Analysis, Content, User
 
 
 def record_data(content: Content, analysis: Analysis):
     return dict(
         **priority_presentation(analysis),
+        **score_presentation(analysis),
         content_id=content.id,
         analysis_id=analysis.id,
         created_by=content.created_by,

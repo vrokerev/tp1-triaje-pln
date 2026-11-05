@@ -12,6 +12,7 @@ from app.inference.normalization import (
     validate_output,
 )
 from app.inference.priority import priority_presentation
+from app.inference.score import score_presentation
 from app.models import RiskIndicator
 
 MESSAGES = {
@@ -144,7 +145,8 @@ def get_result(engine, analysis_id, user_id):
     with Session(engine) as session:
         case, content = owned(session, analysis_id, user_id)
         presentation = priority_presentation(case)
-        if not presentation["priority_available"]:
+        score = score_presentation(case)
+        if not presentation["priority_available"] or not score["score_available"]:
             raise HTTPException(409, "No hay un resultado estructurado válido para este caso.")
         indicators = session.scalars(
             select(RiskIndicator)
@@ -165,7 +167,7 @@ def get_result(engine, analysis_id, user_id):
             source_sha256=case.normalization_source_sha256,
             provider_mode=case.provider_name or "UNKNOWN",
             **presentation,
-            priority_score=case.priority_score,
+            **score,
             explanation=case.explanation,
             indicators=[
                 dict(

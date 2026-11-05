@@ -10,6 +10,31 @@ import httpx
 
 def normalization_output(text):
     """HU-13 explicit provider simulations. No model or genuine news evaluation."""
+    # HU-15 fixtures are external HTTP doubles used in isolated tests, not a model.
+    score_cases = {
+        "HU15_ZERO": ("HIGH", 0),
+        "HU15_ONE": ("HIGH", 1),
+        "HU15_75": ("MEDIUM", 75),
+        "HU15_99": ("LOW", 99),
+        "HU15_100": ("LOW", 100),
+    }
+    for token, (level, score) in score_cases.items():
+        if token in text:
+            return json.dumps(
+                {
+                    "priority_level": level,
+                    "priority_score": score,
+                    "indicators": [
+                        {
+                            "indicator_type": "CONTROLLED_TEST_SIGNAL",
+                            "severity": "MEDIUM",
+                            "evidence_text": text[:80],
+                        }
+                    ],
+                    "explanation": "RESPUESTA CONTROLADA HU-15. Material ficticio, sin inferencia real; requiere revisión humana.",
+                },
+                ensure_ascii=False,
+            )
     markers = [
         "HU13_HIGH",
         "HU13_MEDIUM",

@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-11-04T19:40:02.955322+00:00",
+  "historical_cases_preserved": 11,
+  "formal_codes": [
+    "AN-000000000001",
+    "AN-000000000002",
+    "AN-000000000003",
+    "AN-000000000004",
+    "AN-000000000005",
+    "AN-000000000006",
+    "AN-000000000007",
+    "AN-000000000008",
+    "AN-000000000009",
+    "AN-000000000010",
+    "AN-000000000011"
+  ],
+  "original_uuid_and_relations_preserved": true,
+  "original_columns_hash_check": "run verify-hu11-preservation.py",
+  "actual_existing_objects_read_and_hash_verified": 7,
+  "scope": "local PostgreSQL + Azurite, Azure cloud NOT verified"
+}

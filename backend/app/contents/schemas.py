@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.contents.context import ContentContextInput
 from app.inference.priority import PriorityPresentation
+from app.inference.score import ScorePresentation
 
 MAX_TEXT_CHARACTERS = 100_000
 
@@ -27,7 +28,7 @@ class TextInput(ContentContextInput):
         return value  # Sin trim, normalización ni ejecución de HTML.
 
 
-class ContentRecord(PriorityPresentation):
+class ContentRecord(PriorityPresentation, ScorePresentation):
     content_id: UUID
     analysis_id: UUID
     created_by: UUID
@@ -56,7 +57,7 @@ class RegistrationResult(ContentRecord):
     replayed: bool
 
 
-class AnalysisReference(PriorityPresentation):
+class AnalysisReference(PriorityPresentation, ScorePresentation):
     content_id: UUID
     analysis_id: UUID
     analysis_code: str

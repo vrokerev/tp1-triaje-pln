@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-11-05T10:12:14.287661-05:00",
+  "verified_at": "2026-11-05T11:05:11.579141-05:00",
   "scope": [
     "HU-01",
     "HU-02",
@@ -14,7 +14,8 @@
     "HU-11",
     "HU-12",
     "HU-13",
-    "HU-14"
+    "HU-14",
+    "HU-15"
   ],
   "hu06_status": "partial: visual shell implemented; future business scenarios pending",
   "python": "3.12.4",

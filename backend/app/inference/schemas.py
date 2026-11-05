@@ -4,9 +4,10 @@ from uuid import UUID
 
 from app.inference.normalization import Indicator, Level
 from app.inference.priority import PriorityPresentation
+from app.inference.score import ScorePresentation, ScoreValue
 
 
-class InferenceState(PriorityPresentation):
+class InferenceState(PriorityPresentation, ScorePresentation):
     content_id: UUID
     analysis_id: UUID
     analysis_code: str
@@ -38,7 +39,7 @@ class TechnicalResult(InferenceState):
     normalized: Literal[False]
 
 
-class NormalizedResult(PriorityPresentation):
+class NormalizedResult(PriorityPresentation, ScorePresentation):
     analysis_id: UUID
     content_id: UUID
     analysis_code: str
@@ -51,7 +52,7 @@ class NormalizedResult(PriorityPresentation):
     provider_mode: str
     priority_level: Level
     priority_label: Literal["Alta", "Media", "Baja"]
-    priority_score: int
+    priority_score: ScoreValue
     indicators: list[Indicator]
     explanation: str
     model_name: str

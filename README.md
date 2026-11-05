@@ -1,8 +1,8 @@
 # TP1 ISW · Registro, integración y normalización estricta de PLN
 
-**HU-14 COMPLETADA:** presentación de prioridad recomendada desde PostgreSQL para resultados HU-13 `VALID` y `PERSISTED`. Resultado, detalle y la consulta privada individual por código comparten Alta/Media/Baja y su significado de revisión humana. Pendientes o inválidos no reciben prioridad por defecto. El score y los indicadores conservan únicamente su inspección técnica HU-13; HU-15 no está implementada.
+**HU-15 COMPLETADA:** puntaje normalizado de 0 a 100 desde PostgreSQL, presentado como «N de 100» junto a la prioridad HU-14. Resultado, detalle y consulta individual comparten el mismo dato. Cero válido se distingue de ausencia; pendientes e inválidos no reciben puntuaciones por defecto. El puntaje orienta revisión humana, no es probabilidad/porcentaje de falsedad ni certeza factual. No se implementa HU-16.
 
-Principal: http://127.0.0.1:5173/ingresar. Demo controlada HU-13/HU-14: http://127.0.0.1:5176/ingresar. Mantiene sus cuentas y casos anteriores; añade cinco casos ficticios idempotentes. Credenciales exclusivamente en `docs/local/ACCESOS_DEMO_LOCAL.txt`, excluido de Git. [ENTREGA_HU14.md](docs/ENTREGA_HU14.md) contiene criterios originales, contratos, pruebas, capturas y guion del profesor; [ENTREGA_HU13.md](docs/ENTREGA_HU13.md) conserva la entrega histórica. **HU-06, HU-09 y HU-12 siguen PARCIALES**. No se ha invocado Foundry auténtico ni servicios facturables. La principal conserva sin procesar sus 15 casos históricos.
+Principal: http://127.0.0.1:5173/ingresar. Demo controlada: http://127.0.0.1:5176/ingresar, con cuentas y 18 casos anteriores conservados. HU-15 consulta los cinco casos preparados sin registrar ni volver a procesarlos. [ENTREGA_HU15.md](docs/ENTREGA_HU15.md) contiene criterios, contratos, pruebas y guion. [ESTADO_GLOBAL_HU01_HU15.md](docs/ESTADO_GLOBAL_HU01_HU15.md) distingue completas/parciales y pendientes reales. **HU-06, HU-09 y HU-12 siguen PARCIALES**; no se invocó Foundry auténtico ni se realizaron llamadas facturables. Contraseñas exclusivamente en `docs/local/ACCESOS_DEMO_LOCAL.txt`, excluido de Git.
 
 ## Requisitos en Windows
 
@@ -367,7 +367,7 @@ La batería actual es **586 pruebas aprobadas**, con la integración auténtica 
 
 Revisiones aditivas `0007_normalized_result` y `0008_indicator_order`. La respuesta técnica original se conserva separada de los campos estructurados e indicadores relacionados. Normalización automática tras una nueva respuesta completa de HU-12; `POST /api/v1/analyses/{id}/normalize` valida una respuesta ya guardada sin otra inferencia. `GET .../normalized-result` solo devuelve un resultado VALID confirmado. Doble clic/concurrencia son idempotentes; la salida válida es inmutable.
 
-Estados locales NOT_STARTED/VALID/INVALID/ERROR separados de RESPONSE_RECEIVED y fallos externos. Score inválido, prioridad desconocida o JSON mal formado no se reparan ni se presentan como resultado válido. HU-13 aportó la consulta técnica de `/resultado?analisis=...`. HU-14 la amplía con prioridad recomendada y conserva el JSON en un desplegable. HU-15 sigue pendiente; ningún nivel acredita veracidad factual.
+Estados locales NOT_STARTED/VALID/INVALID/ERROR separados de RESPONSE_RECEIVED y fallos externos. Score inválido, prioridad desconocida o JSON mal formado no se reparan ni se presentan como resultado válido. HU-13 aportó la consulta técnica de `/resultado?analisis=...`. HU-14 la amplía con prioridad recomendada y conserva el JSON en un desplegable. HU-15 incorpora ahora la presentación funcional del número; ningún nivel o puntaje acredita veracidad factual.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run-normalization-demo.py
@@ -381,11 +381,11 @@ La demo usa 5176/18084; no iniciar un segundo runner en esos puertos. Reutiliza 
 
 Marcadores de respuestas ficticias del proveedor: HU13_HIGH, HU13_MEDIUM, HU13_LOW, HU13_EMPTY, HU13_SCORE_BAD, HU13_PRIORITY_BAD, HU13_MISSING, HU13_NOT_JSON, HU13_TYPES y HU13_MALICIOUS. Son exclusivamente fixtures del proveedor controlado; no afectan el adaptador de producción. Las diez URLs preparadas están en `docs/evidencias/hu13-demo-verification.json`.
 
-Batería histórica al cierre de HU-13: **708 aprobadas** (457 backend, 115 frontend, 136 Chromium). `verify-hu13-delivery.py` conserva ese conteo; para la entrega actual usar `verify-hu14-delivery.py` tras completar la regresión. Las firmas previas de conservación solo existen en este equipo. HU-12 permanece PARCIAL por Foundry auténtico no verificado; HU-09 por Azure Blob cloud; HU-06 por Bandeja/Historial y acciones futuras. Ninguna de esas dependencias se cierra con validación JSON. La entrega original HU-13 no incluyó HU-14/HU-15; la ampliación HU-14 actual se documenta a continuación y HU-15 sigue sin implementar.
+Batería histórica al cierre de HU-13: **708 aprobadas** (457 backend, 115 frontend, 136 Chromium). `verify-hu13-delivery.py` conserva ese conteo; para la entrega actual usar `verify-hu15-delivery.py` tras completar la regresión. Las firmas previas de conservación solo existen en este equipo. HU-12 permanece PARCIAL por Foundry auténtico no verificado; HU-09 por Azure Blob cloud; HU-06 por Bandeja/Historial y acciones futuras. Ninguna de esas dependencias se cierra con validación JSON. La entrega original HU-13 no incluyó HU-14/HU-15; la ampliación HU-14 actual se documenta a continuación y HU-15 se implementa en el incremento actual, sin avanzar a HU-16.
 
 ## Demostración y verificación HU-14
 
-Batería actual: **762 aprobadas** —479 backend, 132 frontend y 151 Chromium—; 30 capturas en cinco anchos. Cuatro criterios y tres escenarios originales verificados. No se suman dos veces los subconjuntos HU-14.
+Batería histórica al cierre de HU-14: **762 aprobadas** —479 backend, 132 frontend y 151 Chromium—; 30 capturas en cinco anchos. Cuatro criterios y tres escenarios originales verificados. No se suman dos veces los subconjuntos HU-14.
 
 Reutilizar primero los servicios activos. Si la demo 5176/18084 está detenida, desde otra terminal:
 
@@ -402,3 +402,17 @@ El runner conserva el esquema y los objetos al detenerlo con Ctrl+C. No regenera
 ```
 
 El primer comando prepara/recupera Alta, Media, Baja, pendiente e inválido mediante API y proveedor HTTP controlado, y escribe sus códigos/URLs en `docs/evidencias/hu14-demo-verification.json`. Bandeja sigue siendo una consulta exacta individual: abrir su fila → detalle → Resultado; recargar conserva el mismo nivel. Las comprobaciones de preservación de esta instalación usan firmas privadas capturadas antes de los cambios en `.local`; nunca reconstruyen una línea base después para afirmar preservación histórica.
+
+## Demostración y verificación HU-15
+
+Batería actual: **838 aprobadas** —508 backend, 159 frontend y 171 Chromium—; 30 capturas nuevas en cinco anchos. Bloque HU-01..15: **12 completas y tres parciales**, sin afirmar 15/15 ni implementar HU-16.
+
+Con la demo ya preparada de HU-14 activa, consultar sin consumir nuevas solicitudes del proveedor:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify-hu15-demo.py
+.\.venv\Scripts\python.exe -m pytest -c backend/pyproject.toml backend/tests/test_score.py -q
+.\.venv\Scripts\python.exe scripts/run-auth-e2e.py --score
+```
+
+El primer comando solo usa GET y login/logout en los cinco casos existentes: Alta/83, Media/50, Baja/0, pendiente e inválido. Sus códigos/URLs están en `docs/evidencias/hu15-demo-verification.json`. Los extremos, score 75 y combinaciones HIGH/0/LOW/100 se crean únicamente como fixtures de pruebas aisladas. No editar casos válidos ni contadores de consumo. `verify-hu15-delivery.py` consolida la batería actual; los verificadores HU-13/HU-14 mantienen sus conteos históricos.

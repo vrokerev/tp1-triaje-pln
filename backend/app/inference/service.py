@@ -11,6 +11,7 @@ from app.inference import prompt
 from app.inference.normalization_service import normalization_state, normalize
 from app.inference.priority import priority_presentation
 from app.inference.provider import ProviderFailure
+from app.inference.score import score_presentation
 from app.models import Analysis, Content
 
 MESSAGES = {
@@ -54,6 +55,7 @@ def snapshot(case, provider):
         code = "NOT_CONFIGURED"
     return dict(
         **priority_presentation(case),
+        **score_presentation(case),
         content_id=case.content_id,
         analysis_id=str(case.id),
         analysis_code=case.formal_code,

@@ -1,0 +1,92 @@
+{
+  "verified_at": "2026-11-04T17:41:04.446247+00:00",
+  "story_status": "PARTIAL",
+  "alembic_revision": "0004_file_metadata",
+  "criteria": {
+    "CA01": "fulfilled",
+    "CA02": "PARTIAL: actual Azurite + PostgreSQL verified; Azure cloud credentials/subscription unavailable, cloud NOT verified",
+    "CA03": "fulfilled in local Windows with real PDF/DOCX and Windows offline OCR",
+    "CA04": "fulfilled",
+    "CA05": "fulfilled"
+  },
+  "hu06_status": "PARTIAL",
+  "reports": {
+    "backend-tests.xml": {
+      "passed": 221,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 60,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu06-e2e-tests.xml": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu07-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu08-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu09-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 357,
+  "screenshots_sha256": {
+    "hu09-confirmacion-1280.png": "751e486f44646d7ce8c57650c14486fd1255944f533ee16769a4d7af31453b2d",
+    "hu09-confirmacion-390.png": "014acfc4faebcc30fd2aa12d8fbe953615bf9830b5949f260860f039cf381b35",
+    "hu09-detalle-1280.png": "38478e416cecb276750b6b89be3bbdf9a153497c65f6237ff8521861a976512d",
+    "hu09-detalle-390.png": "640c6e7086bd4da3f1f7e2947b5ddc7048f8e11cfc5270df3fd0ae199cd130e7",
+    "hu09-ocr-1280.png": "2bf73bd1487ac84e11c12c066c538bca35f81bc7857e1aea8a1158993c4ad2c3",
+    "hu09-ocr-390.png": "27f82f631fbdd10ef95453b6267ff79bbaa5882d9de95e6d6a764a331db58097",
+    "hu09-rechazo-1280.png": "462db16d9301bb6d23d9d21ead80ee1ddc1de1ef8cee9de5f8d83dc7d4a25481",
+    "hu09-rechazo-390.png": "052aa247a6448da2fa93efb260ed35f5b560aaafa96d9fcca1b3046d4da289ae",
+    "hu09-sin-texto-1280.png": "7c639e46f05b37cf1733206c4c3519cc36f3a4d58824e4d515b68873a9729104",
+    "hu09-sin-texto-390.png": "cec735b1fb3b1008816a4c9f1b1ac5581e9acfa5c4078543dda79eec4b89c020"
+  },
+  "fixture_sha256": {
+    "prueba-escaneado.pdf": "616051f3b7ed2fe102bea006a9badf6538a9fb32195f83a6322c7da5f288b71e",
+    "prueba-imagen-sin-texto.png": "cab5886cc65dd49e4b856a032dfa5ee57d589d537e383a711e7059165d8d38e5",
+    "prueba-incompatible.txt": "ba4363e603b3af94bbd697870e2b47d321b06d7dc4ec681ef64564866a30a009",
+    "prueba-parrafos-tabla.docx": "1d4c66f003a2c72289daa5908eb402da534382ad849bcbbc48115dba75e69cd1",
+    "prueba-sin-texto.pdf": "8e093b103c2494f3dd104245b7a89735b8eca8844f42a298243f7114cc343b0d",
+    "prueba-texto.jpg": "011e4b6ca9dcf7f9c54a806a8f0d6f2e12b41ef518458c02a868d810559ac1d1",
+    "prueba-texto.pdf": "9d68347f8547e223eb76d2117de76e8d98cd9000eb6a588177eb0f750c9995f0",
+    "prueba-texto.png": "68fa2a4f9a59b7f5c1dc89164d27aca907b0b92ae22f4e1efa11e5c87b9fb5ba",
+    "README.md": "5eba1dc5f92960946d331ca5644df1c3df4b918dfbc089cc97ae6fd58d241336"
+  },
+  "secret_scan": "all Git candidates scanned against known private account and .env secrets; none detected",
+  "external_test_policy": "actual Azurite, isolated PostgreSQL, real parser/OCR and Chromium; injected storage/SQL failures labelled in test source; controlled worker double tests actual OS memory enforcement",
+  "no_cloud_claim": true
+}

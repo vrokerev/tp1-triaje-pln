@@ -184,3 +184,11 @@ footer {
 .analysis-lookup-table td { border-top: 1px solid #c8d5d0; padding-top: 1rem; overflow-wrap: anywhere; }
 
 .technical-inspection summary:focus-visible { outline: 3px solid #315bdc; outline-offset: 3px; }
+
+/* HU-15: exact scalar, no percentage, threshold palette or animated gauge. */
+.score-card { margin: 1.25rem 0; padding: 1.25rem; border: 1px solid #c8d5d0; border-radius: 16px; background: #fff; overflow-wrap: anywhere; }
+.score-card h2 { margin-top: 0; font-size: 1.25rem; }
+.score-value { color: #173b35; background: #eef3f6; padding: .75rem 1rem; border-radius: 8px; font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-unavailable { font-weight: 700; color: #485653; }
+
+.score-value output { display: inline-block; }

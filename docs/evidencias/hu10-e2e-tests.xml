@@ -1,42 +1,42 @@
-<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="56.535566">
-<testsuite name="content-context.spec.ts" timestamp="2026-11-05T15:08:35.556Z" hostname="context-360" tests="3" failures="0" skipped="0" time="10.046" errors="0">
-<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.202">
+<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="55.422830000000005">
+<testsuite name="content-context.spec.ts" timestamp="2026-11-05T16:00:30.718Z" hostname="context-360" tests="3" failures="0" skipped="0" time="9.745" errors="0">
+<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.155">
 </testcase>
-<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.565">
+<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.578">
 </testcase>
-<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.279">
-</testcase>
-</testsuite>
-<testsuite name="content-context.spec.ts" timestamp="2026-11-05T15:08:35.556Z" hostname="context-390" tests="3" failures="0" skipped="0" time="10.157" errors="0">
-<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.335">
-</testcase>
-<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.682">
-</testcase>
-<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.14">
+<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.012">
 </testcase>
 </testsuite>
-<testsuite name="content-context.spec.ts" timestamp="2026-11-05T15:08:35.556Z" hostname="context-768" tests="3" failures="0" skipped="0" time="9.803" errors="0">
-<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.137">
+<testsuite name="content-context.spec.ts" timestamp="2026-11-05T16:00:30.718Z" hostname="context-390" tests="3" failures="0" skipped="0" time="10.135" errors="0">
+<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.387">
 </testcase>
-<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.484">
+<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.607">
 </testcase>
-<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.182">
-</testcase>
-</testsuite>
-<testsuite name="content-context.spec.ts" timestamp="2026-11-05T15:08:35.556Z" hostname="context-1280" tests="3" failures="0" skipped="0" time="10.37" errors="0">
-<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.385">
-</testcase>
-<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.689">
-</testcase>
-<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.296">
+<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.141">
 </testcase>
 </testsuite>
-<testsuite name="content-context.spec.ts" timestamp="2026-11-05T15:08:35.556Z" hostname="context-1440" tests="3" failures="0" skipped="0" time="10.477" errors="0">
-<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.349">
+<testsuite name="content-context.spec.ts" timestamp="2026-11-05T16:00:30.718Z" hostname="context-768" tests="3" failures="0" skipped="0" time="9.894" errors="0">
+<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.054">
 </testcase>
-<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.722">
+<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.691">
 </testcase>
-<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.406">
+<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.149">
+</testcase>
+</testsuite>
+<testsuite name="content-context.spec.ts" timestamp="2026-11-05T16:00:30.718Z" hostname="context-1280" tests="3" failures="0" skipped="0" time="10.111" errors="0">
+<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.344">
+</testcase>
+<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.637">
+</testcase>
+<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.13">
+</testcase>
+</testsuite>
+<testsuite name="content-context.spec.ts" timestamp="2026-11-05T16:00:30.718Z" hostname="context-1440" tests="3" failures="0" skipped="0" time="9.939" errors="0">
+<testcase name="HU-10 E1/E2/E3 texto: completo, opcional, parcial, teclado, reintento, detalle y recarga" classname="content-context.spec.ts" time="3.111">
+</testcase>
+<testcase name="HU-10 enlace: HTTPS controlado, adopción y fallo con fallback mantienen contexto independiente" classname="content-context.spec.ts" time="2.738">
+</testcase>
+<testcase name="HU-10 archivo: contexto/objeto íntegros, recarga, descarga y privacidad" classname="content-context.spec.ts" time="4.09">
 </testcase>
 </testsuite>
 </testsuites>

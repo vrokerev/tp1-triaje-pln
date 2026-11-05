@@ -1,0 +1,32 @@
+<testsuites id="" name="" tests="10" failures="0" skipped="0" errors="0" time="37.737156000000006">
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:10:33.684Z" hostname="inference-360" tests="2" failures="0" skipped="0" time="6.307" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="3.39">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="2.917">
+</testcase>
+</testsuite>
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:10:33.684Z" hostname="inference-390" tests="2" failures="0" skipped="0" time="6.706" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="3.431">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="3.275">
+</testcase>
+</testsuite>
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:10:33.684Z" hostname="inference-768" tests="2" failures="0" skipped="0" time="6.287" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="3.294">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="2.993">
+</testcase>
+</testsuite>
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:10:33.684Z" hostname="inference-1280" tests="2" failures="0" skipped="0" time="6.607" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="3.47">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="3.137">
+</testcase>
+</testsuite>
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:10:33.684Z" hostname="inference-1440" tests="2" failures="0" skipped="0" time="6.112" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="3.209">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="2.903">
+</testcase>
+</testsuite>
+</testsuites>

@@ -12,6 +12,12 @@ async function login(page: Page, role = 'VERIFIER') {
   await page.getByRole('button', { name: 'Ingresar', exact: true }).click()
   await expect(page.getByText('Sesión iniciada correctamente.')).toBeVisible()
 }
+async function logout(page: Page) {
+  const revoked = page.waitForResponse(r => r.url().endsWith('/auth/logout') && r.request().method() === 'POST')
+  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  expect((await revoked).status()).toBe(204)
+  await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeVisible()
+}
 async function navigate(page: Page, label: string) {
   const menu = page.getByRole('button', { name: 'Menú', exact: true })
   if (await menu.isVisible()) await menu.click()
@@ -82,11 +88,11 @@ test('HU-12 E3: error externo, caso conservado, estado recargable y privacidad r
   const unchanged = await (await context.request.get(api + '/contents/' + record.content_id)).json()
   expect(unchanged.raw_text).toContain('HU12_FAIL')
   expect(unchanged.analysis_created_at).toBe(record.analysis_created_at)
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  await logout(page)
   expect((await context.request.get(api + '/analyses/' + record.analysis_id + '/status')).status()).toBe(401)
   await login(page, 'ADMIN')
   expect((await context.request.post(api + '/analyses/' + record.analysis_id + '/run', { headers: { Origin: base }, data: {} })).status()).toBe(403)
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  await logout(page)
   await login(page, 'VERIFIER2')
   expect((await context.request.get(api + '/analyses/' + record.analysis_id + '/status')).status()).toBe(404)
 })

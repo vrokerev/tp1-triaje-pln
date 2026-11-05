@@ -1,0 +1,98 @@
+{
+  "verified_at": "2026-11-04T18:39:53.365273+00:00",
+  "story_status": "COMPLETE",
+  "alembic_revision": "0004_file_metadata",
+  "criteria": {
+    "CA01": "fulfilled",
+    "CA02": "fulfilled",
+    "CA03": "fulfilled",
+    "CA04": "fulfilled"
+  },
+  "hu09_status": "PARTIAL: CA02 Azure cloud remains unverified",
+  "hu06_status": "PARTIAL",
+  "reports": {
+    "backend-tests.xml": {
+      "passed": 291,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 74,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu06-e2e-tests.xml": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu07-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu08-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu09-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu10-e2e-tests.xml": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 456,
+  "screenshots_sha256": {
+    "hu10-contexto-parcial-1280.png": "4778680e500efe7fc7d21d8f4f32605a22618bc00e613e1e8583565e50edfac4",
+    "hu10-contexto-parcial-390.png": "dc2651cce60ea990bffd77c84acf4eb6524eb19b9269ec17182b69cc0e0dcad7",
+    "hu10-detalle-archivo-1280.png": "2b77897bfe931d0d24b59aa67914b7e594df6e989858d4bd5d2b4b80642b20a6",
+    "hu10-detalle-archivo-390.png": "a18203e5f07f673a94815a43089b3b4a3d996238e6e3c9d6cecfdc9692dbc537",
+    "hu10-detalle-enlace-1280.png": "be0839e20247026c13299c065a3dd47cce133889c67760d3ec9e5fde0c6cdd63",
+    "hu10-detalle-enlace-390.png": "987e25725b098449eb88a4c710315674a394477ec9a99c8a3a4e336234aa37ec",
+    "hu10-detalle-texto-1280.png": "512fbcc563f61106f27bb121863bce466c32159c8034c0a895bf05ff5d6e2cdc",
+    "hu10-detalle-texto-390.png": "a8a5521f5e14f9e34d60678ca58b199c60fbf9e7b1365cfcdf58face3cc15be7",
+    "hu10-formulario-texto-1280.png": "1c708da9ac2283f06529cdab93a8239c86cce28d518c45928dcb64cfa00e3849",
+    "hu10-formulario-texto-390.png": "ec2a6504887df10ca9d551f5c5d4856abbfdde690c74ebb564c7b7f90972bdb2"
+  },
+  "reused_hu09_fixture_sha256": {
+    "prueba-escaneado.pdf": "616051f3b7ed2fe102bea006a9badf6538a9fb32195f83a6322c7da5f288b71e",
+    "prueba-imagen-sin-texto.png": "cab5886cc65dd49e4b856a032dfa5ee57d589d537e383a711e7059165d8d38e5",
+    "prueba-incompatible.txt": "ba4363e603b3af94bbd697870e2b47d321b06d7dc4ec681ef64564866a30a009",
+    "prueba-parrafos-tabla.docx": "1d4c66f003a2c72289daa5908eb402da534382ad849bcbbc48115dba75e69cd1",
+    "prueba-sin-texto.pdf": "8e093b103c2494f3dd104245b7a89735b8eca8844f42a298243f7114cc343b0d",
+    "prueba-texto.jpg": "011e4b6ca9dcf7f9c54a806a8f0d6f2e12b41ef518458c02a868d810559ac1d1",
+    "prueba-texto.pdf": "9d68347f8547e223eb76d2117de76e8d98cd9000eb6a588177eb0f750c9995f0",
+    "prueba-texto.png": "68fa2a4f9a59b7f5c1dc89164d27aca907b0b92ae22f4e1efa11e5c87b9fb5ba",
+    "README.md": "5eba1dc5f92960946d331ca5644df1c3df4b918dfbc089cc97ae6fd58d241336"
+  },
+  "reused_hu09_material_unchanged": true,
+  "secret_scan": "all Git candidates scanned against known private account and .env secrets; none detected",
+  "external_test_policy": "actual Azurite, isolated PostgreSQL, controlled real HTTP/TLS, parsers/OCR and Chromium; HU-10 rollback test uses actual isolated SQL constraint failure; React HTTP doubles labelled unit-only",
+  "no_cloud_claim": true
+}

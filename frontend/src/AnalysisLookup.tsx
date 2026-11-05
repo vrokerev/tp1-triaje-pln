@@ -3,10 +3,12 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ApiError, authRequest } from './auth-api'
 import AnalysisIdentity from './AnalysisIdentity'
 import PriorityCard from './PriorityCard'
+import PriorityScore from './PriorityScore'
+import type { ScorePresentation } from './PriorityScore'
 import type { PriorityPresentation } from './PriorityCard'
 import type { IdentityValues } from './AnalysisIdentity'
 
-interface Reference extends IdentityValues, Partial<PriorityPresentation> { content_id: string; analysis_id: string; content_type: string }
+interface Reference extends IdentityValues, Partial<PriorityPresentation>, Partial<ScorePresentation> { content_id: string; analysis_id: string; content_type: string }
 export default function AnalysisLookup() {
   const [params, setParams] = useSearchParams()
   const initialCode = useRef(params.get('codigo') || '')
@@ -46,6 +48,6 @@ export default function AnalysisLookup() {
       <button type="submit" disabled={busy}>{busy ? 'Consultando análisis…' : 'Consultar código'}</button>
     </form>
     {error && <p role="alert" className="admin-error">{error}</p>}
-    {record && <table className="analysis-lookup-table"><caption>Resultado de consulta individual por código</caption><thead><tr><th scope="col">Análisis consultado</th></tr></thead><tbody><tr><td><div aria-label="Análisis recuperado"><AnalysisIdentity record={record} /><PriorityCard value={record} /><div className="record-actions"><Link className="text-link" to={`/contenidos/${record.content_id}`}>Abrir detalle del análisis</Link><Link className="text-link" to={`/resultado?analisis=${record.analysis_id}`}>{record.priority_available ? 'Ver resultado del análisis' : 'Ver estado del resultado'}</Link></div></div></td></tr></tbody></table>}
+    {record && <table className="analysis-lookup-table"><caption>Resultado de consulta individual por código</caption><thead><tr><th scope="col">Análisis consultado</th></tr></thead><tbody><tr><td><div aria-label="Análisis recuperado"><AnalysisIdentity record={record} /><PriorityCard value={record} /><PriorityScore value={record} /><div className="record-actions"><Link className="text-link" to={`/contenidos/${record.content_id}`}>Abrir detalle del análisis</Link><Link className="text-link" to={`/resultado?analisis=${record.analysis_id}`}>{record.priority_available ? 'Ver resultado del análisis' : 'Ver estado del resultado'}</Link></div></div></td></tr></tbody></table>}
   </section>
 }

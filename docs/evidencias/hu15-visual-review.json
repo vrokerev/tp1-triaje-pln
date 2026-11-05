@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-11-05T15:54:06.022334+00:00",
+  "review_method": "Opened actual Chromium PNG screenshots with view_image; representative states across all five widths",
+  "reviewed_screenshots": {
+    "hu15-score-0-360.png": "f24971a0dbf66d49d0f01d03e902308f1b12b366c59f3046c348d16e8629f17d",
+    "hu15-score-75-390.png": "d6197bfa88bc14c3c55e1fb6f25011d3cd164f30fc027554c584573392e5c446",
+    "hu15-score-100-768.png": "e96edb4454496bd2abba76333f0de9da5a4d05824bb87c87e6cba58591eb1784",
+    "hu15-pendiente-1280.png": "1510ced59262d0a5a2e018c88912d1ea13bfccd6289cb510bf60cedb1bfd4ce3",
+    "hu15-invalido-1440.png": "f5902ea1b2726278d30f0268b6b5304eda9b0c4f1069fc7e66652b62bdddaf94",
+    "hu15-consulta-individual-390.png": "1f7d1aa6f1ef6428f324e47934029aac55fc868f0e897cf0b2caaa60df45d47a"
+  },
+  "observations": [
+    "0/75/100 readable with complete labels and scale; no percentage symbol in the score",
+    "Review semantics and controlled-provider origin remain visible",
+    "Pending/invalid have no numeric output; absence is explicitly distinguished from zero",
+    "Exact lookup shows the same score with real private detail/result links",
+    "No code/value clipping or overlapping controls in reviewed captures"
+  ],
+  "automated_coverage": "30 screenshots across 360/390/768/1280/1440; text contrast >=4.5:1, keyboard focus >=2px, links >=44px, no document overflow or clipped code/score"
+}
