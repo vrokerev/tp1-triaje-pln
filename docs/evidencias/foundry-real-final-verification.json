@@ -1,0 +1,77 @@
+{
+  "verified_at": "2026-11-06T02:17:09.257007+00:00",
+  "hu12_status": "COMPLETE",
+  "genuine_inference_calls": 2,
+  "genuine_http_statuses": [
+    200,
+    200
+  ],
+  "real_case_normalization": "INVALID",
+  "normalization_error": "NORMALIZATION_JSON_INVALID",
+  "total_regression_passed": 844,
+  "reports": {
+    "backend-tests.xml": 514,
+    "frontend-tests.xml": 159,
+    "e2e-tests.xml": 2,
+    "hu03-e2e-tests.xml": 8,
+    "hu04-e2e-tests.xml": 6,
+    "hu05-e2e-tests.xml": 6,
+    "hu06-e2e-tests.xml": 24,
+    "hu07-e2e-tests.xml": 10,
+    "hu08-e2e-tests.xml": 10,
+    "hu09-e2e-tests.xml": 10,
+    "hu10-e2e-tests.xml": 15,
+    "hu11-e2e-tests.xml": 15,
+    "hu12-e2e-tests.xml": 10,
+    "hu13-e2e-tests.xml": 20,
+    "hu14-e2e-tests.xml": 15,
+    "hu15-e2e-tests.xml": 20
+  },
+  "global_complete_stories": 13,
+  "global_partial_stories": [
+    "HU-06",
+    "HU-09"
+  ],
+  "cases_preserved": 15,
+  "files_read_and_hash_verified": 8,
+  "controlled_demo_cases_preserved": 18,
+  "main_cases_after_increment": 16,
+  "private_credentials_unchanged": true,
+  "non_foundry_configuration_unchanged": true,
+  "known_secret_scan_git_candidates_bundle_and_history": "PASS",
+  "git_blobs_scanned": 1260,
+  "actual_case_permissions": {
+    "unauthenticated": 401,
+    "demo.verificador@tp1.invalid": [
+      200,
+      200,
+      409,
+      200,
+      200
+    ],
+    "demo.editor@tp1.invalid": [
+      403,
+      403,
+      403,
+      403,
+      403
+    ],
+    "demo.admin@tp1.invalid": [
+      403,
+      403,
+      403,
+      403,
+      403
+    ],
+    "demo.editor2@tp1.invalid": [
+      403,
+      403,
+      403,
+      403,
+      403
+    ]
+  },
+  "archived_evidence_files": 227,
+  "alembic_revision": "0008_indicator_order",
+  "no_third_inference": true
+}

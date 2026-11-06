@@ -70,6 +70,9 @@ config_file = (
     if is_admin
     else "tests/playwright.auth.config.ts"
 )
+from test_foundry_environment import isolate_foundry
+
+isolate_foundry()
 settings = load_settings()
 if settings.environment != "development":
     raise RuntimeError("Ejecutar exclusivamente en entorno local de desarrollo")

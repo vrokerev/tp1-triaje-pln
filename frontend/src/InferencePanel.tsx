@@ -114,6 +114,6 @@ export default function InferencePanel({ analysisId, onState }: { analysisId: st
     {error && <p role="alert" className="admin-error">{error}</p>}
     {!state && error && <button type="button" onClick={() => void refresh().then(() => setError('')).catch(() => setError('No se pudo consultar el estado técnico. Vuelva a consultar.'))}>Consultar estado técnico</button>}
     {output !== null && <section aria-label="Respuesta técnica no normalizada"><h4>Salida no validada · Respuesta técnica original</h4><pre className="unvalidated-output">{output}</pre></section>}
-    <p className="helper-text">La presentación funcional de prioridad/score y el seguimiento avanzado siguen pendientes. Una respuesta de transporte no acredita exactitud factual. No se repiten llamadas al abrir o recargar el caso.</p>
+    <p className="helper-text">La prioridad y el puntaje se consultan en Resultado cuando existe una normalización válida. El seguimiento avanzado corresponde a una historia posterior. Una respuesta de transporte no acredita exactitud factual. No se repiten llamadas al abrir o recargar el caso.</p>
   </section>
 }

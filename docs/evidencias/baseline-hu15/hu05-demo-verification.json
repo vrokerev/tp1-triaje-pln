@@ -1,0 +1,71 @@
+{
+  "verified_at": "2026-11-05T16:03:22.179003+00:00",
+  "scope": "Servicios de aplicación reales, sin cambios de roles",
+  "http_accounts": [
+    {
+      "role": "VERIFIER",
+      "email": "demo.verificador@tp1.invalid",
+      "postgresql_argon2id_active_demo": true,
+      "login": true,
+      "authorized_access": true,
+      "denied_other_roles": true,
+      "logout_revocation_replay": true
+    },
+    {
+      "role": "SUPERVISOR",
+      "email": "demo.editor@tp1.invalid",
+      "postgresql_argon2id_active_demo": true,
+      "login": true,
+      "authorized_access": true,
+      "denied_other_roles": true,
+      "logout_revocation_replay": true
+    },
+    {
+      "role": "ADMIN",
+      "email": "demo.admin@tp1.invalid",
+      "postgresql_argon2id_active_demo": true,
+      "login": true,
+      "authorized_access": true,
+      "denied_other_roles": true,
+      "logout_revocation_replay": true
+    },
+    {
+      "role": "SUPERVISOR",
+      "email": "demo.editor2@tp1.invalid",
+      "postgresql_argon2id_active_demo": true,
+      "login": true,
+      "authorized_access": true,
+      "denied_other_roles": true,
+      "logout_revocation_replay": true
+    }
+  ],
+  "browser_accounts": [
+    {
+      "role": "VERIFIER",
+      "login": true,
+      "route": true,
+      "logout": true
+    },
+    {
+      "role": "SUPERVISOR",
+      "login": true,
+      "route": true,
+      "logout": true
+    },
+    {
+      "role": "ADMIN",
+      "login": true,
+      "route": true,
+      "logout": true
+    },
+    {
+      "role": "SUPERVISOR",
+      "login": true,
+      "route": true,
+      "logout": true
+    }
+  ],
+  "private_file_ignored_and_untracked": true,
+  "private_acl_verified": true,
+  "original_credentials_unchanged": true
+}

@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="29" failures="0" errors="0">
+  <testsuite name="HU-15 subset of full backend run" tests="29" failures="0" errors="0">
+    <testcase classname="tests.test_score" name="test_http_score_matches_database_all_views_and_survives_readback[HU15_ZERO-0-HIGH]" time="3.545" />
+    <testcase classname="tests.test_score" name="test_http_score_matches_database_all_views_and_survives_readback[HU15_ONE-1-HIGH]" time="3.480" />
+    <testcase classname="tests.test_score" name="test_http_score_matches_database_all_views_and_survives_readback[HU15_75-75-MEDIUM]" time="2.945" />
+    <testcase classname="tests.test_score" name="test_http_score_matches_database_all_views_and_survives_readback[HU15_99-99-LOW]" time="3.534" />
+    <testcase classname="tests.test_score" name="test_http_score_matches_database_all_views_and_survives_readback[HU15_100-100-LOW]" time="3.455" />
+    <testcase classname="tests.test_score" name="test_hu13_rejects_invalid_scores_without_repair_or_numeric_presentation[-1]" time="2.961" />
+    <testcase classname="tests.test_score" name="test_hu13_rejects_invalid_scores_without_repair_or_numeric_presentation[101]" time="3.138" />
+    <testcase classname="tests.test_score" name="test_hu13_rejects_invalid_scores_without_repair_or_numeric_presentation[1.5]" time="3.117" />
+    <testcase classname="tests.test_score" name="test_hu13_rejects_invalid_scores_without_repair_or_numeric_presentation[100.0]" time="3.051" />
+    <testcase classname="tests.test_score" name="test_hu13_rejects_invalid_scores_without_repair_or_numeric_presentation[75]" time="3.000" />
+    <testcase classname="tests.test_score" name="test_hu13_rejects_invalid_scores_without_repair_or_numeric_presentation[True]" time="2.808" />
+    <testcase classname="tests.test_score" name="test_hu13_rejects_invalid_scores_without_repair_or_numeric_presentation[False]" time="2.979" />
+    <testcase classname="tests.test_score" name="test_hu13_rejects_invalid_scores_without_repair_or_numeric_presentation[None]" time="3.027" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[PENDING-None-None-False]" time="1.865" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[REQUESTED-None-None-False]" time="2.025" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[REQUESTED-RUNNING-None-False]" time="1.794" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[REQUESTED-RUNNING-None-True]" time="2.689" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[REQUESTED-RESPONSE_RECEIVED-None-False]" time="2.254" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[FAILED-RESPONSE_RECEIVED-INVALID-False]" time="1.895" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[FAILED-RESPONSE_RECEIVED-ERROR-False]" time="2.129" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[FAILED-FAILED-None-False]" time="1.893" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[REQUESTED-RESPONSE_RECEIVED-VALID-False]" time="2.264" />
+    <testcase classname="tests.test_score" name="test_no_score_for_noneligible_states_even_if_legacy_column_contains_number[VALIDATED-RESPONSE_RECEIVED-VALID-False]" time="2.189" />
+    <testcase classname="tests.test_score" name="test_score_queries_protect_session_roles_ownership_uuid_and_code[None-401]" time="2.863" />
+    <testcase classname="tests.test_score" name="test_score_queries_protect_session_roles_ownership_uuid_and_code[ADMIN-403]" time="3.606" />
+    <testcase classname="tests.test_score" name="test_score_queries_protect_session_roles_ownership_uuid_and_code[SUPERVISOR-403]" time="3.187" />
+    <testcase classname="tests.test_score" name="test_score_queries_protect_session_roles_ownership_uuid_and_code[FOREIGN-404]" time="3.220" />
+    <testcase classname="tests.test_score" name="test_client_cannot_write_or_replace_persisted_score" time="3.058" />
+    <testcase classname="tests.test_score" name="test_external_provider_failure_never_gets_a_default_score" time="2.927" />
+  </testsuite>
+</testsuites>

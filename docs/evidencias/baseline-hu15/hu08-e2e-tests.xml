@@ -1,0 +1,32 @@
+<testsuites id="" name="" tests="10" failures="0" skipped="0" errors="0" time="52.376180999999995">
+<testsuite name="url-content.spec.ts" timestamp="2026-11-05T15:58:17.216Z" hostname="url-360" tests="2" failures="0" skipped="0" time="8.906" errors="0">
+<testcase name="HU-08 E1: HTTPS real controlado, adopción, registro, consulta y persistencia tras recarga" classname="url-content.spec.ts" time="3.158">
+</testcase>
+<testcase name="HU-08 E2/E3: formato inválido, extracción fallida, fallback, red y privacidad por rol" classname="url-content.spec.ts" time="5.748">
+</testcase>
+</testsuite>
+<testsuite name="url-content.spec.ts" timestamp="2026-11-05T15:58:17.216Z" hostname="url-390" tests="2" failures="0" skipped="0" time="8.349" errors="0">
+<testcase name="HU-08 E1: HTTPS real controlado, adopción, registro, consulta y persistencia tras recarga" classname="url-content.spec.ts" time="3.133">
+</testcase>
+<testcase name="HU-08 E2/E3: formato inválido, extracción fallida, fallback, red y privacidad por rol" classname="url-content.spec.ts" time="5.216">
+</testcase>
+</testsuite>
+<testsuite name="url-content.spec.ts" timestamp="2026-11-05T15:58:17.216Z" hostname="url-768" tests="2" failures="0" skipped="0" time="8.138" errors="0">
+<testcase name="HU-08 E1: HTTPS real controlado, adopción, registro, consulta y persistencia tras recarga" classname="url-content.spec.ts" time="2.568">
+</testcase>
+<testcase name="HU-08 E2/E3: formato inválido, extracción fallida, fallback, red y privacidad por rol" classname="url-content.spec.ts" time="5.57">
+</testcase>
+</testsuite>
+<testsuite name="url-content.spec.ts" timestamp="2026-11-05T15:58:17.216Z" hostname="url-1280" tests="2" failures="0" skipped="0" time="8.285" errors="0">
+<testcase name="HU-08 E1: HTTPS real controlado, adopción, registro, consulta y persistencia tras recarga" classname="url-content.spec.ts" time="2.933">
+</testcase>
+<testcase name="HU-08 E2/E3: formato inválido, extracción fallida, fallback, red y privacidad por rol" classname="url-content.spec.ts" time="5.352">
+</testcase>
+</testsuite>
+<testsuite name="url-content.spec.ts" timestamp="2026-11-05T15:58:17.216Z" hostname="url-1440" tests="2" failures="0" skipped="0" time="7.478" errors="0">
+<testcase name="HU-08 E1: HTTPS real controlado, adopción, registro, consulta y persistencia tras recarga" classname="url-content.spec.ts" time="2.781">
+</testcase>
+<testcase name="HU-08 E2/E3: formato inválido, extracción fallida, fallback, red y privacidad por rol" classname="url-content.spec.ts" time="4.697">
+</testcase>
+</testsuite>
+</testsuites>

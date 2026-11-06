@@ -1,0 +1,18 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="14.951643">
+<testsuite name="supervision.spec.ts" timestamp="2026-11-05T15:54:43.452Z" hostname="supervision-desktop" tests="3" failures="0" skipped="0" time="5.511" errors="0">
+<testcase name="HU-05 E1/E3: asignación y reasignación persistidas desde interfaz" classname="supervision.spec.ts" time="2.484">
+</testcase>
+<testcase name="HU-05 E2: rol incompatible rechazado y relación conservada" classname="supervision.spec.ts" time="0.956">
+</testcase>
+<testcase name="HU-05 CA05: jerarquía denegada para anónimo, verificador y supervisor" classname="supervision.spec.ts" time="2.071">
+</testcase>
+</testsuite>
+<testsuite name="supervision.spec.ts" timestamp="2026-11-05T15:54:43.452Z" hostname="supervision-mobile" tests="3" failures="0" skipped="0" time="5.682" errors="0">
+<testcase name="HU-05 E1/E3: asignación y reasignación persistidas desde interfaz" classname="supervision.spec.ts" time="2.379">
+</testcase>
+<testcase name="HU-05 E2: rol incompatible rechazado y relación conservada" classname="supervision.spec.ts" time="1.014">
+</testcase>
+<testcase name="HU-05 CA05: jerarquía denegada para anónimo, verificador y supervisor" classname="supervision.spec.ts" time="2.289">
+</testcase>
+</testsuite>
+</testsuites>

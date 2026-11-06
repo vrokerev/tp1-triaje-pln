@@ -1,0 +1,57 @@
+<testsuites id="" name="" tests="10" failures="1" skipped="0" errors="0" time="45.839305">
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:33:23.756Z" hostname="inference-360" tests="2" failures="0" skipped="0" time="6.52" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="3.428">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="3.092">
+</testcase>
+</testsuite>
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:33:23.756Z" hostname="inference-390" tests="2" failures="1" skipped="0" time="6.618" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="3.41">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="3.208">
+<failure message="inference.spec.ts:69:5 HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" type="FAILURE">
+<![CDATA[  [inference-390] › inference.spec.ts:69:5 › HU-12 E3: error externo, caso conservado, estado recargable y privacidad real
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+      84 |   expect(unchanged.analysis_created_at).toBe(record.analysis_created_at)
+      85 |   await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+    > 86 |   expect((await context.request.get(api + '/analyses/' + record.analysis_id + '/status')).status()).toBe(401)
+         |                                                                                                     ^
+      87 |   await login(page, 'ADMIN')
+      88 |   expect((await context.request.post(api + '/analyses/' + record.analysis_id + '/run', { headers: { Origin: base }, data: {} })).status()).toBe(403)
+      89 |   await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+        at C:\Users\PC\Desktop\TESIS APLICACION\tests\e2e\inference.spec.ts:86:101
+
+    Error Context: ..\..\..\..\test-results\inference-HU-12-E3-error-e-29302-ecargable-y-privacidad-real-inference-390\error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\..\test-results\inference-HU-12-E3-error-e-29302-ecargable-y-privacidad-real-inference-390\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:33:23.756Z" hostname="inference-768" tests="2" failures="0" skipped="0" time="7.043" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="3.57">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="3.473">
+</testcase>
+</testsuite>
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:33:23.756Z" hostname="inference-1280" tests="2" failures="0" skipped="0" time="7.466" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="4.005">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="3.461">
+</testcase>
+</testsuite>
+<testsuite name="inference.spec.ts" timestamp="2026-11-05T15:33:23.756Z" hostname="inference-1440" tests="2" failures="0" skipped="0" time="9.63" errors="0">
+<testcase name="HU-12 E1/E2: HTTP externo controlado, persistencia, doble clic, recarga y salida sin validar" classname="inference.spec.ts" time="4.865">
+</testcase>
+<testcase name="HU-12 E3: error externo, caso conservado, estado recargable y privacidad real" classname="inference.spec.ts" time="4.765">
+</testcase>
+</testsuite>
+</testsuites>

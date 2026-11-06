@@ -53,10 +53,22 @@ class FoundryAdapter:
             and s.foundry_max_output_tokens <= s.foundry_deployment_max_output_tokens
         )
 
+    def budget_error(self):
+        if self.mode != "MICROSOFT_FOUNDRY" or self.transport is not None:
+            return None
+        from app.inference.real_budget import budget_error
+
+        return budget_error(self.settings)
+
     async def infer(self, messages):
         if not self.ready:
             raise ProviderFailure("NOT_CONFIGURED")
         s = self.settings
+        attempt_id = None
+        if self.mode == "MICROSOFT_FOUNDRY" and self.transport is None:
+            from app.inference.real_budget import reserve
+
+            attempt_id = reserve(s)
         secret = s.foundry_api_key.get_secret_value()
         body = {
             "model": s.foundry_deployment,
@@ -145,6 +157,9 @@ class FoundryAdapter:
                     if isinstance(usage, dict) and type(usage.get(key)) is int and usage[key] >= 0
                 },
             }
+            if attempt_id:
+                metadata["budget_attempt_id"] = attempt_id
+                metadata["http_status"] = 200
             # Only whitelist metadata is stored. Provider error bodies/headers are never forwarded.
             metadata = json.loads(json.dumps(metadata).replace(secret, "[REDACTED]"))
             return Reply(

@@ -1,0 +1,41 @@
+{
+  "verified_at": "2026-11-04T03:22:32.536556+00:00",
+  "tests": {
+    "backend-tests.xml": {
+      "passed": 60,
+      "failures": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 12,
+      "failures": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failures": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failures": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 88,
+  "tracked_and_unignored_files_scanned": 119,
+  "local_demo_passwords_and_env_secrets_absent": true,
+  "private_credentials_excluded": true,
+  "migrations": "0002_auth_sessions; no new upgrade operations detected",
+  "scope": [
+    "HU-01",
+    "HU-02",
+    "HU-03",
+    "HU-04"
+  ]
+}

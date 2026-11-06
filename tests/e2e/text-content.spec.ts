@@ -5,6 +5,12 @@ const base = process.env.AUTH_E2E_BASE_URL!
 const api = 'http://127.0.0.1:18081/api/v1'
 const credentials = JSON.parse(process.env.AUTH_E2E_CREDENTIALS || '{}')
 const sample = '  EJEMPLO TÉCNICO HU-07 — no es una noticia ni un resultado de IA.\nPerú: ¿qué ocurrió? 📰 áéíóú, Ñ.\n<script>window.hu07Executed = true</script> & <b>texto literal</b>  '
+async function logout(page: Page) {
+  const revoked = page.waitForResponse(r => r.url().endsWith('/auth/logout') && r.request().method() === 'POST')
+  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  expect((await revoked).status()).toBe(204)
+  await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeVisible()
+}
 async function login(page: Page, role: string) {
   await page.goto(base + '/ingresar')
   await page.getByLabel('Correo electrónico').fill(credentials[role].email)
@@ -71,7 +77,7 @@ test('HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y 
   await page.reload()
   await expect(page.getByTestId('registered-text')).toBeVisible()
   await capture(page, 'pendiente')
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  await logout(page)
   await page.goto(base + '/contenidos/' + record.content_id)
   await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeVisible()
   expect((await context.request.get(api + '/contents/' + record.content_id)).status()).toBe(401)
@@ -83,13 +89,13 @@ test('HU-07: propiedad privada, URL directa y permisos reales de los tres perfil
   const created = await context.request.post(api + '/contents/text', { headers: { Origin: base }, data: { raw_text: 'Fixture privada HU-07 en esquema aislado.', idempotency_key: crypto.randomUUID() } })
   expect(created.status()).toBe(201)
   const record = await created.json()
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  await logout(page)
   await login(page, 'VERIFIER2')
   expect((await context.request.get(api + '/contents/' + record.content_id)).status()).toBe(404)
   await page.goto(base + '/contenidos/' + record.content_id)
   await expect(page.getByRole('alert')).toHaveText(/Contenido no disponible/)
   await expect(page.getByTestId('registered-text')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  await logout(page)
   for (const role of ['SUPERVISOR', 'ADMIN']) {
     await login(page, role)
     expect((await context.request.get(api + '/contents/' + record.content_id)).status()).toBe(403)
@@ -97,6 +103,6 @@ test('HU-07: propiedad privada, URL directa y permisos reales de los tres perfil
     await page.goto(base + '/nuevo-analisis')
     await expect(page.getByRole('heading', { name: 'Acceso no autorizado' })).toBeVisible()
     await expect(page.getByLabel('Contenido textual')).toHaveCount(0)
-    await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+    await logout(page)
   }
 })

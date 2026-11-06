@@ -1,0 +1,20 @@
+{
+  "resource": "foundry-tp1-meneses",
+  "project": "tp1-desinformacion",
+  "endpoint": "https://foundry-tp1-meneses.services.ai.azure.com/openai/v1",
+  "deployment": "Phi-4-mini-instruct",
+  "owner_authorized": true,
+  "quota_available_confirmed_by_owner": true,
+  "deployment_tpm_rpm": "Not disclosed; not invented",
+  "advertised_model_context": "128k",
+  "advertised_model_max_output": 4096,
+  "local_input_admission_budget": 8192,
+  "local_max_output": 768,
+  "local_timeout_seconds": 45,
+  "task_total_limit": 2,
+  "public_retail_usd_per_million": {
+    "input": 0.075,
+    "output": 0.3
+  },
+  "billing_note": "Public retail estimate, not subscription invoice; actual tokens recorded if returned"
+}

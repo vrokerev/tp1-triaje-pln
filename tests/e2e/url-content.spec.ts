@@ -5,6 +5,12 @@ const base = process.env.AUTH_E2E_BASE_URL!
 const api = 'http://127.0.0.1:18081/api/v1'
 const credentials = JSON.parse(process.env.AUTH_E2E_CREDENTIALS || '{}')
 const url = 'https://article-hu08.example.org/article?tema=Perú#fuente'
+async function logout(page: Page) {
+  const revoked = page.waitForResponse(r => r.url().endsWith('/auth/logout') && r.request().method() === 'POST')
+  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  expect((await revoked).status()).toBe(204)
+  await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeVisible()
+}
 async function login(page: Page, role: string) {
   await page.goto(base + '/ingresar')
   await page.getByLabel('Correo electrónico').fill(credentials[role].email)
@@ -82,14 +88,14 @@ test('HU-08 E2/E3: formato inválido, extracción fallida, fallback, red y priva
   await page.reload()
   await expect(page.getByTestId('registered-text')).toContainText('TEXTO MANUAL CONTROLADO HU-08')
   await expect(page.getByText('Proporcionado manualmente', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  await logout(page)
   await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeVisible()
   expect((await context.request.get(api + '/contents/' + record.content_id)).status()).toBe(401)
   await page.goto(base + '/nuevo-analisis')
   await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeVisible()
   await login(page, 'VERIFIER2')
   expect((await context.request.get(api + '/contents/' + record.content_id)).status()).toBe(404)
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+  await logout(page)
   await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeVisible()
   for (const role of ['SUPERVISOR', 'ADMIN']) {
     await login(page, role)
@@ -97,7 +103,7 @@ test('HU-08 E2/E3: formato inválido, extracción fallida, fallback, red y priva
     expect((await context.request.post(api + '/contents/url', { headers: { Origin: base }, data: { source_url: url, raw_text: 'No autorizado', text_origin: 'MANUAL', idempotency_key: crypto.randomUUID() } })).status()).toBe(403)
     await page.goto(base + '/nuevo-analisis')
     await expect(page.getByRole('heading', { name: 'Acceso no autorizado' })).toBeVisible()
-    await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click()
+    await logout(page)
   await expect(page.getByRole('button', { name: 'Ingresar', exact: true })).toBeVisible()
   }
 })

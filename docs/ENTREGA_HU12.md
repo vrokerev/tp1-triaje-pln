@@ -1,3 +1,11 @@
+# Estado vigente: HU-12 COMPLETADA
+
+Dos llamadas autenticas HTTP 200 verificadas. El caso integral fue INVALID para HU-13; no produjo prioridad ni score validado. Consultar [cierre real, matriz y evidencia](CIERRE_HU12_FOUNDRY_REAL.md). Regresion vigente: 844 pruebas aprobadas.
+
+## Entrega historica anterior a la prueba autentica
+
+El texto siguiente conserva las condiciones y resultados de la entrega original; sus pendientes cloud fueron resueltos en el cierre enlazado arriba.
+
 # Entrega HU-12 · Integración de PLN mediante backend
 
 **HU-12 PARCIAL — Integración cloud pendiente de verificación.** El adaptador de producción, la solicitud explícita desde la aplicación, la persistencia técnica y las pruebas controladas están implementados. No se ejecutó Microsoft Foundry auténtico: faltan endpoint, deployment, clave, límites efectivos y autorización explícita de consumo. No se creó infraestructura cloud ni se realizaron llamadas de pago. No se implementó HU-13. HU-06 y HU-09 conservan estado PARCIAL.

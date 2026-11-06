@@ -2,7 +2,7 @@
 
 **HU-15 COMPLETADA:** puntaje normalizado de 0 a 100 desde PostgreSQL, presentado como «N de 100» junto a la prioridad HU-14. Resultado, detalle y consulta individual comparten el mismo dato. Cero válido se distingue de ausencia; pendientes e inválidos no reciben puntuaciones por defecto. El puntaje orienta revisión humana, no es probabilidad/porcentaje de falsedad ni certeza factual. No se implementa HU-16.
 
-Principal: http://127.0.0.1:5173/ingresar. Demo controlada: http://127.0.0.1:5176/ingresar, con cuentas y 18 casos anteriores conservados. HU-15 consulta los cinco casos preparados sin registrar ni volver a procesarlos. [ENTREGA_HU15.md](docs/ENTREGA_HU15.md) contiene criterios, contratos, pruebas y guion. [ESTADO_GLOBAL_HU01_HU15.md](docs/ESTADO_GLOBAL_HU01_HU15.md) distingue completas/parciales y pendientes reales. **HU-06, HU-09 y HU-12 siguen PARCIALES**; no se invocó Foundry auténtico ni se realizaron llamadas facturables. Contraseñas exclusivamente en `docs/local/ACCESOS_DEMO_LOCAL.txt`, excluido de Git.
+Principal: http://127.0.0.1:5173/ingresar. Demo controlada: http://127.0.0.1:5176/ingresar, con cuentas y 18 casos anteriores conservados. HU-15 consulta los cinco casos preparados sin registrar ni volver a procesarlos. [ENTREGA_HU15.md](docs/ENTREGA_HU15.md) contiene criterios, contratos, pruebas y guion. [ESTADO_GLOBAL_HU01_HU15.md](docs/ESTADO_GLOBAL_HU01_HU15.md) distingue completas/parciales y pendientes reales. **HU-06 y HU-09 siguen PARCIALES; HU-12 COMPLETADA** con dos respuestas autenticas HTTP 200. El caso real AN-000000000016 fue INVALID para HU-13, sin prioridad/score validado. Las dos llamadas autorizadas ya se consumieron; no restablecer el presupuesto ni repetir inferencias. [Cierre real HU-12](docs/CIERRE_HU12_FOUNDRY_REAL.md). Estado vigente: 13 completas, dos parciales; 844 pruebas aprobadas (514 backend, 159 frontend, 171 Chromium). Contraseñas exclusivamente en `docs/local/ACCESOS_DEMO_LOCAL.txt`, excluido de Git.
 
 ## Requisitos en Windows
 
@@ -343,7 +343,7 @@ Las respuestas existentes de registro y detalle añaden `analysis_code` y `analy
 El preparador HU-11 crea o recupera cuatro casos ficticios mediante la API con claves de idempotencia fijas por cuenta; no cambia credenciales. Las verificaciones de conservación requieren las firmas privadas `.local` capturadas antes de la migración en este equipo: no se distribuyen ni sirven como línea base reconstruida en otro equipo. Para una instalación limpia, las pruebas automatizadas de migración crean su propio esquema histórico aislado. Consulte [el guion, matriz y comandos de regresión completos](docs/ENTREGA_HU11.md).
 
 
-## HU-12: entrega histórica de transporte PLN
+## Entrega historica HU-12: entrega histórica de transporte PLN
 
 Migración aditiva `0006_inference_transport`, sin cambios en UUID/código/fechas/contenido existentes. `POST /api/v1/analyses/{id}/run` admite solo `{}`, sesión VERIFIER, Origin y caso propio. `/status` y `/technical-result` son consultas privadas. En HU-12 una respuesta técnica quedaba `REQUESTED / RESPONSE_RECEIVED`; HU-13 añade ahora su normalización automática y los estados VALID/INVALID/ERROR. Los fallos se conservan; no hay reenvío automático ni reintento avanzado HU-18.
 
@@ -363,7 +363,7 @@ La demo utiliza 5176/18084 y un esquema propio; mismas claves locales en usuario
 La batería actual es **586 pruebas aprobadas**, con la integración auténtica Foundry registrada aparte como **NO EJECUTADA**. Ejecutar `verify-hu12-delivery.py` después de la regresión completa documentada. Los verificadores HU-07..11 corresponden a sus entregas históricas y conteos anteriores; para la entrega vigente usar HU-12. Las comparaciones de conservación HU-12 requieren las firmas previas privadas de este equipo. En esa entrega histórica HU-13 seguía pendiente; el estado vigente se documenta en la sección HU-13.
 
 
-## HU-13: normalización y demo vigente
+## Entrega historica HU-13: normalización y demo vigente
 
 Revisiones aditivas `0007_normalized_result` y `0008_indicator_order`. La respuesta técnica original se conserva separada de los campos estructurados e indicadores relacionados. Normalización automática tras una nueva respuesta completa de HU-12; `POST /api/v1/analyses/{id}/normalize` valida una respuesta ya guardada sin otra inferencia. `GET .../normalized-result` solo devuelve un resultado VALID confirmado. Doble clic/concurrencia son idempotentes; la salida válida es inmutable.
 
@@ -416,3 +416,17 @@ Con la demo ya preparada de HU-14 activa, consultar sin consumir nuevas solicitu
 ```
 
 El primer comando solo usa GET y login/logout en los cinco casos existentes: Alta/83, Media/50, Baja/0, pendiente e inválido. Sus códigos/URLs están en `docs/evidencias/hu15-demo-verification.json`. Los extremos, score 75 y combinaciones HIGH/0/LOW/100 se crean únicamente como fixtures de pruebas aisladas. No editar casos válidos ni contadores de consumo. `verify-hu15-delivery.py` consolida la batería actual; los verificadores HU-13/HU-14 mantienen sus conteos históricos.
+
+
+## Verificación vigente después de Foundry real
+
+Los conteos y verificadores por entrega anteriores son históricos. El cierre vigente está en [CIERRE_HU12_FOUNDRY_REAL.md](docs/CIERRE_HU12_FOUNDRY_REAL.md). La regresión aísla Foundry real antes de cargar configuración y emplea proveedor HTTP controlado; pytest, Chromium y build no consumen Azure. El presupuesto persistente local está agotado y no se reinicia por reinicio o cambio de fecha. No borrar `.local/foundry-real-budget.json`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify-foundry-preservation.py
+.\.venv\Scripts\python.exe scripts/verify-foundry-historical.py
+.\.venv\Scripts\python.exe scripts/verify-foundry-demo.py
+.\.venv\Scripts\python.exe scripts/verify-foundry-delivery.py
+```
+
+Son verificadores de solo lectura de resultados, con login/logout y firmas privadas previas de esta instalación. Mantienen 15 casos originales, ocho objetos, cuatro cuentas y 18 casos demo; la principal contiene ahora 16 casos. Las 227 evidencias raíz originales de HU-15 están archivadas en `docs/evidencias/baseline-hu15`. No regenerar cuentas ni cambiar Azure Blob. El prompt v1 sigue intacto; una propuesta v2 se documenta sin aplicarla ni invocarla. No se avanza a HU-16.

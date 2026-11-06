@@ -1,0 +1,60 @@
+<testsuites id="" name="" tests="10" failures="1" skipped="0" errors="0" time="89.34318199999998">
+<testsuite name="text-content.spec.ts" timestamp="2026-11-06T02:00:53.282Z" hostname="text-360" tests="2" failures="0" skipped="0" time="5.359" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.278">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="3.081">
+</testcase>
+</testsuite>
+<testsuite name="text-content.spec.ts" timestamp="2026-11-06T02:00:53.282Z" hostname="text-390" tests="2" failures="0" skipped="0" time="5.7" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.729">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="2.971">
+</testcase>
+</testsuite>
+<testsuite name="text-content.spec.ts" timestamp="2026-11-06T02:00:53.282Z" hostname="text-768" tests="2" failures="1" skipped="0" time="62.311" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.281">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="60.03">
+<failure message="text-content.spec.ts:81:5 HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" type="FAILURE">
+<![CDATA[  [text-768] › text-content.spec.ts:81:5 › HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Correo electrónico')
+
+
+       8 | async function login(page: Page, role: string) {
+       9 |   await page.goto(base + '/ingresar')
+    > 10 |   await page.getByLabel('Correo electrónico').fill(credentials[role].email)
+         |                                               ^
+      11 |   await page.getByLabel('Contraseña').fill(credentials[role].password)
+      12 |   await page.getByRole('button', { name: 'Ingresar', exact: true }).click()
+      13 |   await expect(page.getByText('Sesión iniciada correctamente.')).toBeVisible()
+        at login (C:\Users\PC\Desktop\TESIS APLICACION\tests\e2e\text-content.spec.ts:10:47)
+        at C:\Users\PC\Desktop\TESIS APLICACION\tests\e2e\text-content.spec.ts:94:5
+
+    Error Context: ..\..\..\..\test-results\text-content-HU-07-propied-688a3-reales-de-los-tres-perfiles-text-768\error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\..\test-results\text-content-HU-07-propied-688a3-reales-de-los-tres-perfiles-text-768\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="text-content.spec.ts" timestamp="2026-11-06T02:00:53.282Z" hostname="text-1280" tests="2" failures="0" skipped="0" time="5.57" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.694">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="2.876">
+</testcase>
+</testsuite>
+<testsuite name="text-content.spec.ts" timestamp="2026-11-06T02:00:53.282Z" hostname="text-1440" tests="2" failures="0" skipped="0" time="5.103" errors="0">
+<testcase name="HU-07 E1/E2/E3: registro, fallo de red, reintento, doble clic, consulta y procesamiento pendiente" classname="text-content.spec.ts" time="2.169">
+</testcase>
+<testcase name="HU-07: propiedad privada, URL directa y permisos reales de los tres perfiles" classname="text-content.spec.ts" time="2.934">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,108 @@
+{
+  "verified_at": "2026-11-04T19:19:37.621852+00:00",
+  "story_status": "COMPLETE",
+  "alembic_revision": "0005_analysis_identity",
+  "criteria": {
+    "CA01": "fulfilled",
+    "CA02": "fulfilled",
+    "CA03": "fulfilled",
+    "CA04": "fulfilled"
+  },
+  "hu09_status": "PARTIAL: CA02 Azure cloud remains unverified",
+  "hu06_status": "PARTIAL",
+  "reports": {
+    "backend-tests.xml": {
+      "passed": 321,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 91,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu06-e2e-tests.xml": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu07-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu08-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu09-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu10-e2e-tests.xml": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu11-e2e-tests.xml": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 518,
+  "screenshots_sha256": {
+    "hu11-confirmacion-archivo-1280.png": "3d3fee20c4df7a23c2a4d7a21b0f073f9ef3fca5ecdf6b72d5a48d578895e7c1",
+    "hu11-confirmacion-archivo-390.png": "7a6f193df2d2c1ade2810de8a0fa888cf363dd3952231adb3dcdb5c523f9d154",
+    "hu11-confirmacion-enlace-1280.png": "cdfbd0e87434337340b8dfef186b01da3f431198c10b6ae086ba458aadde838b",
+    "hu11-confirmacion-enlace-390.png": "fb0133835434e3ee06ec6e188593c57d906ca82978c18343f7efe4efc947594e",
+    "hu11-confirmacion-texto-1280.png": "0fd224814ff2532f599767e4f6ccde2d02b5cd341c5315c13d03c8330473605e",
+    "hu11-confirmacion-texto-390.png": "29c46c85a2bc67459fee59857faf14810602591f0276f2f14fc47ecfd4314d19",
+    "hu11-consulta-bandeja-1280.png": "9d7baf737a7ae0d0db769169a7b6cdaae3f3136ede75bdd06a7bc967eaad6812",
+    "hu11-consulta-bandeja-390.png": "cb9352994670e54ba3012ea07695fac55e52777d167b70587e9f2a2c8314828c",
+    "hu11-detalle-archivo-1280.png": "9df3f4bf2aa3e3fa8a4dc55f1f60d6e00a4ec496b238bbe67852bdfa84a9f70a",
+    "hu11-detalle-archivo-390.png": "293b85a857c7fcaaebd1ba8e7e190c22db15839ca612923ed54fe5fb4e3f8ff7",
+    "hu11-detalle-texto-1280.png": "daaa528614731efc045f5c331bc601e35ea68d0ed5b71ac7fad0d0febfceadcc",
+    "hu11-detalle-texto-390.png": "cefec8c0760969ab16caad98707d2568d949f5cf9b524055e697d85ac133d4bf"
+  },
+  "reused_hu09_fixture_sha256": {
+    "prueba-escaneado.pdf": "616051f3b7ed2fe102bea006a9badf6538a9fb32195f83a6322c7da5f288b71e",
+    "prueba-imagen-sin-texto.png": "cab5886cc65dd49e4b856a032dfa5ee57d589d537e383a711e7059165d8d38e5",
+    "prueba-incompatible.txt": "ba4363e603b3af94bbd697870e2b47d321b06d7dc4ec681ef64564866a30a009",
+    "prueba-parrafos-tabla.docx": "1d4c66f003a2c72289daa5908eb402da534382ad849bcbbc48115dba75e69cd1",
+    "prueba-sin-texto.pdf": "8e093b103c2494f3dd104245b7a89735b8eca8844f42a298243f7114cc343b0d",
+    "prueba-texto.jpg": "011e4b6ca9dcf7f9c54a806a8f0d6f2e12b41ef518458c02a868d810559ac1d1",
+    "prueba-texto.pdf": "9d68347f8547e223eb76d2117de76e8d98cd9000eb6a588177eb0f750c9995f0",
+    "prueba-texto.png": "68fa2a4f9a59b7f5c1dc89164d27aca907b0b92ae22f4e1efa11e5c87b9fb5ba",
+    "README.md": "5eba1dc5f92960946d331ca5644df1c3df4b918dfbc089cc97ae6fd58d241336"
+  },
+  "reused_hu09_material_unchanged": true,
+  "secret_scan": "all Git candidates scanned against known private account and .env secrets; none detected",
+  "external_test_policy": "actual Azurite, isolated PostgreSQL, controlled real HTTP/TLS, parsers/OCR and Chromium; HU-11 rollback test uses actual isolated SQL constraint failure; React HTTP doubles labelled unit-only",
+  "no_cloud_claim": true,
+  "historical_cases_preserved": 11,
+  "historical_blobs_read_and_hash_verified": 7,
+  "formal_code_format": "AN- followed by 12 digits; database sequence with UNIQUE"
+}

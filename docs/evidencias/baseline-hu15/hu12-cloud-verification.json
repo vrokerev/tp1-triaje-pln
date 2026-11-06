@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-11-04T19:52:55.690287+00:00",
+  "service": "Microsoft Foundry",
+  "selected_model": "Phi-4-mini-instruct",
+  "status": "NOT_EXECUTED",
+  "real_cloud_call": false,
+  "reason": "Requires genuine configured endpoint/deployment/key, verified limits and explicit consumption authorization.",
+  "configuration_ready": false,
+  "missing_configuration": [
+    "FOUNDRY_ENDPOINT",
+    "FOUNDRY_API_KEY",
+    "FOUNDRY_DEPLOYMENT",
+    "FOUNDRY_CONTEXT_TOKENS",
+    "FOUNDRY_DEPLOYMENT_MAX_OUTPUT_TOKENS",
+    "FOUNDRY_CONSUMPTION_APPROVED"
+  ]
+}

@@ -37,3 +37,10 @@ def pg_engine():
             # El nombre proviene exclusivamente del UUID generado por esta fixture.
             connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
         admin.dispose()
+
+
+def pytest_configure(config):
+    # Before collection: real .env keys must never become test client/provider settings.
+    from scripts.test_foundry_environment import isolate_foundry
+
+    isolate_foundry()

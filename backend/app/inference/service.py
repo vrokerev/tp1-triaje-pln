@@ -15,6 +15,8 @@ from app.inference.score import score_presentation
 from app.models import Analysis, Content
 
 MESSAGES = {
+    "REAL_CALL_LIMIT": "Se agotó el máximo autorizado de invocaciones reales. Se requiere una nueva autorización; no se envió otra solicitud.",
+    "REAL_BUDGET_UNAVAILABLE": "No se pudo comprobar el límite persistente de consumo. No se envió la solicitud.",
     "NOT_CONFIGURED": "La integración requiere endpoint, deployment, credencial, límites y autorización de consumo válidos.",
     "PROVIDER_AUTH": "El servicio de PLN rechazó la autenticación del backend. Contacte al responsable de configuración.",
     "PROVIDER_RATE_LIMIT": "El proveedor limitó las solicitudes. El caso se conserva; no se reenvía automáticamente.",
@@ -51,6 +53,8 @@ def snapshot(case, provider):
     code = case.last_error_code
     if status == "RUNNING" and case.execution_deadline < datetime.now(UTC):
         status, code = "INTERRUPTED", "INTERRUPTED"
+    if status == "NOT_STARTED" and provider.budget_error():
+        code = provider.budget_error()
     if status == "NOT_STARTED" and not provider.ready:
         code = "NOT_CONFIGURED"
     return dict(
@@ -66,6 +70,7 @@ def snapshot(case, provider):
         provider_mode=provider.mode,
         can_run=status == "NOT_STARTED"
         and provider.ready
+        and provider.budget_error() is None
         and case.attempt_count == 0
         and case.request_status == "PENDING",
         model_name=case.model_name,
@@ -110,6 +115,9 @@ def claim(engine, provider, analysis_id, user_id):
             return None
         if case.request_status != "PENDING":
             raise HTTPException(409, "El caso no está pendiente de una primera solicitud de PLN.")
+        budget_code = provider.budget_error()
+        if budget_code:
+            raise HTTPException(429, MESSAGES[budget_code])
         if not provider.ready:
             raise HTTPException(503, MESSAGES["NOT_CONFIGURED"])
         messages, input_hash = prompt.prepare(content, s)

@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-11-05T15:37:46.993413+00:00",
+  "commit": "31f76ec",
+  "passed": 762,
+  "reports": {
+    "frontend-tests.xml": 132,
+    "e2e-tests.xml": 2,
+    "hu03-e2e-tests.xml": 8,
+    "hu04-e2e-tests.xml": 6,
+    "hu05-e2e-tests.xml": 6,
+    "hu06-e2e-tests.xml": 24,
+    "hu07-e2e-tests.xml": 10,
+    "hu08-e2e-tests.xml": 10,
+    "hu09-e2e-tests.xml": 10,
+    "hu10-e2e-tests.xml": 15,
+    "hu11-e2e-tests.xml": 15,
+    "hu12-e2e-tests.xml": 10,
+    "hu13-e2e-tests.xml": 20,
+    "hu14-e2e-tests.xml": 15,
+    "backend-tests.xml": 479
+  },
+  "baseline_test_repair": "HU12 logout now waits for POST 204 and login screen before checking 401; original failing XML retained"
+}

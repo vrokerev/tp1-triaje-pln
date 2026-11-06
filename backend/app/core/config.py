@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     foundry_deployment: str | None = Field(default=None, min_length=1, max_length=120)
     foundry_model: Literal["Phi-4-mini-instruct"] = "Phi-4-mini-instruct"
     foundry_consumption_approved: bool = False
+    foundry_real_call_limit: int | None = Field(default=None, ge=1, le=2)
     foundry_context_tokens: int | None = Field(default=None, ge=8192, le=131072)
     foundry_deployment_max_output_tokens: int | None = Field(default=None, ge=1, le=131072)
     foundry_max_output_tokens: int = Field(default=512, ge=128, le=4096)
@@ -41,6 +42,7 @@ class Settings(BaseSettings):
         "foundry_endpoint",
         "foundry_api_key",
         "foundry_deployment",
+        "foundry_real_call_limit",
         "foundry_context_tokens",
         "foundry_deployment_max_output_tokens",
         mode="before",
