@@ -40,7 +40,7 @@ export default function AnalysisLookup() {
       setError(failure instanceof ApiError && failure.status === 404 ? 'Análisis no disponible.' : failure instanceof ApiError && failure.status === 401 ? 'La sesión venció. Vuelva a ingresar para consultar.' : failure instanceof ApiError && failure.status === 403 ? 'Esta consulta requiere el rol Verificador.' : 'No se pudo consultar el análisis. Conserve el código e intente nuevamente.')
     } finally { active.current = false; setBusy(false) }
   }
-  return <section className="surface" aria-labelledby="lookup-title"><h2 id="lookup-title">Consultar análisis por código</h2><p>Recupera la identificación y fecha de un caso propio. El listado general de Bandeja sigue pendiente.</p>
+  return <section className="surface" aria-labelledby="lookup-title"><h2 id="lookup-title">Consultar análisis por código</h2><p>Recupera la identificación y fecha de un caso propio.</p>
     <form onSubmit={event => void submit(event)} noValidate className="text-registration-form" aria-busy={busy}>
       <label htmlFor="analysis-code-query">Código del análisis</label>
       <input id="analysis-code-query" value={code} onChange={event => { setCode(event.target.value); setRecord(null); setError('') }} required maxLength={15} disabled={busy} aria-describedby="lookup-help" />

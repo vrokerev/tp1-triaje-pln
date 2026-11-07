@@ -1,0 +1,120 @@
+{
+  "verified_at": "2026-11-04T14:43:11.921933+00:00",
+  "hu06_status": "PARTIAL",
+  "reason": "E3 requires records/actions from a real Bandeja or Historial; future essential actions remain unimplemented by scope",
+  "tests": {
+    "backend-tests.xml": {
+      "passed": 81,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu06-e2e-tests.xml": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 156,
+  "screenshots": [
+    {
+      "path": "docs/evidencias/hu06-inicio-390.png",
+      "sha256": "d77b7460c9c7efee61e69d58f1c692b905bdaac7209bab92bc3a114995f2ade8"
+    },
+    {
+      "path": "docs/evidencias/hu06-inicio-1280.png",
+      "sha256": "8ef59c8b341be2e26a21edb84d66b1459124d9df0b62669d24baec2b2f46ce20"
+    },
+    {
+      "path": "docs/evidencias/hu06-bandeja-390.png",
+      "sha256": "be260a44f4c2feabc1a1b7940e05f821754d20b5a4ef3194468e8ed9b1b064ab"
+    },
+    {
+      "path": "docs/evidencias/hu06-bandeja-1280.png",
+      "sha256": "715fd3916472734854b4a45a37d515ffc8a8150c25634af67c95dd0a8f064d6f"
+    },
+    {
+      "path": "docs/evidencias/hu06-nuevo-analisis-390.png",
+      "sha256": "584ea71f037374ae15231ed7d6efb863e0d2c28acbb6b850ce7d2effceb8013c"
+    },
+    {
+      "path": "docs/evidencias/hu06-nuevo-analisis-1280.png",
+      "sha256": "308bd42fed82092e1056116f8a2ced5009f750b4307532741d3aa7b4ac246fcf"
+    },
+    {
+      "path": "docs/evidencias/hu06-procesamiento-390.png",
+      "sha256": "3346ad951c78ccfc30b834820885c257311b4f3f80deced513051bc84b9eea24"
+    },
+    {
+      "path": "docs/evidencias/hu06-procesamiento-1280.png",
+      "sha256": "2b43d5fa4eee59bd8ed1cae1fc0bc68025c66455d3fdef2ad78074a7b783dddc"
+    },
+    {
+      "path": "docs/evidencias/hu06-resultado-390.png",
+      "sha256": "14d32d829dda9c8e5c0d746e7d3ded21c19ee624c97b42ff94051df6a5b9aa27"
+    },
+    {
+      "path": "docs/evidencias/hu06-resultado-1280.png",
+      "sha256": "ec0987ee46609994a460cc882364424af0ce4fb6f1e4ebf0f1ee550a0605cbb9"
+    },
+    {
+      "path": "docs/evidencias/hu06-historial-390.png",
+      "sha256": "3f79728ef28e94379c53f06f79b2cbe63d68e8c9d64246472917e6c571fa320f"
+    },
+    {
+      "path": "docs/evidencias/hu06-historial-1280.png",
+      "sha256": "9823bf4a1aca40e0c82f4aed2bb2a471761cd7340109fa62147000288501dad4"
+    },
+    {
+      "path": "docs/evidencias/hu06-supervision-390.png",
+      "sha256": "b2c2a17920d7e9d93ce2c4868aa8f2bc37b88fb10a76a104f8fc8987561a66df"
+    },
+    {
+      "path": "docs/evidencias/hu06-supervision-1280.png",
+      "sha256": "b47faee8fbd1913f28db93eb009fb5d0e73ae9ec3f79da6f65799fa2af6c1a79"
+    },
+    {
+      "path": "docs/evidencias/hu06-administracion-390.png",
+      "sha256": "7348cffc034122b822f9e386e330424d89b76936cd8755a5054acc8e8e1ae777"
+    },
+    {
+      "path": "docs/evidencias/hu06-administracion-1280.png",
+      "sha256": "50fe2b14fc77d8c6bc4faab708d38572f770180b81b285c65cf1cd5e4ca46a23"
+    }
+  ],
+  "viewports": [
+    360,
+    390,
+    768,
+    1280,
+    1440
+  ],
+  "zoom_check": "720x480 CSS viewport at deviceScaleFactor 2: reflow equivalent only, not native browser zoom",
+  "secrets_absent_from_git_files": true,
+  "main_data_roles_relations_credentials_preserved": true,
+  "contexto_unchanged": true
+}

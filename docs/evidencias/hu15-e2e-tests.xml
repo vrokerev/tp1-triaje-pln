@@ -1,52 +1,52 @@
-<testsuites id="" name="" tests="20" failures="0" skipped="0" errors="0" time="90.833591">
-<testsuite name="score.spec.ts" timestamp="2026-11-06T01:53:57.609Z" hostname="score-360" tests="4" failures="0" skipped="0" time="16.857" errors="0">
-<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.731">
+<testsuites id="" name="" tests="20" failures="0" skipped="0" errors="0" time="95.999933">
+<testsuite name="score.spec.ts" timestamp="2026-11-07T01:21:07.927Z" hostname="score-360" tests="4" failures="0" skipped="0" time="18.167" errors="0">
+<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.901">
 </testcase>
-<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="2.792">
+<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="2.96">
 </testcase>
-<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="2.701">
+<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="3.231">
 </testcase>
-<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="3.633">
-</testcase>
-</testsuite>
-<testsuite name="score.spec.ts" timestamp="2026-11-06T01:53:57.609Z" hostname="score-390" tests="4" failures="0" skipped="0" time="17.005" errors="0">
-<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.586">
-</testcase>
-<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="2.944">
-</testcase>
-<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="2.826">
-</testcase>
-<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="3.649">
+<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="4.075">
 </testcase>
 </testsuite>
-<testsuite name="score.spec.ts" timestamp="2026-11-06T01:53:57.609Z" hostname="score-768" tests="4" failures="0" skipped="0" time="17.309" errors="0">
-<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.573">
+<testsuite name="score.spec.ts" timestamp="2026-11-07T01:21:07.927Z" hostname="score-390" tests="4" failures="0" skipped="0" time="17.866" errors="0">
+<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.962">
 </testcase>
-<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="2.871">
+<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="3.091">
 </testcase>
-<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="3.001">
+<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="2.95">
 </testcase>
-<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="3.864">
-</testcase>
-</testsuite>
-<testsuite name="score.spec.ts" timestamp="2026-11-06T01:53:57.609Z" hostname="score-1280" tests="4" failures="0" skipped="0" time="16.762" errors="0">
-<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.486">
-</testcase>
-<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="2.775">
-</testcase>
-<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="2.85">
-</testcase>
-<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="3.651">
+<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="3.863">
 </testcase>
 </testsuite>
-<testsuite name="score.spec.ts" timestamp="2026-11-06T01:53:57.609Z" hostname="score-1440" tests="4" failures="0" skipped="0" time="17.171" errors="0">
-<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.601">
+<testsuite name="score.spec.ts" timestamp="2026-11-07T01:21:07.927Z" hostname="score-768" tests="4" failures="0" skipped="0" time="17.999" errors="0">
+<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.869">
 </testcase>
-<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="3.045">
+<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="3.061">
 </testcase>
-<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="2.818">
+<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="3.045">
 </testcase>
-<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="3.707">
+<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="4.024">
+</testcase>
+</testsuite>
+<testsuite name="score.spec.ts" timestamp="2026-11-07T01:21:07.927Z" hostname="score-1280" tests="4" failures="0" skipped="0" time="17.785" errors="0">
+<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.915">
+</testcase>
+<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="3.131">
+</testcase>
+<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="2.961">
+</testcase>
+<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="3.778">
+</testcase>
+</testsuite>
+<testsuite name="score.spec.ts" timestamp="2026-11-07T01:21:07.927Z" hostname="score-1440" tests="4" failures="0" skipped="0" time="17.503" errors="0">
+<testcase name="HU-15 CA01/03 E1: 0,1,75,99,100 reales, recarga y prioridad independiente" classname="score.spec.ts" time="7.688">
+</testcase>
+<testcase name="HU-15 CA02 E3: fila individual, detalle y Resultado conservan 75, identidad y raw" classname="score.spec.ts" time="3.083">
+</testcase>
+<testcase name="HU-15 CA04 E2: pendiente e inválido conservados sin puntaje numérico final" classname="score.spec.ts" time="2.877">
+</testcase>
+<testcase name="HU-15: score privado, sesión/roles/propiedad y logout reales" classname="score.spec.ts" time="3.855">
 </testcase>
 </testsuite>
 </testsuites>

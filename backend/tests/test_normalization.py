@@ -200,7 +200,7 @@ def test_real_http_automatic_normalization_commits_and_preserves_raw(
             and document["analysis_created_at"] == record["analysis_created_at"]
         )
         assert (
-            document["schema_version"] == VERSION and document["prompt_version"] == "tp1-triage-v1"
+            document["schema_version"] == VERSION and document["prompt_version"] == "tp1-triage-v2"
         )
         assert result(client, record).headers["cache-control"] == "no-store"
         raw = client.get("/api/v1/analyses/" + record["analysis_id"] + "/technical-result").json()[

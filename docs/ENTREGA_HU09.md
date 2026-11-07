@@ -1,3 +1,11 @@
+# Actualizacion vigente: cierre integral HU-01 a HU-15
+
+**HU-09 sigue PARCIAL, CA02 pendiente.** El usuario confirmo que no existe Azure Storage. Adaptador y prueba aislada cloud preparados, sin crear recursos ni cambiar Azurite. Ver [configuracion minima revisable](AZURE_BLOB_HU09_PREPARADO.md).
+
+[Cierre integral, matrices y evidencia vigente](CIERRE_INTEGRAL_HU01_HU15.md). Bateria: 892 aprobadas (542 backend, 164 frontend, 186 Chromium). Los informes siguientes conservan el alcance y resultados de su fecha.
+
+## Documentacion historica conservada
+
 # Entrega HU-09 Adjuntos documentales e imágenes
 
 **Estado HU-09: PARCIAL.** PDF, DOCX, JPG/JPEG y PNG funcionan en la aplicación local: validación, almacenamiento privado real en Azurite, metadatos en PostgreSQL, extracción PDF/DOCX y OCR offline de imágenes, consulta y descarga autorizadas. **CA02 sigue parcial porque exige Azure Blob Storage cloud y solo se ha verificado Azurite.** No se usaron suscripción, recursos de pago ni credenciales cloud, y no se presentan pruebas locales como evidencia Azure.

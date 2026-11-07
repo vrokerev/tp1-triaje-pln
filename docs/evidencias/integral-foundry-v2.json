@@ -1,0 +1,7 @@
+{
+  "status": "AWAITING_ADDITIONAL_OWNER_AUTHORIZATION",
+  "prompt_version": "tp1-triage-v2",
+  "prompt_sha256": "b57404c355aa691dd6b1d547d316999e4020439f21e899b0692cae62e2c899d4",
+  "real_cloud_call": false,
+  "maximum_additional_attempts": 1
+}

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-07T01:13:29.165726+00:00",
+  "inference_calls": 0,
+  "private_key_present": true,
+  "blob_cloud_configured": false,
+  "azure_cli_installed": false,
+  "storage_exists_owner_answer": false,
+  "authenticated_model_metadata_http": 200,
+  "model_id": "Phi-4-mini-instruct",
+  "capabilities": {
+    "fine_tune": false,
+    "inference": true,
+    "completion": false,
+    "chat_completion": true,
+    "embeddings": false,
+    "global_fine_tune": false,
+    "devtier_fine_tune": false
+  },
+  "unauthenticated_model_metadata_http": 401,
+  "authentication_negative_control": true
+}

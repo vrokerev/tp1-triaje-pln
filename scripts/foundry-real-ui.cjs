@@ -3,6 +3,8 @@ const fs = require('node:fs')
 const { chromium } = require('../frontend/node_modules/@playwright/test')
 if (process.env.TP1_REAL_UI_AUTHORIZED !== 'ONE_DELIBERATE_RUN') process.exit(2)
 const file = process.env.TP1_REAL_CASE_FILE
+const prefix = process.env.TP1_REAL_EVIDENCE_PREFIX || 'hu12-foundry-real'
+if (!/^[a-z0-9-]+$/.test(prefix)) process.exit(2)
 const base = 'http://127.0.0.1:5173', api = 'http://127.0.0.1:18080/api/v1'
 let state = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}
 function save() { fs.writeFileSync(file, JSON.stringify(state, null, 2)) }
@@ -21,7 +23,7 @@ function save() { fs.writeFileSync(file, JSON.stringify(state, null, 2)) }
     if (!state.analysis_id) {
       if (state.registration_requested_at) throw new Error('UNCERTAIN_REGISTRATION_NO_RETRY')
       await page.getByRole('navigation').getByRole('link', { name: 'Nuevo análisis', exact: true }).click()
-      await page.getByLabel('Contenido textual').fill('TEXTO FICTICIO ORIGINAL PARA PRUEBA FOUNDRY DE TESIS. Una publicación inventada afirma que una universidad cerrará todas sus sedes mañana, pero no identifica una fuente oficial ni proporciona documentos verificables. No es una noticia real ni contiene datos personales.')
+      await page.getByLabel('Contenido textual').fill(process.env.TP1_REAL_TEXT || 'TEXTO FICTICIO ORIGINAL PARA PRUEBA FOUNDRY DE TESIS. Una publicación inventada afirma que una universidad cerrará todas sus sedes mañana, pero no identifica una fuente oficial ni proporciona documentos verificables. No es una noticia real ni contiene datos personales.')
       const saved = page.waitForResponse(r => r.url().endsWith('/contents/text') && r.request().method() === 'POST')
       state.registration_requested_at = new Date().toISOString(); save()
       await page.getByRole('button', { name: 'Registrar contenido', exact: true }).click()
@@ -47,7 +49,7 @@ function save() { fs.writeFileSync(file, JSON.stringify(state, null, 2)) }
     state.identity_preserved = final.analysis_code === state.analysis_code && final.analysis_created_at === state.analysis_created_at
     await page.getByTestId('inference-state').waitFor()
     await page.evaluate(() => window.scrollTo(0, 0))
-    await page.screenshot({ path: 'docs/evidencias/hu12-foundry-real-procesamiento-1280.png', fullPage: true })
+    await page.screenshot({ path: 'docs/evidencias/' + prefix + '-procesamiento-1280.png', fullPage: true })
     await page.goto(base + '/resultado?analisis=' + state.analysis_id)
     await page.getByTestId('analysis-code').waitFor()
     if (final.normalized_result_available) {
@@ -60,9 +62,9 @@ function save() { fs.writeFileSync(file, JSON.stringify(state, null, 2)) }
       await page.getByText('Sin puntaje validado disponible', { exact: true }).waitFor()
       state.no_definitive_score = await page.getByTestId('priority-score').count() === 0
     }
-    await page.screenshot({ path: 'docs/evidencias/hu12-foundry-real-resultado-1280.png', fullPage: true })
+    await page.screenshot({ path: 'docs/evidencias/' + prefix + '-resultado-1280.png', fullPage: true })
     await page.setViewportSize({ width: 390, height: 960 })
-    await page.screenshot({ path: 'docs/evidencias/hu12-foundry-real-resultado-390.png', fullPage: true })
+    await page.screenshot({ path: 'docs/evidencias/' + prefix + '-resultado-390.png', fullPage: true })
     state.direct_browser_cloud_requests = directCloudRequests
     state.browser_flow_verified = state.identity_preserved && directCloudRequests === 0
     save()

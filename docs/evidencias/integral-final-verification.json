@@ -1,0 +1,92 @@
+{
+  "verified_at": "2026-11-07T01:42:57.372256+00:00",
+  "hu12_status": "COMPLETE",
+  "genuine_inference_calls": 2,
+  "genuine_http_statuses": [
+    200,
+    200
+  ],
+  "real_case_normalization": "INVALID",
+  "normalization_error": "NORMALIZATION_JSON_INVALID",
+  "total_regression_passed": 892,
+  "reports": {
+    "backend-tests.xml": 542,
+    "frontend-tests.xml": 164,
+    "e2e-tests.xml": 2,
+    "hu03-e2e-tests.xml": 8,
+    "hu04-e2e-tests.xml": 6,
+    "hu05-e2e-tests.xml": 6,
+    "hu06-e2e-tests.xml": 24,
+    "hu07-e2e-tests.xml": 10,
+    "hu08-e2e-tests.xml": 10,
+    "hu09-e2e-tests.xml": 10,
+    "hu10-e2e-tests.xml": 15,
+    "hu11-e2e-tests.xml": 15,
+    "hu12-e2e-tests.xml": 10,
+    "hu13-e2e-tests.xml": 20,
+    "hu14-e2e-tests.xml": 15,
+    "hu15-e2e-tests.xml": 20,
+    "integral-collections-e2e-tests.xml": 15
+  },
+  "global_complete_stories": 14,
+  "global_partial_stories": [
+    "HU-09"
+  ],
+  "cases_preserved": 16,
+  "files_read_and_hash_verified": 8,
+  "controlled_demo_cases_preserved": 18,
+  "main_cases_after_increment": 16,
+  "private_credentials_unchanged": true,
+  "non_foundry_configuration_unchanged": true,
+  "known_secret_scan_git_candidates_bundle_and_history": "PASS",
+  "git_blobs_scanned": 1700,
+  "actual_case_permissions": {
+    "unauthenticated": 401,
+    "demo.verificador@tp1.invalid": [
+      200,
+      200,
+      200,
+      409,
+      200,
+      200
+    ],
+    "demo.editor@tp1.invalid": [
+      403,
+      403,
+      403,
+      403,
+      403,
+      403
+    ],
+    "demo.admin@tp1.invalid": [
+      403,
+      403,
+      403,
+      403,
+      403,
+      403
+    ],
+    "demo.editor2@tp1.invalid": [
+      403,
+      403,
+      403,
+      403,
+      403,
+      403
+    ]
+  },
+  "archived_evidence_files": 227,
+  "foundry_baseline_archived_files": 241,
+  "alembic_revision": "0008_indicator_order",
+  "initial_budget_unchanged": true,
+  "additional_campaign": {
+    "status": "AWAITING_ADDITIONAL_OWNER_AUTHORIZATION",
+    "prompt_version": "tp1-triage-v2",
+    "prompt_sha256": "b57404c355aa691dd6b1d547d316999e4020439f21e899b0692cae62e2c899d4",
+    "real_cloud_call": false,
+    "maximum_additional_attempts": 1
+  },
+  "hu06_status": "COMPLETE",
+  "hu09_status": "PARTIAL",
+  "cloud_blob_status": "BLOCKED_NO_STORAGE_ACCOUNT"
+}

@@ -29,7 +29,7 @@ async function score(page:Page,value:number) {
   await expect(output).toHaveCount(1);await expect(output).toBeVisible();await expect(output).toHaveText(`${value} de 100`)
   await expect(output).toHaveAccessibleName('Puntaje de priorización');await expect(output).not.toContainText('%')
   await expect(page.getByText(/No representa una probabilidad o porcentaje de falsedad ni certeza factual/)).toBeVisible()
-  await expect(page.getByText(/SIN INFERENCIA REAL/)).toBeVisible()
+  await expect(page.locator('.priority-card').getByText(/SIN INFERENCIA REAL/)).toBeVisible()
   await expect.poll(async()=>{try{return await output.evaluate(e=>{
     if(!e.isConnected)return 0
     const s=getComputedStyle(e),bg=getComputedStyle(e.parentElement!)

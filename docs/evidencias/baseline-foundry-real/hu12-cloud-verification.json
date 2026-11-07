@@ -1,0 +1,59 @@
+{
+  "verified_at": "2026-11-06T02:01:44.895146+00:00",
+  "service": "Microsoft Foundry",
+  "status": "VERIFIED",
+  "real_cloud_call": true,
+  "selected_model": "Phi-4-mini-instruct",
+  "analysis_id": "aaae58c8-dfa7-452a-b5c4-8d2bba4c106f",
+  "analysis_code": "AN-000000000016",
+  "content_id": "41b96a13-6732-4417-9330-8c6b9efc9dde",
+  "transport_status": "RESPONSE_RECEIVED",
+  "normalization_status": "INVALID",
+  "model_name": "Phi-4-mini-instruct",
+  "prompt_version": "tp1-triage-v1",
+  "metadata": {
+    "usage": {
+      "total_tokens": 172,
+      "prompt_tokens": 98,
+      "completion_tokens": 74
+    },
+    "request_id": "92f6607e-1806-479a-b37c-3330fe3960e7",
+    "duration_ms": 2969,
+    "http_status": 200,
+    "response_id": "chatcmpl-92f6607e-1806-479a-b37c-3330fe3960e7",
+    "finish_reason": "stop",
+    "provider_mode": "MICROSOFT_FOUNDRY",
+    "response_model": "phi4-mini-instruct",
+    "budget_attempt_id": "27f0fca6-ee65-4e48-8c03-7f7a1c3c4f5b"
+  },
+  "identity_preserved": true,
+  "browser_flow": {
+    "registration_requested_at": "2026-11-06T01:52:59.456Z",
+    "analysis_id": "aaae58c8-dfa7-452a-b5c4-8d2bba4c106f",
+    "content_id": "41b96a13-6732-4417-9330-8c6b9efc9dde",
+    "analysis_code": "AN-000000000016",
+    "analysis_created_at": "2026-11-06T01:52:59.516724Z",
+    "run_requested_at": "2026-11-06T01:52:59.665Z",
+    "run_http_status": 200,
+    "transport_status": "RESPONSE_RECEIVED",
+    "normalization_status": "INVALID",
+    "identity_preserved": true,
+    "no_definitive_score": true,
+    "direct_browser_cloud_requests": 0,
+    "browser_flow_verified": true
+  },
+  "postgresql": {
+    "response_sha256": "a4b7ebace9f6c1a8e1dfee55f01e3835bc3b9796edf2bc4ab10bc20f9d9b3304",
+    "provider_name": "MICROSOFT_FOUNDRY",
+    "deployment": "Phi-4-mini-instruct",
+    "requested_at": "2026-11-06T01:52:59.827678+00:00",
+    "received_at": "2026-11-06T01:53:02.821022+00:00",
+    "request_status": "FAILED",
+    "normalization_status": "INVALID",
+    "normalization_error_code": "NORMALIZATION_JSON_INVALID",
+    "priority_level": null,
+    "priority_score": null,
+    "fresh_postgresql_connection_verified": true
+  },
+  "reserved_real_attempts": 2
+}

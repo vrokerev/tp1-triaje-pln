@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     foundry_model: Literal["Phi-4-mini-instruct"] = "Phi-4-mini-instruct"
     foundry_consumption_approved: bool = False
     foundry_real_call_limit: int | None = Field(default=None, ge=1, le=2)
+    foundry_additional_budget: Literal["tp1-triage-v2"] | None = None
+    foundry_additional_consumption_approved: bool = False
     foundry_context_tokens: int | None = Field(default=None, ge=8192, le=131072)
     foundry_deployment_max_output_tokens: int | None = Field(default=None, ge=1, le=131072)
     foundry_max_output_tokens: int = Field(default=512, ge=128, le=4096)

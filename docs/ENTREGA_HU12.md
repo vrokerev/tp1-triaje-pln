@@ -1,3 +1,11 @@
+# Actualizacion vigente: cierre integral HU-01 a HU-15
+
+**HU-12 mantiene su cierre autentico.** Tras el reinicio, metadata autenticada 200 y sin clave 401. Prompt v2 y presupuesto adicional de un intento preparados; no hubo nuevas inferencias porque falta autorizacion adicional del titular. El caso 16 sigue INVALID sin modificaciones.
+
+[Cierre integral, matrices y evidencia vigente](CIERRE_INTEGRAL_HU01_HU15.md). Bateria: 892 aprobadas (542 backend, 164 frontend, 186 Chromium). Los informes siguientes conservan el alcance y resultados de su fecha.
+
+## Documentacion historica conservada
+
 # Estado vigente: HU-12 COMPLETADA
 
 Dos llamadas autenticas HTTP 200 verificadas. El caso integral fue INVALID para HU-13; no produjo prioridad ni score validado. Consultar [cierre real, matriz y evidencia](CIERRE_HU12_FOUNDRY_REAL.md). Regresion vigente: 844 pruebas aprobadas.

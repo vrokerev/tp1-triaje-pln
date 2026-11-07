@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="22" failures="0" errors="0">
+  <testsuite name="HU-14 subset of full backend run" tests="22" failures="0" errors="0">
+    <testcase classname="tests.test_priority" name="test_http_result_lookup_detail_and_status_share_committed_priority[HU13_HIGH-HIGH-Alta]" time="1.751" />
+    <testcase classname="tests.test_priority" name="test_http_result_lookup_detail_and_status_share_committed_priority[HU13_MEDIUM-MEDIUM-Media]" time="1.745" />
+    <testcase classname="tests.test_priority" name="test_http_result_lookup_detail_and_status_share_committed_priority[HU13_LOW-LOW-Baja]" time="1.754" />
+    <testcase classname="tests.test_priority" name="test_priority_is_stored_level_and_not_a_score_threshold[LOW-100-Baja]" time="0.957" />
+    <testcase classname="tests.test_priority" name="test_priority_is_stored_level_and_not_a_score_threshold[MEDIUM-0-Media]" time="1.017" />
+    <testcase classname="tests.test_priority" name="test_priority_is_stored_level_and_not_a_score_threshold[HIGH-1-Alta]" time="1.266" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[PENDING-None-None]" time="0.993" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[REQUESTED-None-None]" time="0.987" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[REQUESTED-RUNNING-None]" time="1.064" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[REQUESTED-RESPONSE_RECEIVED-None]" time="0.993" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[FAILED-RESPONSE_RECEIVED-INVALID]" time="0.958" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[FAILED-RESPONSE_RECEIVED-ERROR]" time="0.950" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[FAILED-FAILED-None]" time="0.947" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[REQUESTED-RESPONSE_RECEIVED-VALID]" time="0.943" />
+    <testcase classname="tests.test_priority" name="test_noneligible_states_never_expose_a_definitive_priority[VALIDATED-RESPONSE_RECEIVED-VALID]" time="0.957" />
+    <testcase classname="tests.test_priority" name="test_real_invalid_http_response_has_no_priority_even_with_raw_high[HU13_SCORE_BAD]" time="1.738" />
+    <testcase classname="tests.test_priority" name="test_real_invalid_http_response_has_no_priority_even_with_raw_high[HU13_PRIORITY_BAD]" time="1.997" />
+    <testcase classname="tests.test_priority" name="test_real_provider_failure_has_no_priority" time="1.747" />
+    <testcase classname="tests.test_priority" name="test_all_priority_queries_require_session_role_and_both_owners[None-401]" time="1.769" />
+    <testcase classname="tests.test_priority" name="test_all_priority_queries_require_session_role_and_both_owners[ADMIN-403]" time="1.903" />
+    <testcase classname="tests.test_priority" name="test_all_priority_queries_require_session_role_and_both_owners[SUPERVISOR-403]" time="1.794" />
+    <testcase classname="tests.test_priority" name="test_all_priority_queries_require_session_role_and_both_owners[FOREIGN-404]" time="1.768" />
+  </testsuite>
+</testsuites>

@@ -1,3 +1,11 @@
+# Actualizacion vigente: cierre integral HU-01 a HU-15
+
+**HU-13 permanece COMPLETADA.** Se mantienen parser/contrato estrictos y pruebas historicas v1. Nuevas solicitudes usan tp1-triage-v2; normalizacion controlada verificada, sin atribuir resultados offline al deployment autentico.
+
+[Cierre integral, matrices y evidencia vigente](CIERRE_INTEGRAL_HU01_HU15.md). Bateria: 892 aprobadas (542 backend, 164 frontend, 186 Chromium). Los informes siguientes conservan el alcance y resultados de su fecha.
+
+## Documentacion historica conservada
+
 # Entrega HU-13 · Normalización de respuesta del PLN
 
 **HU-13 COMPLETADA.** Los cinco criterios originales y tres escenarios están verificados con normalización real, FastAPI y PostgreSQL reales. El componente sustituido en las integrales es el proveedor HTTP externo, claramente identificado. Esto **no verifica Foundry auténtico**: HU-12 conserva estado PARCIAL, al igual que HU-06 y HU-09. No se implementan HU-14, HU-15 ni HU-16.

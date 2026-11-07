@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-07T01:25:37.743180+00:00",
+  "historical_case": "AN-000000000016",
+  "historical_raw_sha256": "a4b7ebace9f6c1a8e1dfee55f01e3835bc3b9796edf2bc4ab10bc20f9d9b3304",
+  "observed_output": "Natural-language request for more context; not JSON",
+  "finish_reason": "stop",
+  "v1_user_messages": 2,
+  "last_v1_user_message": "unverified_context only",
+  "diagnosis": "Context-only last message is a plausible contributor; internal model cause not proven. No evidence of truncation. choices[0].message.content selected correctly.",
+  "v2_user_messages": 1,
+  "v2_combines_untrusted_text_and_context": true,
+  "v1_version": "tp1-triage-v1",
+  "v1_sha256": "098c9bae83cb78efb8f6474be32738a586cd2499cc28ccabc49fc29f67a1b26d",
+  "v2_version": "tp1-triage-v2",
+  "v2_sha256": "b57404c355aa691dd6b1d547d316999e4020439f21e899b0692cae62e2c899d4",
+  "response_format": "not sent; json_object/json_schema support of this concrete Phi deployment not established",
+  "schema_validator_weakened": false,
+  "historical_response_changed": false,
+  "inference_calls_during_diagnosis": 0,
+  "official_sources": [
+    "https://ai.azure.com/catalog/models/Phi-4-mini-instruct",
+    "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs"
+  ]
+}

@@ -31,7 +31,7 @@ for (const role of ['VERIFIER', 'SUPERVISOR', 'ADMIN'] as Role[]) {
     const user: Identity = { id: 'ui-test', email: 'ui@example.invalid', role, role_label: role, destination: '/inicio', is_demo: true }
     render(<MemoryRouter><AppLayout user={user} heading="Inicio"><p>Contenido unitario</p></AppLayout></MemoryRouter>)
     expect(screen.getByRole('navigation')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Bandeja Pendiente' })).toHaveAttribute('href', '/bandeja')
+    expect(screen.getByRole('link', { name: 'Bandeja' })).toHaveAttribute('href', '/bandeja')
     expect(screen.queryByRole('link', { name: 'Administración' }) !== null).toBe(role === 'ADMIN')
     expect(screen.queryByRole('link', { name: 'Supervisión Pendiente' }) !== null).toBe(role === 'SUPERVISOR')
   })

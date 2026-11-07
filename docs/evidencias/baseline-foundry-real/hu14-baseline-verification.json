@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-11-04T21:35:46.366398+00:00",
+  "commit": "2436d25",
+  "passed": 708,
+  "reports": {
+    "frontend-tests.xml": 115,
+    "e2e-tests.xml": 2,
+    "hu03-e2e-tests.xml": 8,
+    "hu04-e2e-tests.xml": 6,
+    "hu05-e2e-tests.xml": 6,
+    "hu06-e2e-tests.xml": 24,
+    "hu07-e2e-tests.xml": 10,
+    "hu08-e2e-tests.xml": 10,
+    "hu09-e2e-tests.xml": 10,
+    "hu10-e2e-tests.xml": 15,
+    "hu11-e2e-tests.xml": 15,
+    "hu12-e2e-tests.xml": 10,
+    "hu13-e2e-tests.xml": 20,
+    "backend-tests.xml": 457
+  },
+  "source_changes_started_after_completion": true
+}

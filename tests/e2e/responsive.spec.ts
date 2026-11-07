@@ -6,11 +6,11 @@ const api = 'http://127.0.0.1:18081/api/v1'
 const credentials = JSON.parse(process.env.AUTH_E2E_CREDENTIALS || '{}')
 let lastLogin = 0
 const views = [
-  ['bandeja', 'Bandeja de análisis', 'Bandeja Pendiente'],
+  ['bandeja', 'Bandeja de análisis', 'Bandeja'],
   ['nuevo-analisis', 'Nuevo análisis', 'Nuevo análisis'],
   ['procesamiento', 'Procesamiento', 'Procesamiento Pendiente'],
   ['resultado', 'Resultado del análisis', 'Resultado Pendiente'],
-  ['historial', 'Historial', 'Historial Pendiente'],
+  ['historial', 'Historial', 'Historial'],
 ]
 async function login(page: Page, role: string) {
   // Respect the unchanged production limit (30 logins/IP/minute) across 36 role logins.
@@ -54,7 +54,8 @@ test('HU-06: ocho vistas, navegación real y alcance explícito en todas las res
     if (route === 'nuevo-analisis') {
       await expect(page.getByLabel('Contenido textual')).toBeEnabled()
       await expect(page.getByRole('button', { name: 'Registrar contenido', exact: true })).toBeEnabled()
-    } else await expect(page.getByText('Funcionalidad pendiente de implementación')).toBeVisible()
+    } else if (route === 'bandeja' || route === 'historial') await expect(page.getByText('Aún no tiene análisis registrados.')).toBeVisible()
+    else await expect(page.getByText('Funcionalidad pendiente de implementación')).toBeVisible()
     await snapshot(page, route)
     await page.reload()
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()

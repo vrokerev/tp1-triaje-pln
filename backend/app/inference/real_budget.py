@@ -15,8 +15,25 @@ def paths():
     return directory / "foundry-real-budget.json", directory / "foundry-real-budget.lock"
 
 
-def reservations():
-    path, _ = paths()
+def active_paths(settings=None):
+    path, lock = paths()
+    if settings and getattr(settings, "foundry_additional_budget", None):
+        return path.with_name("foundry-additional-tp1-triage-v2.json"), lock.with_name(
+            "foundry-additional-tp1-triage-v2.lock"
+        )
+    return path, lock
+
+
+def call_limit(settings):
+    if getattr(settings, "foundry_additional_budget", None):
+        if not getattr(settings, "foundry_additional_consumption_approved", False):
+            raise ProviderFailure("REAL_CALL_LIMIT")
+        return 1
+    return settings.foundry_real_call_limit
+
+
+def reservations(settings=None):
+    path, _ = active_paths(settings)
     if not path.exists():
         return []
     try:
@@ -29,33 +46,35 @@ def reservations():
 
 
 def budget_error(settings):
-    limit = settings.foundry_real_call_limit
-    if limit is None:
-        return None
     try:
-        return "REAL_CALL_LIMIT" if len(reservations()) >= limit else None
-    except ProviderFailure:
-        return "REAL_BUDGET_UNAVAILABLE"
+        limit = call_limit(settings)
+        if limit is None:
+            return None
+        return "REAL_CALL_LIMIT" if len(reservations(settings)) >= limit else None
+    except ProviderFailure as failure:
+        return failure.code
 
 
 def reserve(settings):
-    if settings.foundry_real_call_limit is None:
+    limit = call_limit(settings)
+    if limit is None:
         return None
-    path, lock = paths()
+    path, lock = active_paths(settings)
     try:
         descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     except OSError:
         raise ProviderFailure("REAL_BUDGET_UNAVAILABLE") from None
     temporary = path.with_suffix(".pending")
     try:
-        data = reservations()
-        if len(data) >= settings.foundry_real_call_limit:
+        data = reservations(settings)
+        if len(data) >= limit:
             raise ProviderFailure("REAL_CALL_LIMIT")
         entry = {
             "attempt_id": str(uuid4()),
             "reserved_at": datetime.now(UTC).isoformat(),
             "deployment": settings.foundry_deployment,
             "max_output_tokens": settings.foundry_max_output_tokens,
+            "campaign": getattr(settings, "foundry_additional_budget", None) or "initial-hu12",
         }
         data.append(entry)
         with temporary.open("x", encoding="utf-8") as handle:

@@ -1,3 +1,11 @@
+# Actualizacion vigente: cierre integral HU-01 a HU-15
+
+**HU-15 permanece COMPLETADA.** La tabla general reutiliza el score persistido, distingue cero valido de ausencia y conserva las vistas anteriores.
+
+[Cierre integral, matrices y evidencia vigente](CIERRE_INTEGRAL_HU01_HU15.md). Bateria: 892 aprobadas (542 backend, 164 frontend, 186 Chromium). Los informes siguientes conservan el alcance y resultados de su fecha.
+
+## Documentacion historica conservada
+
 # Entrega HU-15 · Visualización de score de priorización
 
 Fecha: 5 de noviembre de 2026, America/Bogota. Proyecto: `C:\Users\PC\Desktop\TESIS APLICACION`.

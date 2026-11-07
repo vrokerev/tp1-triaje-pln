@@ -5,9 +5,9 @@ import type { Identity } from '../auth-api'
 import { keepDialogFocus } from './dialogFocus'
 
 const common = [
-  ['/inicio', 'Inicio', false], ['/bandeja', 'Bandeja', true],
+  ['/inicio', 'Inicio', false], ['/bandeja', 'Bandeja', false],
   ['/nuevo-analisis', 'Nuevo análisis', false], ['/procesamiento', 'Procesamiento', true],
-  ['/resultado', 'Resultado', true], ['/historial', 'Historial', true],
+  ['/resultado', 'Resultado', true], ['/historial', 'Historial', false],
 ] as const
 
 export default function AppLayout({ user, heading, children, actions }: {

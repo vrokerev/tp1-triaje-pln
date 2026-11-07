@@ -1,42 +1,42 @@
-<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="79.07451400000001">
-<testsuite name="priority.spec.ts" timestamp="2026-11-06T01:55:35.607Z" hostname="priority-360" tests="3" failures="0" skipped="0" time="14.177" errors="0">
-<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="7.527">
+<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="83.070504">
+<testsuite name="priority.spec.ts" timestamp="2026-11-07T01:22:51.475Z" hostname="priority-360" tests="3" failures="0" skipped="0" time="15.066" errors="0">
+<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="8.029">
 </testcase>
-<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.016">
+<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.256">
 </testcase>
-<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.634">
-</testcase>
-</testsuite>
-<testsuite name="priority.spec.ts" timestamp="2026-11-06T01:55:35.607Z" hostname="priority-390" tests="3" failures="0" skipped="0" time="14.709" errors="0">
-<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="7.603">
-</testcase>
-<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.348">
-</testcase>
-<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.758">
+<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.781">
 </testcase>
 </testsuite>
-<testsuite name="priority.spec.ts" timestamp="2026-11-06T01:55:35.607Z" hostname="priority-768" tests="3" failures="0" skipped="0" time="15.069" errors="0">
-<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="7.684">
+<testsuite name="priority.spec.ts" timestamp="2026-11-07T01:22:51.475Z" hostname="priority-390" tests="3" failures="0" skipped="0" time="15.627" errors="0">
+<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="8.076">
 </testcase>
-<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.526">
+<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.502">
 </testcase>
-<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.859">
-</testcase>
-</testsuite>
-<testsuite name="priority.spec.ts" timestamp="2026-11-06T01:55:35.607Z" hostname="priority-1280" tests="3" failures="0" skipped="0" time="14.666" errors="0">
-<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="7.862">
-</testcase>
-<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.153">
-</testcase>
-<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.651">
+<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="4.049">
 </testcase>
 </testsuite>
-<testsuite name="priority.spec.ts" timestamp="2026-11-06T01:55:35.607Z" hostname="priority-1440" tests="3" failures="0" skipped="0" time="14.552" errors="0">
-<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="7.761">
+<testsuite name="priority.spec.ts" timestamp="2026-11-07T01:22:51.475Z" hostname="priority-768" tests="3" failures="0" skipped="0" time="15.142" errors="0">
+<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="8.043">
 </testcase>
-<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.094">
+<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.266">
 </testcase>
-<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.697">
+<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.833">
+</testcase>
+</testsuite>
+<testsuite name="priority.spec.ts" timestamp="2026-11-07T01:22:51.475Z" hostname="priority-1280" tests="3" failures="0" skipped="0" time="15.687" errors="0">
+<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="8.293">
+</testcase>
+<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.431">
+</testcase>
+<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.963">
+</testcase>
+</testsuite>
+<testsuite name="priority.spec.ts" timestamp="2026-11-07T01:22:51.475Z" hostname="priority-1440" tests="3" failures="0" skipped="0" time="15.243" errors="0">
+<testcase name="HU-14 CA01/02/03 E1/E2: tres niveles persistidos, fila→detalle→Resultado, recargas y teclado" classname="priority.spec.ts" time="8.282">
+</testcase>
+<testcase name="HU-14 CA04/E3: pendiente e inválido conservan identidad sin inventar prioridad" classname="priority.spec.ts" time="3.225">
+</testcase>
+<testcase name="HU-14: sesión, roles, propiedad y código protegen las recomendaciones reales" classname="priority.spec.ts" time="3.736">
 </testcase>
 </testsuite>
 </testsuites>

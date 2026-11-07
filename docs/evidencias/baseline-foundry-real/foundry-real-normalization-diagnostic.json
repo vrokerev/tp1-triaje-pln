@@ -1,0 +1,29 @@
+{
+  "analysis_code": "AN-000000000016",
+  "normalization_error_code": "NORMALIZATION_JSON_INVALID",
+  "raw_sha256": "a4b7ebace9f6c1a8e1dfee55f01e3835bc3b9796edf2bc4ab10bc20f9d9b3304",
+  "raw_character_count": 347,
+  "markdown_fence_at_start": false,
+  "metadata": {
+    "usage": {
+      "total_tokens": 172,
+      "prompt_tokens": 98,
+      "completion_tokens": 74
+    },
+    "request_id": "92f6607e-1806-479a-b37c-3330fe3960e7",
+    "duration_ms": 2969,
+    "http_status": 200,
+    "response_id": "chatcmpl-92f6607e-1806-479a-b37c-3330fe3960e7",
+    "finish_reason": "stop",
+    "provider_mode": "MICROSOFT_FOUNDRY",
+    "response_model": "phi4-mini-instruct",
+    "budget_attempt_id": "27f0fca6-ee65-4e48-8c03-7f7a1c3c4f5b"
+  },
+  "configured_model": "Phi-4-mini-instruct",
+  "prompt_version": "tp1-triage-v1",
+  "json_parseable_without_repair": false,
+  "starts_as_json_object": false,
+  "ends_as_json_object": false,
+  "json_error": "Expecting value",
+  "json_error_offset": 0
+}

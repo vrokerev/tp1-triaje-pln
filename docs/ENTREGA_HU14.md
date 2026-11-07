@@ -1,3 +1,11 @@
+# Actualizacion vigente: cierre integral HU-01 a HU-15
+
+**HU-14 permanece COMPLETADA.** Bandeja/Historial ahora muestran la misma prioridad validada recuperada desde PostgreSQL, sin reclasificar ni asignar valores a pendientes/invalidos.
+
+[Cierre integral, matrices y evidencia vigente](CIERRE_INTEGRAL_HU01_HU15.md). Bateria: 892 aprobadas (542 backend, 164 frontend, 186 Chromium). Los informes siguientes conservan el alcance y resultados de su fecha.
+
+## Documentacion historica conservada
+
 # Entrega HU-14 · Presentación de prioridad del caso
 
 Fecha de cierre de verificación: 5 de noviembre de 2026, America/Bogota. Proyecto: `C:\Users\PC\Desktop\TESIS APLICACION`.

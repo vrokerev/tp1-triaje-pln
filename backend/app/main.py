@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.admin.router import router as admin_router
 from app.auth.router import LoginLimiter, router
+from app.contents.collection_router import router as collection_router
 from app.contents.extraction import LinkExtractor
 from app.contents.file_router import router as file_router
 from app.contents.identity_router import router as identity_router
@@ -90,5 +91,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(file_router)
     app.include_router(content_router)
     app.include_router(identity_router)
+    app.include_router(collection_router)
     app.include_router(inference_router)
     return app

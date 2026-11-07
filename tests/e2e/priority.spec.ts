@@ -44,7 +44,7 @@ async function checkPriority(page: Page, label: string) {
   await expect(badge).toBeVisible()
   await expect(badge).toHaveText(label)
   await expect(page.getByText('Prioridad recomendada para revisión humana. No representa una verificación de veracidad.')).toBeVisible()
-  await expect(page.getByText(/SIN INFERENCIA REAL/)).toBeVisible()
+  await expect(page.locator('.priority-card').getByText(/SIN INFERENCIA REAL/)).toBeVisible()
   await expect.poll(async () => { try { return await badge.evaluate(element => {
     const style = getComputedStyle(element)
     const luminance = (color: string) => {

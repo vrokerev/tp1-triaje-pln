@@ -1,0 +1,52 @@
+<testsuites id="" name="" tests="20" failures="0" skipped="0" errors="0" time="74.482492">
+<testsuite name="normalization.spec.ts" timestamp="2026-11-06T01:57:02.832Z" hostname="normalization-360" tests="4" failures="0" skipped="0" time="13.346" errors="0">
+<testcase name="HU-13 E1: JSON válido automático, resultado técnico, recarga y permisos reales" classname="normalization.spec.ts" time="4.557">
+</testcase>
+<testcase name="HU-13 E2/E3: score fuera de rango y prioridad desconocida, raw intacto y sin resultado fabricado" classname="normalization.spec.ts" time="3.07">
+</testcase>
+<testcase name="HU-13: Media/Baja, lista vacía y HTML como texto en vista técnica" classname="normalization.spec.ts" time="4.522">
+</testcase>
+<testcase name="HU-13: respuesta histórica guardada se valida por doble clic sin una nueva inferencia" classname="normalization.spec.ts" time="1.197">
+</testcase>
+</testsuite>
+<testsuite name="normalization.spec.ts" timestamp="2026-11-06T01:57:02.832Z" hostname="normalization-390" tests="4" failures="0" skipped="0" time="14.109" errors="0">
+<testcase name="HU-13 E1: JSON válido automático, resultado técnico, recarga y permisos reales" classname="normalization.spec.ts" time="4.687">
+</testcase>
+<testcase name="HU-13 E2/E3: score fuera de rango y prioridad desconocida, raw intacto y sin resultado fabricado" classname="normalization.spec.ts" time="3.094">
+</testcase>
+<testcase name="HU-13: Media/Baja, lista vacía y HTML como texto en vista técnica" classname="normalization.spec.ts" time="5.007">
+</testcase>
+<testcase name="HU-13: respuesta histórica guardada se valida por doble clic sin una nueva inferencia" classname="normalization.spec.ts" time="1.321">
+</testcase>
+</testsuite>
+<testsuite name="normalization.spec.ts" timestamp="2026-11-06T01:57:02.832Z" hostname="normalization-768" tests="4" failures="0" skipped="0" time="13.626" errors="0">
+<testcase name="HU-13 E1: JSON válido automático, resultado técnico, recarga y permisos reales" classname="normalization.spec.ts" time="4.533">
+</testcase>
+<testcase name="HU-13 E2/E3: score fuera de rango y prioridad desconocida, raw intacto y sin resultado fabricado" classname="normalization.spec.ts" time="3.027">
+</testcase>
+<testcase name="HU-13: Media/Baja, lista vacía y HTML como texto en vista técnica" classname="normalization.spec.ts" time="4.847">
+</testcase>
+<testcase name="HU-13: respuesta histórica guardada se valida por doble clic sin una nueva inferencia" classname="normalization.spec.ts" time="1.219">
+</testcase>
+</testsuite>
+<testsuite name="normalization.spec.ts" timestamp="2026-11-06T01:57:02.832Z" hostname="normalization-1280" tests="4" failures="0" skipped="0" time="14.57" errors="0">
+<testcase name="HU-13 E1: JSON válido automático, resultado técnico, recarga y permisos reales" classname="normalization.spec.ts" time="4.817">
+</testcase>
+<testcase name="HU-13 E2/E3: score fuera de rango y prioridad desconocida, raw intacto y sin resultado fabricado" classname="normalization.spec.ts" time="3.161">
+</testcase>
+<testcase name="HU-13: Media/Baja, lista vacía y HTML como texto en vista técnica" classname="normalization.spec.ts" time="5.157">
+</testcase>
+<testcase name="HU-13: respuesta histórica guardada se valida por doble clic sin una nueva inferencia" classname="normalization.spec.ts" time="1.435">
+</testcase>
+</testsuite>
+<testsuite name="normalization.spec.ts" timestamp="2026-11-06T01:57:02.832Z" hostname="normalization-1440" tests="4" failures="0" skipped="0" time="13.169" errors="0">
+<testcase name="HU-13 E1: JSON válido automático, resultado técnico, recarga y permisos reales" classname="normalization.spec.ts" time="4.503">
+</testcase>
+<testcase name="HU-13 E2/E3: score fuera de rango y prioridad desconocida, raw intacto y sin resultado fabricado" classname="normalization.spec.ts" time="3.01">
+</testcase>
+<testcase name="HU-13: Media/Baja, lista vacía y HTML como texto en vista técnica" classname="normalization.spec.ts" time="4.456">
+</testcase>
+<testcase name="HU-13: respuesta histórica guardada se valida por doble clic sin una nueva inferencia" classname="normalization.spec.ts" time="1.2">
+</testcase>
+</testsuite>
+</testsuites>

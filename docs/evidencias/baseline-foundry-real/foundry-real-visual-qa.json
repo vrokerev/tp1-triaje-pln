@@ -1,0 +1,17 @@
+{
+  "reviewed_at": "2026-11-06T02:17:16.420462+00:00",
+  "review": "Visual inspection of final desktop processing and desktop/mobile result captures",
+  "checks": [
+    "formal code and creation date visible",
+    "RESPONSE_RECEIVED distinct from INVALID",
+    "no definitive priority or score",
+    "human review notice visible",
+    "mobile layout readable",
+    "no credentials or provider authorization headers visible"
+  ],
+  "screenshots": {
+    "hu12-foundry-real-procesamiento-1280.png": "c0512f81f2b518381a4e437a805bcedcb962d3ec5535e187f99b168d91655b5f",
+    "hu12-foundry-real-resultado-1280.png": "1d6fafdfc76da67792bd0f0765284492717f47e5bb95a0034583050fe6c2dddc",
+    "hu12-foundry-real-resultado-390.png": "c9aaefdedb1531c16d39fed87ff4028cc178e25576ff276f9b28d16676da85a3"
+  }
+}

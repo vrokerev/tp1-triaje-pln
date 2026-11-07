@@ -17,6 +17,11 @@ from app.inference.real_budget import reservations
 
 
 def main():
+    if "--prompt-v2" in sys.argv:
+        from foundry_v2_verification import verify_v2
+
+        verify_v2()
+        return
     settings = load_settings()
     provider = FoundryAdapter(settings)
     evidence = PROJECT_ROOT / "docs/evidencias/hu12-cloud-verification.json"

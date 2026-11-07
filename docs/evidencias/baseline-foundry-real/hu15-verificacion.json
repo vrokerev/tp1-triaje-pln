@@ -1,0 +1,165 @@
+{
+  "verified_at": "2026-11-05T16:05:25.534617+00:00",
+  "story_status": "COMPLETE",
+  "alembic_revision": "0008_indicator_order",
+  "criteria": {
+    "CA01": "fulfilled",
+    "CA02": "fulfilled",
+    "CA03": "fulfilled",
+    "CA04": "fulfilled"
+  },
+  "gherkin_scenarios": {
+    "E1": "fulfilled",
+    "E2": "fulfilled",
+    "E3": "fulfilled"
+  },
+  "bandeja_scope": "Exact private lookup presents one real row; general inbox HU-19 remains pending",
+  "baseline_commit": "31f76ec",
+  "historical_evidence_archived": 188,
+  "fresh_demo_postgresql_connection_verified": true,
+  "hu12_status": "PARTIAL: genuine Foundry invocation not executed",
+  "cloud_verification": "NOT_EXECUTED",
+  "hu09_status": "PARTIAL: CA02 Azure cloud remains unverified",
+  "hu06_status": "PARTIAL",
+  "global_complete_stories": 12,
+  "global_partial_stories": [
+    "HU-06",
+    "HU-09",
+    "HU-12"
+  ],
+  "normalizer_and_priority_original_unchanged": true,
+  "new_demo_registration_or_processing_calls": 0,
+  "reports": {
+    "backend-tests.xml": {
+      "passed": 508,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontend-tests.xml": {
+      "passed": 159,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e-tests.xml": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu03-e2e-tests.xml": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu04-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu05-e2e-tests.xml": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu06-e2e-tests.xml": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu07-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu08-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu09-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu10-e2e-tests.xml": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu11-e2e-tests.xml": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu12-e2e-tests.xml": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu13-e2e-tests.xml": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu14-e2e-tests.xml": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hu15-e2e-tests.xml": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "total_passed": 838,
+  "screenshots_sha256": {
+    "hu15-consulta-individual-1280.png": "153bc7d4fcff25616b02a8611eac7417d29a1f45bdb4d1c1b4487828e2f24a33",
+    "hu15-consulta-individual-1440.png": "6a7a939169f17c5244c37992f92c9064cdcc36031d7d017bc73561d03942b3dc",
+    "hu15-consulta-individual-360.png": "175c13c42897742d597519e96d5ee0d2a8dc88790f8ad657517369c301cd47f5",
+    "hu15-consulta-individual-390.png": "1f7d1aa6f1ef6428f324e47934029aac55fc868f0e897cf0b2caaa60df45d47a",
+    "hu15-consulta-individual-768.png": "d1662fc1b5857dc30e6b32eabe78a167d967f4f797fc012d064d3a4b9a9dc6a1",
+    "hu15-invalido-1280.png": "62544c017d9cf8146014db6265589ebb316f84cffeb0cc4de20185923bf36122",
+    "hu15-invalido-1440.png": "f5902ea1b2726278d30f0268b6b5304eda9b0c4f1069fc7e66652b62bdddaf94",
+    "hu15-invalido-360.png": "37d278c79e56142e7da13556c53d5fbc203657d172d802732af5e6a7a6cdadd3",
+    "hu15-invalido-390.png": "7e56e67f548540194360727143c3791492c7cc0160930a13b0ba9f4357e6bd31",
+    "hu15-invalido-768.png": "f93482413b4152924d812096245b3b31f0e124144ca51a4fdfdf9c86b91beb9b",
+    "hu15-pendiente-1280.png": "1510ced59262d0a5a2e018c88912d1ea13bfccd6289cb510bf60cedb1bfd4ce3",
+    "hu15-pendiente-1440.png": "c70d3eed53e03b1b866c63cdd829e6dc253f343c004b251bff6d6eefed8c1258",
+    "hu15-pendiente-360.png": "f8ef56bb2d1d0da763d7433df1e3274c45e3355bd6d3053f92e4ea2554666998",
+    "hu15-pendiente-390.png": "31c02d035212dccab07583b48380223fcab92d7404399f07ab1cde2f528506e9",
+    "hu15-pendiente-768.png": "807c6882bdc6bb60f281a4e7e02d1ec104e30f0223268193e220f587db4a2ac5",
+    "hu15-score-0-1280.png": "f88459990ecffdbf1e88dea443fe7aba07186eeed820ad8ea27bb80fe6b177b1",
+    "hu15-score-0-1440.png": "6c839d86228fffdbb62fda70da61c96b4fc5c2f76cf41f77b350c6c202ccd912",
+    "hu15-score-0-360.png": "f24971a0dbf66d49d0f01d03e902308f1b12b366c59f3046c348d16e8629f17d",
+    "hu15-score-0-390.png": "496e6a45dae12645b4bbd3a8f7d918b008c3ba6d51ee6a6377b6bd742ff51506",
+    "hu15-score-0-768.png": "fb06cc6cb4bea4c3027eb57e7c004a92812ae3e524d76349ee29470796aa5c41",
+    "hu15-score-100-1280.png": "7702e91a148f60c1008bee3e6a1aa93bf2d0611af890318ac66b2b20fa59941c",
+    "hu15-score-100-1440.png": "1bc5f25a1fa73fa4d1a08d261b7d5f5796872da3fee8193a2bb6cfbec08703a9",
+    "hu15-score-100-360.png": "c1cdd54f65135ba7fe9132063d34e283716b6ec9e53a5a7a4f90528b6fbe0939",
+    "hu15-score-100-390.png": "d6b85d0bd518123a26f53a880154f2708b9d3cf4ed94e3524f4c091f80213579",
+    "hu15-score-100-768.png": "e96edb4454496bd2abba76333f0de9da5a4d05824bb87c87e6cba58591eb1784",
+    "hu15-score-75-1280.png": "608602078cdf5eaadb23bc72fa34dfa84ad6d4ce72986a443720e978baf1d076",
+    "hu15-score-75-1440.png": "607dfeb93f2302d65241ae44424a8cda5cfd1ad695daf9e062db9713fc125635",
+    "hu15-score-75-360.png": "0ee045ca2c1cab152dd12cce222bd082d214f606c6818549e7c73335c764b0b6",
+    "hu15-score-75-390.png": "d6197bfa88bc14c3c55e1fb6f25011d3cd164f30fc027554c584573392e5c446",
+    "hu15-score-75-768.png": "dfbf2a55fc9265ab91beeb6d36d9f488c107d3c198e4fd2e5a96e41c09ecaa22"
+  },
+  "reused_hu09_fixture_sha256": {
+    "prueba-escaneado.pdf": "616051f3b7ed2fe102bea006a9badf6538a9fb32195f83a6322c7da5f288b71e",
+    "prueba-imagen-sin-texto.png": "cab5886cc65dd49e4b856a032dfa5ee57d589d537e383a711e7059165d8d38e5",
+    "prueba-incompatible.txt": "ba4363e603b3af94bbd697870e2b47d321b06d7dc4ec681ef64564866a30a009",
+    "prueba-parrafos-tabla.docx": "1d4c66f003a2c72289daa5908eb402da534382ad849bcbbc48115dba75e69cd1",
+    "prueba-sin-texto.pdf": "8e093b103c2494f3dd104245b7a89735b8eca8844f42a298243f7114cc343b0d",
+    "prueba-texto.jpg": "011e4b6ca9dcf7f9c54a806a8f0d6f2e12b41ef518458c02a868d810559ac1d1",
+    "prueba-texto.pdf": "9d68347f8547e223eb76d2117de76e8d98cd9000eb6a588177eb0f750c9995f0",
+    "prueba-texto.png": "68fa2a4f9a59b7f5c1dc89164d27aca907b0b92ae22f4e1efa11e5c87b9fb5ba",
+    "README.md": "5eba1dc5f92960946d331ca5644df1c3df4b918dfbc089cc97ae6fd58d241336"
+  },
+  "reused_hu09_material_unchanged": true,
+  "secret_scan": "all Git candidates scanned against known private account and .env secrets; none detected",
+  "external_test_policy": "Actual Azurite/PostgreSQL/FastAPI/Chromium; external inference provider is explicit real loopback HTTP double; existing HU-12 connect-error test uses MockTransport; React unit HTTP doubles; no cloud call; actual SQL trigger failure verifies save rollback",
+  "no_cloud_claim": true,
+  "historical_cases_preserved": 15,
+  "historical_blobs_read_and_hash_verified": 8,
+  "formal_code_format": "AN- followed by 12 digits; database sequence with UNIQUE"
+}

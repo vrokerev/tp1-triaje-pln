@@ -1,0 +1,16 @@
+{
+  "inference_calls": 2,
+  "http_statuses": [
+    200,
+    200
+  ],
+  "reported_input_tokens": 109,
+  "reported_output_tokens": 79,
+  "reported_total_tokens": 188,
+  "public_retail_estimate_usd": 3.1875e-05,
+  "invoice_amount": "Not available; estimate excludes contractual discounts, credits, tax and currency effects",
+  "request_ids": [
+    "1bdf5fdb-d738-4c62-85a8-f1d2ce58f5b3",
+    "92f6607e-1806-479a-b37c-3330fe3960e7"
+  ]
+}

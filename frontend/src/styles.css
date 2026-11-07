@@ -192,3 +192,11 @@ footer {
 .score-unavailable { font-weight: 700; color: #485653; }
 
 .score-value output { display: inline-block; }
+
+.collection-scroll { max-width: 100%; margin-block: 1rem; }
+.collection-table { min-width: 1080px; }
+.collection-table th, .collection-table td { vertical-align: top; }
+.collection-table .record-actions { min-width: 10rem; }
+.collection-scroll:focus-visible { outline: 3px solid #2348db; outline-offset: 3px; }
+.collection-table th, .collection-table td:nth-child(3), .collection-table td:nth-child(4), .collection-table td:nth-child(5), .collection-table td:nth-child(6) { white-space: nowrap; }
+.collection-table td:nth-child(7), .collection-table td:nth-child(8) { min-width: 10rem; word-break: normal; overflow-wrap: normal; }

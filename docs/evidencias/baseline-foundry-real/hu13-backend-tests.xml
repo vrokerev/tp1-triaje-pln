@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="91" failures="0" errors="0">
+  <testsuite name="HU-13 subset of full backend run" tests="91" failures="0" errors="0">
+    <testcase classname="tests.test_normalization" name="test_strict_valid_levels_and_score_boundaries[0-LOW]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_strict_valid_levels_and_score_boundaries[0-MEDIUM]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_strict_valid_levels_and_score_boundaries[0-HIGH]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_strict_valid_levels_and_score_boundaries[100-LOW]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_strict_valid_levels_and_score_boundaries[100-MEDIUM]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_strict_valid_levels_and_score_boundaries[100-HIGH]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[-1]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[101]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[1.5]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[1.0]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[50]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[True]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[False]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[None]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[score8]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[score9]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[nan]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[inf]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_score_rejects_coercions_and_nonfinite[-inf]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[ALTA]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[Alta]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[high]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[ HIGH]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[URGENT]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[None]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[1]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_unknown_priorities_not_repaired[True]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_required_fields[priority_level]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_required_fields[priority_score]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_required_fields[indicators]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_required_fields[explanation]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[not JSON]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[```json\n{}\n```]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[{} trailing]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[{]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[[]]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[null]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[true]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[&quot;text&quot;]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[{&quot;priority_score&quot;:1,&quot;priority_score&quot;:2}]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[{&quot;a&quot;:{&quot;x&quot;:1,&quot;x&quot;:2}}]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_invalid_ambiguous_or_oversize_json[raw12]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes0]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes1]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes2]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes3]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes4]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes5]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes6]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes7]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes8]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes9]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes10]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes11]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes12]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes13]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes14]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes15]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes16]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes17]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_full_contract_types_bounds_and_literal_evidence[changes18]" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_empty_indicators_and_literal_html_not_executed_or_rewritten" time="0.000" />
+    <testcase classname="tests.test_normalization" name="test_duplicate_unicode_key_is_rejected_and_deep_braces_inside_string_are_data" time="0.001" />
+    <testcase classname="tests.test_normalization" name="test_real_http_automatic_normalization_commits_and_preserves_raw[HU13_HIGH-HIGH-Alta]" time="1.725" />
+    <testcase classname="tests.test_normalization" name="test_real_http_automatic_normalization_commits_and_preserves_raw[HU13_MEDIUM-MEDIUM-Media]" time="1.951" />
+    <testcase classname="tests.test_normalization" name="test_real_http_automatic_normalization_commits_and_preserves_raw[HU13_LOW-LOW-Baja]" time="1.896" />
+    <testcase classname="tests.test_normalization" name="test_real_http_automatic_normalization_commits_and_preserves_raw[HU13_EMPTY-LOW-Baja]" time="1.963" />
+    <testcase classname="tests.test_normalization" name="test_invalid_provider_output_is_distinct_from_transport_failure[HU13_SCORE_BAD-NORMALIZATION_SCORE_INVALID]" time="1.883" />
+    <testcase classname="tests.test_normalization" name="test_invalid_provider_output_is_distinct_from_transport_failure[HU13_PRIORITY_BAD-NORMALIZATION_PRIORITY_INVALID]" time="1.833" />
+    <testcase classname="tests.test_normalization" name="test_invalid_provider_output_is_distinct_from_transport_failure[HU13_MISSING-NORMALIZATION_EXPLANATION_INVALID]" time="1.858" />
+    <testcase classname="tests.test_normalization" name="test_invalid_provider_output_is_distinct_from_transport_failure[HU13_NOT_JSON-NORMALIZATION_JSON_INVALID]" time="2.003" />
+    <testcase classname="tests.test_normalization" name="test_invalid_provider_output_is_distinct_from_transport_failure[HU13_TYPES-NORMALIZATION_SCORE_INVALID]" time="1.991" />
+    <testcase classname="tests.test_normalization" name="test_historical_receipt_normalizes_without_any_external_call" time="1.285" />
+    <testcase classname="tests.test_normalization" name="test_concurrent_normalization_is_single_immutable_result_and_ordered" time="1.541" />
+    <testcase classname="tests.test_normalization" name="test_real_sql_failure_rolls_back_children_and_allows_local_retry" time="1.229" />
+    <testcase classname="tests.test_normalization" name="test_normalization_requires_session_role_and_private_result[None-401]" time="0.990" />
+    <testcase classname="tests.test_normalization" name="test_normalization_requires_session_role_and_private_result[ADMIN-403]" time="1.240" />
+    <testcase classname="tests.test_normalization" name="test_normalization_requires_session_role_and_private_result[SUPERVISOR-403]" time="1.125" />
+    <testcase classname="tests.test_normalization" name="test_foreign_owner_unknown_uuid_invalid_uuid_and_client_payload" time="1.188" />
+    <testcase classname="tests.test_normalization" name="test_no_complete_receipt_never_changes_pending_or_failed_case[None]" time="0.933" />
+    <testcase classname="tests.test_normalization" name="test_no_complete_receipt_never_changes_pending_or_failed_case[RUNNING]" time="0.963" />
+    <testcase classname="tests.test_normalization" name="test_no_complete_receipt_never_changes_pending_or_failed_case[FAILED]" time="0.935" />
+    <testcase classname="tests.test_normalization" name="test_missing_trusted_metadata_does_not_fabricate_model_or_prompt" time="0.979" />
+    <testcase classname="tests.test_normalization" name="test_invalid_normalization_keeps_actual_file_bytes" time="1.385" />
+    <testcase classname="tests.test_normalization" name="test_valid_normalized_output_cannot_be_overwritten_in_sql[analysis]" time="0.913" />
+    <testcase classname="tests.test_normalization" name="test_valid_normalized_output_cannot_be_overwritten_in_sql[indicator-update]" time="0.974" />
+    <testcase classname="tests.test_normalization" name="test_valid_normalized_output_cannot_be_overwritten_in_sql[indicator-delete]" time="1.156" />
+    <testcase classname="tests.test_normalization" name="test_valid_normalized_output_cannot_be_overwritten_in_sql[indicator-insert]" time="0.936" />
+  </testsuite>
+</testsuites>

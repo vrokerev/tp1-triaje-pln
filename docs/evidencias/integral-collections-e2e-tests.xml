@@ -1,0 +1,42 @@
+<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="39.499432">
+<testsuite name="collections.spec.ts" timestamp="2026-11-07T01:40:52.220Z" hostname="collections-360" tests="3" failures="0" skipped="0" time="6.69" errors="0">
+<testcase name="HU-06 CA01/02/03 E1/E2/E3: real multicolumn records, pagination, actions and reload" classname="collections.spec.ts" time="3.924">
+</testcase>
+<testcase name="HU-06 CA04: keyboard/mobile navigation and genuine empty history" classname="collections.spec.ts" time="1.013">
+</testcase>
+<testcase name="HU-06 security: unauthorized roles and no session cannot list records" classname="collections.spec.ts" time="1.753">
+</testcase>
+</testsuite>
+<testsuite name="collections.spec.ts" timestamp="2026-11-07T01:40:52.220Z" hostname="collections-390" tests="3" failures="0" skipped="0" time="6.774" errors="0">
+<testcase name="HU-06 CA01/02/03 E1/E2/E3: real multicolumn records, pagination, actions and reload" classname="collections.spec.ts" time="3.939">
+</testcase>
+<testcase name="HU-06 CA04: keyboard/mobile navigation and genuine empty history" classname="collections.spec.ts" time="1.048">
+</testcase>
+<testcase name="HU-06 security: unauthorized roles and no session cannot list records" classname="collections.spec.ts" time="1.787">
+</testcase>
+</testsuite>
+<testsuite name="collections.spec.ts" timestamp="2026-11-07T01:40:52.220Z" hostname="collections-768" tests="3" failures="0" skipped="0" time="6.776" errors="0">
+<testcase name="HU-06 CA01/02/03 E1/E2/E3: real multicolumn records, pagination, actions and reload" classname="collections.spec.ts" time="3.92">
+</testcase>
+<testcase name="HU-06 CA04: keyboard/mobile navigation and genuine empty history" classname="collections.spec.ts" time="1.117">
+</testcase>
+<testcase name="HU-06 security: unauthorized roles and no session cannot list records" classname="collections.spec.ts" time="1.739">
+</testcase>
+</testsuite>
+<testsuite name="collections.spec.ts" timestamp="2026-11-07T01:40:52.220Z" hostname="collections-1280" tests="3" failures="0" skipped="0" time="6.713" errors="0">
+<testcase name="HU-06 CA01/02/03 E1/E2/E3: real multicolumn records, pagination, actions and reload" classname="collections.spec.ts" time="4.111">
+</testcase>
+<testcase name="HU-06 CA04: keyboard/mobile navigation and genuine empty history" classname="collections.spec.ts" time="0.898">
+</testcase>
+<testcase name="HU-06 security: unauthorized roles and no session cannot list records" classname="collections.spec.ts" time="1.704">
+</testcase>
+</testsuite>
+<testsuite name="collections.spec.ts" timestamp="2026-11-07T01:40:52.220Z" hostname="collections-1440" tests="3" failures="0" skipped="0" time="6.948" errors="0">
+<testcase name="HU-06 CA01/02/03 E1/E2/E3: real multicolumn records, pagination, actions and reload" classname="collections.spec.ts" time="4.268">
+</testcase>
+<testcase name="HU-06 CA04: keyboard/mobile navigation and genuine empty history" classname="collections.spec.ts" time="0.944">
+</testcase>
+<testcase name="HU-06 security: unauthorized roles and no session cannot list records" classname="collections.spec.ts" time="1.736">
+</testcase>
+</testsuite>
+</testsuites>

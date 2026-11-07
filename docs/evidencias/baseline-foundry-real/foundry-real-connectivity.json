@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-11-06T01:52:08.908913+00:00",
+  "provider_mode": "MICROSOFT_FOUNDRY",
+  "deployment": "Phi-4-mini-instruct",
+  "real_cloud_call": true,
+  "status": "VERIFIED",
+  "metadata": {
+    "provider_mode": "MICROSOFT_FOUNDRY",
+    "response_model": "phi4-mini-instruct",
+    "request_id": "1bdf5fdb-d738-4c62-85a8-f1d2ce58f5b3",
+    "response_id": "chatcmpl-1bdf5fdb-d738-4c62-85a8-f1d2ce58f5b3",
+    "finish_reason": "stop",
+    "duration_ms": 1984,
+    "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 5,
+      "total_tokens": 16
+    },
+    "budget_attempt_id": "0959cd6a-98cf-40cb-97d0-d912f7b2f64b",
+    "http_status": 200
+  },
+  "output_sha256": "ca82afc1db51cf6eff3a6f83604e678b78ac84e7c5af7dbdd40acfc9738f2a92",
+  "usable_content": true,
+  "connection_marker_received": true,
+  "reserved_real_attempts": 1
+}

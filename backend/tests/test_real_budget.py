@@ -71,3 +71,22 @@ def test_plain_pytest_has_no_live_key_endpoint_or_consumption_permission():
     assert settings.foundry_consumption_approved is False
     assert settings.foundry_real_call_limit is None
     assert not FoundryAdapter(settings).ready
+
+
+def test_additional_campaign_requires_separate_approval_and_preserves_old_ledger(budget):
+    real_budget.reserve(budget)
+    real_budget.reserve(budget)
+    old_path, _ = real_budget.paths()
+    original = old_path.read_bytes()
+    budget.foundry_additional_budget = "tp1-triage-v2"
+    budget.foundry_additional_consumption_approved = False
+    assert real_budget.budget_error(budget) == "REAL_CALL_LIMIT"
+    with pytest.raises(ProviderFailure, match="REAL_CALL_LIMIT"):
+        real_budget.reserve(budget)
+    assert not real_budget.active_paths(budget)[0].exists()
+    budget.foundry_additional_consumption_approved = True
+    real_budget.reserve(budget)
+    with pytest.raises(ProviderFailure, match="REAL_CALL_LIMIT"):
+        real_budget.reserve(budget)
+    assert old_path.read_bytes() == original
+    assert len(real_budget.reservations()) == 2 and len(real_budget.reservations(budget)) == 1

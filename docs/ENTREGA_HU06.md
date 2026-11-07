@@ -1,3 +1,11 @@
+# Actualizacion vigente: cierre integral HU-01 a HU-15
+
+**HU-06 COMPLETADA en el cierre integral del 6 de noviembre de 2026.** Bandeja/Historial consultan casos propios reales mediante API paginada; tablas, acciones y cinco anchos comprobados. La cronologia de registros no inventa revisiones ni completa HU-25.
+
+[Cierre integral, matrices y evidencia vigente](CIERRE_INTEGRAL_HU01_HU15.md). Bateria: 892 aprobadas (542 backend, 164 frontend, 186 Chromium). Los informes siguientes conservan el alcance y resultados de su fecha.
+
+## Documentacion historica conservada
+
 # Entrega HU-06 — Interfaz web adaptable
 
 Fecha: 4 de noviembre de 2026, America/Bogota. Proyecto: `C:\Users\PC\Desktop\TESIS APLICACION`.

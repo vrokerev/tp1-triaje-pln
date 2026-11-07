@@ -34,7 +34,7 @@ async function identity(page: Page, record: Record) {
   await expect(page.getByTestId('analysis-code')).toHaveText(record.analysis_code)
   await expect(page.getByTestId('analysis-created-at')).toHaveAttribute('datetime', record.analysis_created_at)
   await expect(page.getByText(/hora de Perú/).first()).toBeVisible()
-  await expect(page.getByText('PENDING', { exact: true })).toBeVisible()
+  await expect(page.locator('dd').filter({ hasText: /^PENDING$/ })).toBeVisible()
 }
 async function capture(page: Page, label: string) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -65,7 +65,7 @@ test('HU-11 E1/E2/E3 texto: códigos distintos, fecha persistida, retry, detalle
     await page.getByRole('link', { name: 'Continuar al procesamiento' }).click()
     await identity(page, record)
     await expect(page.getByText(/Esta pantalla no envía contenido a un modelo/)).toBeVisible()
-    await navigate(page, 'Bandeja Pendiente')
+    await navigate(page, 'Bandeja')
     await page.getByLabel('Código del análisis', { exact: true }).fill(record.analysis_code)
     await page.getByRole('button', { name: 'Consultar código', exact: true }).click()
     await identity(page, record)
