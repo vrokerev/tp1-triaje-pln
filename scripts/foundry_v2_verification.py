@@ -43,6 +43,8 @@ def verify_v2():
             "Prompt v2 preparado; no se invocó Azure. Se requiere autorización adicional del titular."
         )
         return
+    if prompt.VERSION != "tp1-triage-v2":
+        raise SystemExit("El prompt activo no es v2; no reutilizar esta campaña histórica.")
     assert settings.environment == "development"
     assert settings.foundry_additional_budget == "tp1-triage-v2"
     assert settings.foundry_additional_consumption_approved

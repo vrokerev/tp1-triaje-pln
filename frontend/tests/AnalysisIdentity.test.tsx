@@ -9,7 +9,7 @@ import FileRegistration from '../src/FileRegistration'
 import ContentDetail from '../src/ContentDetail'
 
 // HTTP doubles verify UI only; PostgreSQL sequence/time/concurrency use integration/E2E.
-const record = { content_id: 'content-test', analysis_id: 'case-test', created_by: 'user-test', raw_text: 'Texto ficticio HU-11.', created_at: '2020-01-01T12:00:00Z', analysis_code: 'AN-000000000123', analysis_created_at: '2026-01-01T02:30:00Z', analysis_status: 'PENDING', content_type: 'TEXT' }
+const record = { content_id: 'content-test', analysis_id: 'case-test', created_by: 'user-test', raw_text: 'Texto ficticio HU-11.', created_at: '2020-01-01T12:00:00Z', analysis_code: 'AN-000000000123', analysis_created_at: '2026-01-01T02:30:00Z', analysis_status: 'RECEIVED', content_type: 'TEXT' }
 const response = (data: unknown, status = 200) => ({ ok: status < 400, status, json: async () => data })
 
 it('HU-11: fecha de Perú cambia al día anterior respecto de UTC', () => {
@@ -23,7 +23,7 @@ it('HU-11: identifica código/timestamp del servidor, estado y zona explícitos'
   expect(screen.getByTestId('analysis-code')).toHaveTextContent(record.analysis_code)
   expect(screen.getByTestId('analysis-created-at')).toHaveAttribute('dateTime', record.analysis_created_at)
   expect(screen.getByText(/hora de Perú/)).toBeInTheDocument()
-  expect(screen.getByText('PENDING', { exact: true })).toBeInTheDocument()
+  expect(screen.getByText('RECEIVED', { exact: true })).toBeInTheDocument()
 })
 
 it('HU-11: respuesta incompleta no fabrica un código o fecha', () => {
@@ -97,10 +97,13 @@ it.each(['text', 'url', 'file'])('HU-11: confirmación %s muestra identidad reci
 })
 
 it.each([false, true])('HU-11: detalle/procesamiento muestra fecha de análisis independiente de contenido (%s)', async processing => {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(record)))
+  vi.stubGlobal('fetch', vi.fn()
+    .mockResolvedValueOnce(response(record))
+    .mockResolvedValueOnce(response({ items: [] }))
+    .mockResolvedValueOnce(response({ items: [] })))
   render(<MemoryRouter><ContentDetail contentId={record.content_id} processing={processing} /></MemoryRouter>)
   expect(await screen.findByTestId('analysis-code')).toHaveTextContent(record.analysis_code)
   expect(screen.getByTestId('analysis-created-at')).toHaveAttribute('dateTime', record.analysis_created_at)
   expect(screen.getByText('Fecha y hora de registro del contenido')).toBeInTheDocument()
-  expect(screen.getAllByText('PENDING', { exact: true })).toHaveLength(1)
+  expect(screen.getAllByText('RECEIVED', { exact: true })).toHaveLength(1)
 })

@@ -1,0 +1,45 @@
+{
+  "browser": {
+    "run_requests": 1,
+    "direct_cloud_requests": 0,
+    "registration_requested_at": "2026-11-07T03:38:30.221Z",
+    "analysis_id": "d50b83b8-5f3c-471e-9a47-fcc37e77b9ee",
+    "analysis_code": "AN-000000000016",
+    "content_id": "1f87d0e8-b82c-45c3-824d-0b6b6d6f5e04",
+    "run_requested_at": "2026-11-07T03:38:30.363Z",
+    "run_http_status": 200,
+    "application_status": "ANALYZED",
+    "normalization_status": "VALID",
+    "automatic_result_navigation": true,
+    "priority": "Baja",
+    "score": "30 de 100",
+    "reload_preserved": true,
+    "reopen_did_not_resend": true
+  },
+  "response_format_requested": "text",
+  "prompt_version": "tp1-triage-v7",
+  "transport": "RESPONSE_RECEIVED",
+  "normalization": "VALID",
+  "priority": "LOW",
+  "score": 30,
+  "explanation": "Se sugiere verificar la existencia del taller y confirmar la información proporcionada. Requiere revisión humana.",
+  "metadata": {
+    "usage": {
+      "total_tokens": 490,
+      "prompt_tokens": 363,
+      "completion_tokens": 127
+    },
+    "request_id": "eb056bc6-3951-4a35-aa0a-4414c8ca85da",
+    "duration_ms": 3895,
+    "http_status": 200,
+    "response_id": "chatcmpl-eb056bc6-3951-4a35-aa0a-4414c8ca85da",
+    "finish_reason": "stop",
+    "provider_mode": "MICROSOFT_FOUNDRY",
+    "response_model": "phi4-mini-instruct",
+    "budget_attempt_id": "450d939b-26ad-4540-ab54-1c28bed81123"
+  },
+  "attempt_count": 1,
+  "maximum_additional_attempts": 10,
+  "remaining_attempts": 4,
+  "previous_ledgers_unchanged": true
+}

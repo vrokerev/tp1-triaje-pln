@@ -113,7 +113,7 @@ def register_text(
             idempotency_key=key,
             content_id=content.id,
             requested_by=user.id,
-            request_status="PENDING",
+            request_status="RECEIVED",
         )
         session.add(analysis)
         session.flush()

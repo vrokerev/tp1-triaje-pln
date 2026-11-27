@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { queueAnalysis } from './analysis-workflow'
 import { contentRequest, MAX_TEXT_CHARACTERS } from './content-api'
 import type { ContentRecord } from './content-api'
 import UrlRegistration from './UrlRegistration'
@@ -8,6 +9,7 @@ import ContentContextFields, { contextPayload, contextError, emptyContext } from
 import AnalysisIdentity from './AnalysisIdentity'
 
 export default function TextRegistration() {
+  const navigate = useNavigate()
   const [mode, setMode] = useState<'text' | 'url' | 'file'>('text')
   const [fileOpened, setFileOpened] = useState(false)
   function chooseMode(value: 'text' | 'url' | 'file') { setMode(value); if (value === 'file') setFileOpened(true) }
@@ -36,12 +38,14 @@ export default function TextRegistration() {
     try {
       const result = await contentRequest<ContentRecord>('/contents/text', { method: 'POST', body: JSON.stringify({ raw_text: text, idempotency_key: request.current.key, ...metadata }) })
       setSaved(result)
+      queueAnalysis(result.analysis_id)
+      navigate(`/procesamiento?contenido=${encodeURIComponent(result.content_id)}`, { state: { automaticAnalysis: result.analysis_id } })
     } catch (failure) { setError(failure instanceof Error ? failure.message : 'No se pudo confirmar el registro. El texto se conserva.') }
     finally { inFlight.current = false; setBusy(false) }
   }
 
   return <section className="future-view" aria-labelledby="new-text-title">
-    <div className="page-intro"><p className="access-caption">REGISTRO DE CONTENIDO</p><h1 id="new-text-title">Nuevo análisis</h1><p>Registra texto, enlaces, documentos o imágenes para crear un caso de triaje. El análisis de PLN se incorporará en una historia posterior.</p></div>
+    <div className="page-intro"><p className="access-caption">REGISTRO DE CONTENIDO</p><h1 id="new-text-title">Nuevo análisis</h1><p>Al registrar un texto, se guardará el caso y se iniciará su análisis automático. Verás el procesamiento y después el resultado. Todos los casos requieren revisión humana.</p><p className="helper-text">El análisis envía el texto a Foundry y puede generar consumo en Azure. No se reintenta automáticamente si el proveedor falla.</p></div>
     <section className="surface">
       <div role="tablist" aria-label="Tipo de contenido" className="content-tabs" onKeyDown={event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); const modes = ['text', 'url', 'file'] as const; const next = event.key === 'Home' ? 'text' : event.key === 'End' ? 'file' : modes[(modes.indexOf(mode) + (event.key === 'ArrowRight' ? 1 : 2)) % 3]; chooseMode(next); document.getElementById(`${next}-tab`)?.focus() } }}><button type="button" role="tab" aria-selected={mode === 'text'} tabIndex={mode === 'text' ? 0 : -1} aria-controls="text-panel" id="text-tab" onClick={() => setMode('text')}>Texto</button>
         <button type="button" role="tab" aria-selected={mode === 'url'} tabIndex={mode === 'url' ? 0 : -1} aria-controls="url-panel" id="url-tab" onClick={() => setMode('url')}>Enlace</button>
@@ -63,11 +67,12 @@ export default function TextRegistration() {
     </section>
     {saved && mode === 'text' && <section className="surface registration-success" aria-label="Confirmación de registro">
       <p role="status">Contenido registrado correctamente. Análisis de PLN pendiente.</p>
+      <p>Abriendo el procesamiento del caso. Allí se iniciará la solicitud y se mostrará el estado confirmado por el servidor.</p>
       <AnalysisIdentity record={saved} />
       <dl className="record-metadata"><div><dt>Identificador interno del contenido</dt><dd>{saved.content_id}</dd></div><div><dt>Identificador interno del caso</dt><dd>{saved.analysis_id}</dd></div></dl>
       <div className="record-actions"><Link className="text-link" to={`/contenidos/${saved.content_id}`}>Abrir contenido registrado</Link><Link className="text-link" to={`/procesamiento?contenido=${saved.content_id}`}>Continuar al procesamiento</Link>
         <button type="button" className="secondary-button" onClick={() => { setSaved(null); setText(''); setContext(emptyContext()); setError(''); request.current = null; document.getElementById('raw-text')?.focus() }}>Registrar otro contenido</button></div>
-      <p className="helper-text">No se ejecutó PLN ni se generó una recomendación. Los UUID son referencias técnicas; el código del análisis es su identificación formal.</p>
+      <p className="helper-text">El resultado aparecerá cuando Foundry responda y se valide su estructura. La recomendación requiere revisión humana.</p>
     </section>}
   </section>
 }

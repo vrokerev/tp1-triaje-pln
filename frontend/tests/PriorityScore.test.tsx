@@ -68,10 +68,13 @@ it('HU-15: Bandeja recupera score cero desde la consulta exacta, sin inferirlo',
 })
 
 it('HU-15: detalle muestra el mismo score y conserva identidad/contenido', async () => {
-  const fetcher=vi.fn().mockResolvedValue(response(record));vi.stubGlobal('fetch',fetcher)
+  const fetcher=vi.fn()
+    .mockResolvedValueOnce(response(record))
+    .mockResolvedValueOnce(response({ items: [] }))
+    .mockResolvedValueOnce(response({ items: [] }));vi.stubGlobal('fetch',fetcher)
   render(<MemoryRouter><ContentDetail contentId="content15" /></MemoryRouter>)
   expect(await screen.findByTestId('priority-score')).toHaveTextContent('75 de 100')
   expect(screen.getByTestId('analysis-code')).toHaveTextContent(record.analysis_code)
   expect(screen.getByTestId('registered-text')).toHaveTextContent(record.raw_text)
-  expect(fetcher).toHaveBeenCalledTimes(1)
+  expect(fetcher.mock.calls.map(([, init]) => init?.method ?? 'GET')).toEqual(['GET', 'GET', 'GET', 'GET', 'GET'])
 })

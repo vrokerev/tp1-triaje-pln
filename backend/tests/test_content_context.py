@@ -102,7 +102,7 @@ def test_text_context_commits_relations_and_new_connection_read(env, context):
         record = response.json()
         assert all(record[field] == value for field, value in expected.items())
         assert (
-            record["analysis_status"] == "PENDING"
+                record["analysis_status"] == "RECEIVED"
             and record["created_by"] == env[2]["VERIFIER"]["id"]
         )
         assert client.get("/api/v1/contents/" + record["content_id"]).json() == {
@@ -113,7 +113,7 @@ def test_text_context_commits_relations_and_new_connection_read(env, context):
         content = session.get(Content, record["content_id"])
         case = session.get(Analysis, record["analysis_id"])
         assert all(getattr(content, field) == value for field, value in expected.items())
-        assert case.content_id == content.id and case.request_status == "PENDING"
+        assert case.content_id == content.id and case.request_status == "RECEIVED"
         assert case.model_name is None and case.priority_score is None
         assert session.scalar(select(func.count(User.id))) == 3  # SQL-like text was not executed.
 

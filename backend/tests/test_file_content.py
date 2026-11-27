@@ -87,7 +87,7 @@ def test_real_four_formats_extraction_object_readback_and_postgresql(storage_env
         assert record["extraction_status"] == ("READY" if has_text else "NO_TEXT")
         assert bool(record["extracted_text"]) == has_text
         assert (
-            record["analysis_status"] == "PENDING"
+            record["analysis_status"] == "RECEIVED"
             and record["created_by"] == env[2]["VERIFIER"]["id"]
         )
         if name.endswith(".docx"):
@@ -116,7 +116,7 @@ def test_real_four_formats_extraction_object_readback_and_postgresql(storage_env
         assert content.storage_uri.startswith("blob://") and content.raw_text is None
         assert content.mime_type == MIMES[Path(name).suffix]
         assert (
-            case.request_status == "PENDING"
+            case.request_status == "RECEIVED"
             and case.priority_score is None
             and case.model_name is None
             and case.priority_level is None

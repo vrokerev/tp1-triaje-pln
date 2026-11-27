@@ -210,7 +210,15 @@ def image_text(data, extension, path):
         )
     script = Path(__file__).with_name("windows_ocr.ps1")
     result = subprocess.run(
-        ["powershell.exe", "-NoProfile", "-NonInteractive", "-File", str(script)],
+        [
+            "powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            str(script),
+        ],
         input=str(normalized).encode("utf-8"),
         capture_output=True,
         timeout=10,

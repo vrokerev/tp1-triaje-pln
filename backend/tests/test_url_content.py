@@ -262,7 +262,7 @@ def test_automatic_registration_receipt_postgresql_and_original_unicode_url(env,
         response = register(client, url, data["text"], "AUTOMATIC", key, data["extraction_receipt"])
         assert response.status_code == 201
         record = response.json()
-        assert record["analysis_status"] == "PENDING" and record["source_url"] == url
+        assert record["analysis_status"] == "RECEIVED" and record["source_url"] == url
         assert record["text_origin"] == "AUTOMATIC" and record["extraction_status"] == "READY"
         assert record["created_by"] == env[2]["VERIFIER"]["id"]
         assert (
@@ -287,7 +287,7 @@ def test_automatic_registration_receipt_postgresql_and_original_unicode_url(env,
         assert (
             content.source_url == url and content.extracted_text == data["text"] == content.raw_text
         )
-        assert analysis.request_status == "PENDING" and analysis.priority_score is None
+        assert analysis.request_status == "RECEIVED" and analysis.priority_score is None
         assert (
             analysis.priority_level is None
             and analysis.model_name is None

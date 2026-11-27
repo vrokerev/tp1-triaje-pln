@@ -1,0 +1,41 @@
+{
+  "browser": {
+    "run_requests": 1,
+    "direct_cloud_requests": 0,
+    "registration_requested_at": "2026-11-07T03:33:22.488Z",
+    "analysis_id": "b37e56a7-448d-4fde-8b9e-bfa202476352",
+    "analysis_code": "AN-000000000012",
+    "content_id": "c6d98f64-9da7-44e3-84c4-2c2321a1b5be",
+    "run_requested_at": "2026-11-07T03:33:22.631Z",
+    "run_http_status": 200,
+    "application_status": "MANUAL_REVIEW_REQUIRED",
+    "normalization_status": "INVALID",
+    "automatic_result_navigation": false,
+    "error_code": "NORMALIZATION_DUPLICATE_KEYS",
+    "reopen_did_not_resend": true
+  },
+  "prompt_version": "tp1-triage-v5",
+  "transport": "RESPONSE_RECEIVED",
+  "normalization": "INVALID",
+  "priority": null,
+  "score": null,
+  "explanation": null,
+  "metadata": {
+    "usage": {
+      "total_tokens": 703,
+      "prompt_tokens": 489,
+      "completion_tokens": 214
+    },
+    "request_id": "e8ede2b7-6c89-4fbd-b27b-7553d4a60562",
+    "duration_ms": 5552,
+    "http_status": 200,
+    "response_id": "chatcmpl-e8ede2b7-6c89-4fbd-b27b-7553d4a60562",
+    "finish_reason": "stop",
+    "provider_mode": "MICROSOFT_FOUNDRY",
+    "response_model": "phi4-mini-instruct",
+    "budget_attempt_id": "c816918a-567b-4b6c-a0ce-637831b58375"
+  },
+  "attempt_count": 1,
+  "maximum_additional_attempts": 10,
+  "remaining_attempts": 8
+}

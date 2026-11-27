@@ -43,6 +43,29 @@ async def run(
         ) from None
 
 
+@router.post(
+    "/{analysis_id}/retry", response_model=InferenceState, dependencies=[Depends(check_origin)]
+)
+async def retry(
+    analysis_id: UUID,
+    data: RunInput,
+    request: Request,
+    response: Response,
+    user: User = Depends(require_verifier),
+    session: Session = Depends(db_session),
+):
+    user_id = user.id
+    session.close()
+    try:
+        result, status = await service.retry(
+            request.app.state.engine, request.app.state.inference_provider, analysis_id, user_id
+        )
+        response.status_code = status
+        return result
+    except SQLAlchemyError:
+        raise HTTPException(503, "No se pudo consultar o guardar el reintento de PLN.") from None
+
+
 @router.get("/{analysis_id}/status", response_model=InferenceState)
 def status(
     analysis_id: UUID,

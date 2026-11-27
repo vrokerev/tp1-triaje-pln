@@ -138,7 +138,7 @@ def register_file(session, store, user_id, key, name, declared_mime, data, conte
             idempotency_key=key,
             content_id=content_id,
             requested_by=user_id,
-            request_status="PENDING",
+            request_status="RECEIVED",
         )
         session.add(case)
         session.flush()

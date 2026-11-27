@@ -6,6 +6,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import httpx
+from app.inference import prompt
 
 
 def normalization_output(text):
@@ -31,7 +32,7 @@ def normalization_output(text):
                             "evidence_text": text[:80],
                         }
                     ],
-                    "explanation": "RESPUESTA CONTROLADA HU-15. Material ficticio, sin inferencia real; requiere revisión humana.",
+                    "explanation": "RESPUESTA CONTROLADA HU-15. Material ficticio, sin inferencia real. Requiere revisión humana.",
                 },
                 ensure_ascii=False,
             )
@@ -85,6 +86,8 @@ def normalization_output(text):
         value["explanation"] = (
             '<img src=x onerror="window.hu13Executed=true"> CONTROLADO: texto no confiable, sin ejecución.'
         )
+    if "explanation" in value:
+        value["explanation"] += " Requiere revisión humana."
     return json.dumps(value, ensure_ascii=False)
 
 
@@ -100,6 +103,7 @@ class LoopbackTransport(httpx.AsyncBaseTransport):
             f"http://127.0.0.1:{self.port}{request.url.raw_path.decode()}",
             headers=request.headers,
             content=await request.aread(),
+            extensions=request.extensions,
         )
         return await self.inner.handle_async_request(local)
 
@@ -160,7 +164,9 @@ class ProviderServer:
                 )
                 if fixture.payload is None:
                     controlled = normalization_output(
-                        json.loads(body["messages"][1]["content"])["untrusted_content"]
+                        json.loads(body["messages"][1]["content"][len(prompt.TASK) :])[
+                            "untrusted_content"
+                        ]
                     )
                     if controlled is not None:
                         payload["choices"][0]["message"]["content"] = controlled

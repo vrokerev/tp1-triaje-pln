@@ -70,23 +70,50 @@ def test_plain_pytest_has_no_live_key_endpoint_or_consumption_permission():
     assert settings.foundry_api_key is None and settings.foundry_endpoint is None
     assert settings.foundry_consumption_approved is False
     assert settings.foundry_real_call_limit is None
+    assert settings.foundry_additional_budget is None
+    assert settings.foundry_additional_consumption_approved is False
     assert not FoundryAdapter(settings).ready
 
 
-def test_additional_campaign_requires_separate_approval_and_preserves_old_ledger(budget):
+@pytest.mark.parametrize(
+    "campaign", ["tp1-triage-v2", "tp1-triage-v3", "tp1-triage-v4", "tp1-interactive-10"]
+)
+def test_additional_campaign_requires_separate_approval_and_preserves_old_ledger(budget, campaign):
     real_budget.reserve(budget)
     real_budget.reserve(budget)
     old_path, _ = real_budget.paths()
     original = old_path.read_bytes()
-    budget.foundry_additional_budget = "tp1-triage-v2"
+    budget.foundry_additional_budget = campaign
     budget.foundry_additional_consumption_approved = False
     assert real_budget.budget_error(budget) == "REAL_CALL_LIMIT"
     with pytest.raises(ProviderFailure, match="REAL_CALL_LIMIT"):
         real_budget.reserve(budget)
     assert not real_budget.active_paths(budget)[0].exists()
     budget.foundry_additional_consumption_approved = True
-    real_budget.reserve(budget)
+    limit = {"tp1-triage-v4": 3, "tp1-interactive-10": 10}.get(campaign, 1)
+    for _ in range(limit):
+        real_budget.reserve(budget)
     with pytest.raises(ProviderFailure, match="REAL_CALL_LIMIT"):
         real_budget.reserve(budget)
     assert old_path.read_bytes() == original
-    assert len(real_budget.reservations()) == 2 and len(real_budget.reservations(budget)) == 1
+    assert len(real_budget.reservations()) == 2 and len(real_budget.reservations(budget)) == limit
+
+
+@pytest.mark.parametrize("day, allowed", [("2026-11-07", True), ("2026-11-08", False)])
+def test_twenty_manual_attempts_only_on_authorized_lima_date(budget, monkeypatch, day, allowed):
+    from datetime import datetime
+
+    class Clock:
+        @staticmethod
+        def now(tz):
+            return datetime.fromisoformat(day + "T12:00:00").replace(tzinfo=tz)
+
+    monkeypatch.setattr(real_budget, "datetime", Clock)
+    budget.foundry_additional_budget = "tp1-manual-2026-11-07"
+    budget.foundry_additional_consumption_approved = True
+    if allowed:
+        for _ in range(20):
+            real_budget.reserve(budget)
+        assert len(real_budget.reservations(budget)) == 20
+    with pytest.raises(ProviderFailure, match="REAL_CALL_LIMIT"):
+        real_budget.reserve(budget)

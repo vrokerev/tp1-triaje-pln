@@ -4,6 +4,7 @@ import type { Role } from './auth-api'
 import Supervision from './Supervision'
 import Confirmation from './ui/Confirmation'
 import './administration.css'
+import AdminOperationalPanel from './AdminOperationalPanel'
 
 export const roleLabels: Record<Role, string> = { VERIFIER: 'Verificador', SUPERVISOR: 'Supervisor/Editor', ADMIN: 'Administrador' }
 interface UserSummary { id: string; email: string; role: Role; role_label: string; is_active: boolean; is_demo: boolean }
@@ -65,7 +66,7 @@ export default function Administration({ onPermissionChange }: Props) {
     finally { inFlight.current = false; setSaving(false) }
   }
 
-  return <><div className="admin-panel">
+  return <><AdminOperationalPanel /><div className="admin-panel">
     <div className="admin-heading"><div><h2>Usuarios y roles</h2><p>Gestiona los permisos de las cuentas registradas.</p></div>
       <button className="secondary-button" onClick={() => { setNotice(null); void load() }} disabled={loading || saving}>Actualizar lista</button></div>
     {notice && <p role={notice.error ? 'alert' : 'status'} className={notice.error ? 'admin-error' : 'admin-success'}>{notice.text}</p>}

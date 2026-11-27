@@ -22,6 +22,7 @@ MESSAGES = {
     "PROVIDER_RATE_LIMIT": "El proveedor limitó las solicitudes. El caso se conserva; no se reenvía automáticamente.",
     "PROVIDER_UNAVAILABLE": "El proveedor de PLN no está disponible. El caso y el archivo se conservan.",
     "PROVIDER_REJECTED": "El proveedor rechazó la solicitud. No se generó un resultado validado.",
+    "PROVIDER_CONTENT_FILTER": "Azure bloqueó la solicitud por su política de contenido. El caso requiere revisión manual; no se asignó prioridad ni puntaje automáticos.",
     "PROVIDER_TIMEOUT": "Se agotó el tiempo de espera del proveedor. El caso se conserva; la ejecución externa puede ser incierta.",
     "PROVIDER_NETWORK": "Falló la comunicación con el proveedor. El caso se conserva; no se reenvía automáticamente.",
     "INVALID_RESPONSE": "El proveedor devolvió una respuesta técnica vacía o inesperada. No hay resultado validado.",
@@ -30,6 +31,11 @@ MESSAGES = {
     "INTERNAL_PROVIDER_ERROR": "La integración no pudo completar la operación. El caso se conserva.",
     "INTERRUPTED": "La ejecución no tiene confirmación persistida dentro del plazo. No se reenviará automáticamente.",
 }
+
+RECOVERABLE_ERRORS = frozenset({
+    "PROVIDER_TIMEOUT", "PROVIDER_NETWORK", "PROVIDER_UNAVAILABLE",
+    "PROVIDER_RATE_LIMIT", "PERSISTENCE_ERROR", "INTERRUPTED",
+})
 
 
 def owned(session, analysis_id, user_id, *, lock=False):
@@ -58,6 +64,17 @@ def snapshot(case, provider):
     if status == "NOT_STARTED" and not provider.ready:
         code = "NOT_CONFIGURED"
     return dict(
+        requires_human_review=True,
+        application_status=(
+            "ANALYZED"
+            if priority_presentation(case)["priority_available"]
+            else "MANUAL_REVIEW_REQUIRED"
+            if status in ("FAILED", "INTERRUPTED")
+            or case.normalization_status in ("INVALID", "ERROR")
+            else "PROCESSING"
+            if status == "RUNNING"
+            else "PENDING"
+        ),
         **priority_presentation(case),
         **score_presentation(case),
         content_id=case.content_id,
@@ -72,7 +89,13 @@ def snapshot(case, provider):
         and provider.ready
         and provider.budget_error() is None
         and case.attempt_count == 0
-        and case.request_status == "PENDING",
+        and case.request_status in ("RECEIVED", "PENDING"),
+        can_retry=(
+            case.last_error_code in RECOVERABLE_ERRORS
+            and case.request_status in ("FAILED", "PENDING")
+            and case.normalization_status != "VALID"
+            and case.provider_response is None
+        ),
         model_name=case.model_name,
         prompt_version=case.prompt_version,
         started_at=case.started_at,
@@ -105,16 +128,20 @@ def get_status(engine, provider, analysis_id, user_id, *, result=False):
         return data
 
 
-def claim(engine, provider, analysis_id, user_id):
+def claim(engine, provider, analysis_id, user_id, *, allow_retry=False):
     s = provider.settings
     with Session(engine) as session:
         # Database-wide admission lock held only for claim, never during HTTP.
         session.execute(text("SELECT pg_advisory_xact_lock(121200001)"))
         case, content = owned(session, analysis_id, user_id, lock=True)
-        if case.inference_status or case.attempt_count:
+        if case.inference_status == "RUNNING":
             return None
-        if case.request_status != "PENDING":
+        if case.attempt_count and not allow_retry:
+            return None
+        if case.request_status not in ("PENDING", "RECEIVED", "NORMALIZING"):
             raise HTTPException(409, "El caso no está pendiente de una primera solicitud de PLN.")
+        if case.attempt_count and case.last_error_code not in RECOVERABLE_ERRORS:
+            raise HTTPException(409, "El caso no admite otro procesamiento.")
         budget_code = provider.budget_error()
         if budget_code:
             raise HTTPException(429, MESSAGES[budget_code])
@@ -137,15 +164,18 @@ def claim(engine, provider, analysis_id, user_id):
                 429, "Se alcanzó el límite local de concurrencia o solicitudes diarias de PLN."
             )
         case.inference_status = "RUNNING"
-        case.request_status = "REQUESTED"
+        case.request_status = "NORMALIZING"
         case.started_at = now
         case.execution_deadline = now + timedelta(seconds=s.foundry_timeout_seconds + 15)
         case.attempt_count += 1
         case.provider_name = provider.mode
         case.deployment_name = s.foundry_deployment
         case.prompt_sha256 = prompt.SHA256
+        case.prompt_version = prompt.VERSION
         case.input_sha256 = input_hash
         case.last_error_code = None
+        session.flush()
+        case.request_status = "REQUESTED"
         session.commit()
         return messages
 
@@ -154,11 +184,12 @@ def finish(engine, analysis_id, reply, error, provider, failure_metadata=None):
     with Session(engine) as session:
         case = session.get(Analysis, analysis_id, with_for_update=True)
         case.inference_status = "FAILED" if error else "RESPONSE_RECEIVED"
-        case.request_status = "FAILED" if error else "REQUESTED"
+        case.request_status = "PENDING" if error in RECOVERABLE_ERRORS else "FAILED" if error else "REQUESTED"
         case.last_error_code = error
         if failure_metadata:
             case.provider_metadata = failure_metadata
-            case.provider_responded_at = session.scalar(select(func.clock_timestamp()))
+            if isinstance(failure_metadata.get("http_status"), int):
+                case.provider_responded_at = session.scalar(select(func.clock_timestamp()))
         if reply:
             case.provider_response = {"content": reply.output}
             case.provider_metadata = reply.metadata
@@ -169,8 +200,23 @@ def finish(engine, analysis_id, reply, error, provider, failure_metadata=None):
         session.commit()
 
 
-async def run(engine, provider, analysis_id, user_id):
-    messages = claim(engine, provider, analysis_id, user_id)
+def retry(engine, provider, analysis_id, user_id):
+    with Session(engine) as session:
+        case, _ = owned(session, analysis_id, user_id, lock=True)
+        if case.normalization_status == "VALID" or case.provider_response is not None:
+            raise HTTPException(409, "El caso ya tiene un resultado técnico; no se puede reintentar.")
+        if case.request_status not in ("FAILED", "PENDING") or case.last_error_code not in RECOVERABLE_ERRORS:
+            if case.inference_status == "RUNNING":
+                raise HTTPException(409, "El caso ya tiene un procesamiento en curso.")
+            raise HTTPException(409, "El caso no tiene un error recuperable para reintentar.")
+        case.inference_status = None
+        case.request_status = "PENDING"
+        session.commit()
+    return run(engine, provider, analysis_id, user_id, allow_retry=True)
+
+
+async def run(engine, provider, analysis_id, user_id, *, allow_retry=False):
+    messages = claim(engine, provider, analysis_id, user_id, allow_retry=allow_retry)
     if messages is None:
         return get_status(engine, provider, analysis_id, user_id), 200
     reply, error, failure_metadata = None, None, None

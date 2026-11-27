@@ -11,6 +11,7 @@ import TextRegistration from './TextRegistration'
 import ContentDetail from './ContentDetail'
 import AnalysisCollection from './AnalysisCollection'
 import NormalizedResult from './NormalizedResult'
+import SupervisionPanel from './SupervisionPanel'
 
 interface AuthContextValue {
   user: Identity | null
@@ -18,6 +19,7 @@ interface AuthContextValue {
   setUser: (user: Identity | null) => void
 }
 const Context = createContext<AuthContextValue>({ user: null, loading: true, setUser: () => {} })
+export function useAuth() { return useContext(Context) }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<Identity | null>(null)
@@ -155,7 +157,7 @@ export function ProtectedArea({ role, view }: { role?: Role; view?: PendingViewK
       {user.is_demo && <p className="demo-label">Cuenta local de demostración · Datos de prueba</p>}
       <p>Tu sesión está activa. {role === 'ADMIN' ? 'Gestiona usuarios, roles y supervisores desde Administración.' : 'Las funciones de análisis y revisión se incorporarán en las siguientes historias autorizadas.'}</p></div>
       {role === 'ADMIN' && !view && <Administration onPermissionChange={recheckPermission} />}
-      {role === 'SUPERVISOR' && !view && <PendingView view="supervision" secondaryHeading />}
+      {role === 'SUPERVISOR' && !view && <SupervisionPanel />}
       {(view === 'inicio' || role === 'VERIFIER') && <div className="workspace-links"><Link to="/bandeja">Explorar Bandeja <small>Consultar registros propios</small></Link>{user.role === 'VERIFIER' && <Link to="/nuevo-analisis">Nuevo análisis <small>Registrar texto</small></Link>}<Link to="/historial">Explorar Historial <small>Registro cronológico</small></Link><Link to={user.destination}>Ir a mi área <small>{user.role_label}</small></Link></div>}
       </>}</>}
     {state === 'forbidden' && <div role="alert" className="role-card"><h1>Acceso no autorizado</h1><p>Su rol no permite abrir esta área.</p><Link to={user.destination}>Volver a mi área</Link></div>}

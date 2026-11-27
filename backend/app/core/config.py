@@ -31,12 +31,15 @@ class Settings(BaseSettings):
     foundry_model: Literal["Phi-4-mini-instruct"] = "Phi-4-mini-instruct"
     foundry_consumption_approved: bool = False
     foundry_real_call_limit: int | None = Field(default=None, ge=1, le=2)
-    foundry_additional_budget: Literal["tp1-triage-v2"] | None = None
+    foundry_additional_budget: (
+        Literal["tp1-triage-v2", "tp1-triage-v3", "tp1-triage-v4", "tp1-interactive-10", "tp1-manual-5", "tp1-manual-5b", "tp1-manual-5c", "tp1-manual-5d", "tp1-manual-2e", "tp1-manual-2f", "tp1-manual-2026-11-07", "tp1-manual-2026-11-13", "tp1-manual-2026-11-14", "tp1-manual-2026-11-26"] | None
+    ) = None
     foundry_additional_consumption_approved: bool = False
     foundry_context_tokens: int | None = Field(default=None, ge=8192, le=131072)
     foundry_deployment_max_output_tokens: int | None = Field(default=None, ge=1, le=131072)
     foundry_max_output_tokens: int = Field(default=512, ge=128, le=4096)
     foundry_timeout_seconds: float = Field(default=30, ge=1, le=60)
+    foundry_response_format: Literal["text", "json_object", "json_schema"] = "text"
     foundry_max_concurrent: int = Field(default=2, ge=1, le=4)
     foundry_daily_request_limit: int = Field(default=10, ge=1, le=100)
 
@@ -44,6 +47,7 @@ class Settings(BaseSettings):
         "foundry_endpoint",
         "foundry_api_key",
         "foundry_deployment",
+        "foundry_additional_budget",
         "foundry_real_call_limit",
         "foundry_context_tokens",
         "foundry_deployment_max_output_tokens",

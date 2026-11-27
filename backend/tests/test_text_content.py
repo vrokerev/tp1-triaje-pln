@@ -40,7 +40,7 @@ def test_text_and_case_commit_preserve_original_and_new_connection(env, raw):
         assert response.status_code == 201
         record = response.json()
         assert record["raw_text"] == raw and record["created_by"] == env[2]["VERIFIER"]["id"]
-        assert record["analysis_status"] == "PENDING" and not record["replayed"]
+        assert record["analysis_status"] == "RECEIVED" and not record["replayed"]
         assert response.headers["cache-control"] == "no-store"
         assert client.get("/api/v1/contents/" + record["content_id"]).json()["raw_text"] == raw
     env[0].dispose()
@@ -51,7 +51,7 @@ def test_text_and_case_commit_preserve_original_and_new_connection(env, raw):
         assert (
             str(case.content_id) == record["content_id"] and case.requested_by == content.created_by
         )
-        assert case.request_status == "PENDING"
+        assert case.request_status == "RECEIVED"
         assert all(
             value is None
             for value in [
@@ -167,7 +167,7 @@ def test_case_failure_rolls_back_content_and_retry_can_succeed(env):
     with env[0].begin() as connection:
         connection.execute(
             text(
-                "ALTER TABLE analyses ADD CONSTRAINT hu07_fail CHECK (request_status <> 'PENDING')"
+                    "ALTER TABLE analyses ADD CONSTRAINT hu07_fail CHECK (request_status <> 'RECEIVED')"
             )
         )
     with authenticated(env, "VERIFIER") as client:

@@ -121,7 +121,7 @@ def test_identity_all_sources_commit_new_connection_timestamp_and_context(storag
         assert case.formal_code == record["analysis_code"] and case.created_at == created
         assert case.code == "internal/" + case.id.hex and case.content_id == content.id
         assert (
-            case.request_status == "PENDING"
+                case.request_status == "RECEIVED"
             and case.started_at is None
             and case.completed_at is None
             and case.attempt_count == 0
@@ -286,7 +286,7 @@ def test_sql_failure_leaves_gap_but_no_partial_case_and_retry_keeps_code(env):
     with env[0].begin() as connection:
         connection.execute(
             text(
-                "ALTER TABLE analyses ADD CONSTRAINT hu11_failure CHECK (request_status <> 'PENDING')"
+                    "ALTER TABLE analyses ADD CONSTRAINT hu11_failure CHECK (request_status <> 'RECEIVED')"
             )
         )
     with authenticated(env, "VERIFIER") as client:

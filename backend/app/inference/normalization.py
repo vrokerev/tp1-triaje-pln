@@ -1,12 +1,14 @@
-"""HU-13: bounded strict JSON and schema validation. Never repairs or calls a model."""
+"""Bounded JSON validation, allowing one exact Markdown envelope; no JSON repair."""
 
 import hashlib
 import json
+import re
+import unicodedata
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-VERSION = "tp1-triage-normalization-v1"
+VERSION = "tp1-triage-normalization-v4"
 MAX_BYTES = 32768
 LABELS = {"LOW": "Baja", "MEDIUM": "Media", "HIGH": "Alta"}
 Level = Literal["LOW", "MEDIUM", "HIGH"]
@@ -59,13 +61,21 @@ def source_hash(raw):
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
-def validate_output(raw: str, source_text: str):
+def validate_output(
+    raw: str, source_text: str, *, require_human_review=False, expected_context=None
+):
     try:
         if not isinstance(raw, str) or len(raw.encode("utf-8")) > MAX_BYTES:
             raise NormalizationFailure("NORMALIZATION_LIMIT")
+        # Some deployments wrap valid JSON in a code block. Accept only a complete,
+        # single envelope; never search prose for JSON or modify the JSON values.
+        document = raw.strip()
+        envelope = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", document, re.DOTALL)
+        if envelope:
+            document = envelope.group(1)
         # Bound nesting BEFORE json.loads. Brackets within strings are not structure.
         depth, quoted, escaped = 0, False, False
-        for char in raw:
+        for char in document:
             if quoted:
                 if escaped:
                     escaped = False
@@ -81,9 +91,40 @@ def validate_output(raw: str, source_text: str):
                     raise NormalizationFailure("NORMALIZATION_LIMIT")
             elif char in "]}":
                 depth -= 1
-        payload = json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant)
+        payload = json.loads(
+            document, object_pairs_hook=unique_object, parse_constant=reject_constant
+        )
+        # Only an exact echo of the original context is accepted as extra metadata.
+        # Unknown extras and modified context still fail; the raw receipt is kept.
+        if isinstance(payload, dict) and "unverified_context" in payload:
+            context = payload["unverified_context"]
+            if (
+                expected_context is None
+                or not isinstance(context, dict)
+                or context != expected_context
+                or any(
+                    value is not None and not isinstance(value, str) for value in context.values()
+                )
+            ):
+                raise NormalizationFailure("NORMALIZATION_CONTEXT_MISMATCH")
+            payload = {key: value for key, value in payload.items() if key != "unverified_context"}
         result = Output.model_validate(payload)
-        if any(indicator.evidence_text not in source_text for indicator in result.indicators):
+        if require_human_review:
+            text = "".join(
+                char
+                for char in unicodedata.normalize("NFD", result.explanation.lower())
+                if unicodedata.category(char) != "Mn"
+            )
+            if not result.explanation.rstrip().endswith("Requiere revisión humana.") or re.search(
+                r"\b(?:no\s+(?:(?:se\s+)?(?:requiere|necesita)|es\s+necesari[oa])|"
+                r"sin\s+necesidad\s+de)\s+(?:una\s+)?revision\b",
+                text,
+            ):
+                raise NormalizationFailure("NORMALIZATION_REVIEW_POLICY_INVALID")
+        # Evidence must be copied from the source. Normalize only whitespace so
+        # line wrapping from the provider cannot invalidate an otherwise literal quote.
+        source_literal = " ".join(source_text.split())
+        if any(" ".join(indicator.evidence_text.split()) not in source_literal for indicator in result.indicators):
             raise NormalizationFailure("NORMALIZATION_EVIDENCE_MISMATCH")
         return result
     except ValidationError as failure:

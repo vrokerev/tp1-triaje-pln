@@ -33,3 +33,6 @@ test-results/
 Thumbs.db
 .idea/
 .vscode/
+
+# Entorno Python de esta computadora
+.venv-local/

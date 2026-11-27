@@ -4,6 +4,7 @@ import json
 import os
 from datetime import UTC, datetime
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 from app.core.config import PROJECT_ROOT
 from app.inference.provider import ProviderFailure
@@ -18,8 +19,26 @@ def paths():
 def active_paths(settings=None):
     path, lock = paths()
     if settings and getattr(settings, "foundry_additional_budget", None):
-        return path.with_name("foundry-additional-tp1-triage-v2.json"), lock.with_name(
-            "foundry-additional-tp1-triage-v2.lock"
+        campaign = settings.foundry_additional_budget
+        if campaign not in {
+            "tp1-triage-v2",
+            "tp1-triage-v3",
+            "tp1-triage-v4",
+            "tp1-interactive-10",
+            "tp1-manual-5",
+            "tp1-manual-5b",
+            "tp1-manual-5c",
+            "tp1-manual-5d",
+            "tp1-manual-2e",
+            "tp1-manual-2f",
+            "tp1-manual-2026-11-07",
+            "tp1-manual-2026-11-13",
+            "tp1-manual-2026-11-14",
+            "tp1-manual-2026-11-26",
+        }:
+            raise ProviderFailure("REAL_BUDGET_UNAVAILABLE")
+        return path.with_name(f"foundry-additional-{campaign}.json"), lock.with_name(
+            f"foundry-additional-{campaign}.lock"
         )
     return path, lock
 
@@ -28,7 +47,14 @@ def call_limit(settings):
     if getattr(settings, "foundry_additional_budget", None):
         if not getattr(settings, "foundry_additional_consumption_approved", False):
             raise ProviderFailure("REAL_CALL_LIMIT")
-        return 1
+        if settings.foundry_additional_budget in {"tp1-manual-2026-11-07", "tp1-manual-2026-11-13", "tp1-manual-2026-11-14", "tp1-manual-2026-11-26"}:
+            allowed_date = settings.foundry_additional_budget.removeprefix("tp1-manual-")
+            if datetime.now(ZoneInfo("America/Lima")).date().isoformat() != allowed_date:
+                raise ProviderFailure("REAL_CALL_LIMIT")
+            return 10 if allowed_date == "2026-11-14" else 20
+        return {"tp1-triage-v4": 3, "tp1-interactive-10": 10, "tp1-manual-5": 5, "tp1-manual-5b": 5, "tp1-manual-5c": 5, "tp1-manual-5d": 5, "tp1-manual-2e": 2, "tp1-manual-2f": 2}.get(
+            settings.foundry_additional_budget, 1
+        )
     return settings.foundry_real_call_limit
 
 

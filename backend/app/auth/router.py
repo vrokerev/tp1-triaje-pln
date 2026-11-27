@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
+from app.audit import record_audit
 from app.auth.models import AuthSession
 from app.auth.roles import DESTINATIONS, ROLES
 from app.auth.security import DUMMY_HASH, token_digest, verify_password
@@ -113,6 +114,8 @@ def login(
         user.password_hash if user else DUMMY_HASH, data.password.get_secret_value()
     )
     if user is None or not verified or not user.is_active or user.role not in ROLES:
+        record_audit(session, action="AUTH_LOGIN_FAILED", entity_type="auth", user_id=user.id if user else None, details={"result": "REJECTED"})
+        session.commit()
         raise HTTPException(401, "Correo o contraseña incorrectos")
     now = datetime.now(UTC)
     old_token = request.cookies.get(COOKIE)
@@ -131,6 +134,7 @@ def login(
             user_id=user.id, token_hash=token_digest(token), expires_at=now + timedelta(minutes=ttl)
         )
     )
+    record_audit(session, action="AUTH_LOGIN_SUCCEEDED", entity_type="auth", user_id=user.id, details={"result": "ACCEPTED"})
     session.commit()
     response.set_cookie(
         COOKIE,

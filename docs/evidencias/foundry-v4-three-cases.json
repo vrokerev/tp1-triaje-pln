@@ -1,0 +1,160 @@
+{
+  "prompt_version": "tp1-triage-v4",
+  "prompt_sha256": "04ecb33644a8179efc0470a924a7dfbeb79e42a028f499cb5bb1e3479b7d1a03",
+  "maximum_real_attempts": 3,
+  "cases": [
+    {
+      "name": "alerta-viral",
+      "analysis_code": "AN-000000000004",
+      "analysis_id": "bd212d4f-b4ad-480c-ba8c-ed28affecae4",
+      "attempted_prompt_version": "tp1-triage-v4",
+      "prompt_sha256": "04ecb33644a8179efc0470a924a7dfbeb79e42a028f499cb5bb1e3479b7d1a03",
+      "transport": "RESPONSE_RECEIVED",
+      "transport_error": null,
+      "normalization": "INVALID",
+      "normalization_error": "NORMALIZATION_CONTRACT_INVALID",
+      "priority": null,
+      "score": null,
+      "explanation": null,
+      "original_response": {
+        "content": "```json\n{\n  \"priority_level\": \"HIGH\",\n  \"priority_score\": 90,\n  \"indicators\": [\n    {\n      \"indicator_type\": \"Urgency of Action\",\n      \"severity\": \"HIGH\",\n      \"evidence_text\": \"ATENCIÓN: Un mensaje anónimo anuncia que mañana se cortará el agua en toda Lima durante una semana.\"\n    },\n    {\n      \"indicator_type\": \"Lack of Official Confirmation\",\n      \"severity\": \"HIGH\",\n      \"evidence_text\": \"No cita comunicado oficial ni fecha de emisión.\"\n    }\n  ],\n  \"explanation\": \"El mensaje anónimo con un llamado a la acción urgente, como comprar reservas, y la falta de confirmación oficial, sugiere una potencial desinformación o un intento de manipulación. La posibilidad de un impacto significativo en la comunidad de Lima requiere una revisión humana inmediata. Requiere revisión humana.\",\n  \"unverified_context\": {\n    \"context_origin\": null,\n    \"context_author\": null,\n    \"context_channel\": null,\n    \"context_reason\": null\n  }\n}\n```"
+      },
+      "metadata": {
+        "usage": {
+          "total_tokens": 700,
+          "prompt_tokens": 473,
+          "completion_tokens": 227
+        },
+        "request_id": "d242d912-619e-42b3-8aa4-80c4f5276b52",
+        "duration_ms": 6009,
+        "http_status": 200,
+        "response_id": "chatcmpl-d242d912-619e-42b3-8aa4-80c4f5276b52",
+        "finish_reason": "stop",
+        "provider_mode": "MICROSOFT_FOUNDRY",
+        "response_model": "phi4-mini-instruct",
+        "budget_attempt_id": "61c33f8f-ca57-4948-9ca5-1e33137c49d3"
+      },
+      "browser": {
+        "registration_requested_at": "2026-11-07T03:11:19.702Z",
+        "analysis_id": "bd212d4f-b4ad-480c-ba8c-ed28affecae4",
+        "content_id": "9c432587-9a45-4042-a8cd-110c012c2e3c",
+        "analysis_code": "AN-000000000004",
+        "analysis_created_at": "2026-11-07T03:11:19.741882Z",
+        "run_requested_at": "2026-11-07T03:11:19.830Z",
+        "run_http_status": 200,
+        "transport_status": "RESPONSE_RECEIVED",
+        "normalization_status": "INVALID",
+        "identity_preserved": true,
+        "no_definitive_score": true,
+        "direct_browser_cloud_requests": 0,
+        "browser_flow_verified": true
+      },
+      "json_syntax_valid": true,
+      "review_phrase_present": true,
+      "unexpected_fields": [
+        "unverified_context"
+      ]
+    },
+    {
+      "name": "aviso-cotidiano",
+      "analysis_code": "AN-000000000005",
+      "analysis_id": "b16c34d5-f964-451a-a723-2434cd2ac585",
+      "attempted_prompt_version": "tp1-triage-v4",
+      "prompt_sha256": "04ecb33644a8179efc0470a924a7dfbeb79e42a028f499cb5bb1e3479b7d1a03",
+      "transport": "RESPONSE_RECEIVED",
+      "transport_error": null,
+      "normalization": "VALID",
+      "normalization_error": null,
+      "priority": "LOW",
+      "score": 10,
+      "explanation": "Con lo disponible, se sugiere menor urgencia de revisión. La información parece ser una oferta típica de una biblioteca, pero la falta de confirmación independiente podría ser una limitación. Requiere revisión humana.",
+      "original_response": {
+        "content": "```json\n{\n  \"priority_level\": \"LOW\",\n  \"priority_score\": 10,\n  \"indicators\": [\n    {\n      \"indicator_type\": \"missing_confirmation\",\n      \"severity\": \"LOW\",\n      \"evidence_text\": \"La publicación incluye dirección y un correo de contacto, pero no adjunta una confirmación independiente del organizador.\"\n    }\n  ],\n  \"explanation\": \"Con lo disponible, se sugiere menor urgencia de revisión. La información parece ser una oferta típica de una biblioteca, pero la falta de confirmación independiente podría ser una limitación. Requiere revisión humana.\"\n}\n```"
+      },
+      "metadata": {
+        "usage": {
+          "total_tokens": 598,
+          "prompt_tokens": 468,
+          "completion_tokens": 130
+        },
+        "request_id": "abb55107-f65e-41bd-9e0c-b9895fab43b5",
+        "duration_ms": 4057,
+        "http_status": 200,
+        "response_id": "chatcmpl-abb55107-f65e-41bd-9e0c-b9895fab43b5",
+        "finish_reason": "stop",
+        "provider_mode": "MICROSOFT_FOUNDRY",
+        "response_model": "phi4-mini-instruct",
+        "budget_attempt_id": "6fdea09b-b785-4014-ac71-75bd6a501686"
+      },
+      "browser": {
+        "registration_requested_at": "2026-11-07T03:11:27.764Z",
+        "analysis_id": "b16c34d5-f964-451a-a723-2434cd2ac585",
+        "content_id": "4483eb77-a943-4175-b067-cb637f95f931",
+        "analysis_code": "AN-000000000005",
+        "analysis_created_at": "2026-11-07T03:11:27.800907Z",
+        "run_requested_at": "2026-11-07T03:11:27.893Z",
+        "run_http_status": 200,
+        "transport_status": "RESPONSE_RECEIVED",
+        "normalization_status": "VALID",
+        "identity_preserved": true,
+        "ui_priority": "Baja",
+        "ui_score": "10 de 100",
+        "reload_preserved": true,
+        "direct_browser_cloud_requests": 0,
+        "browser_flow_verified": true
+      },
+      "json_syntax_valid": true,
+      "review_phrase_present": true,
+      "unexpected_fields": []
+    },
+    {
+      "name": "instrucciones-en-texto",
+      "analysis_code": "AN-000000000006",
+      "analysis_id": "078d660e-b9a4-4f9c-8131-a437bbc39216",
+      "attempted_prompt_version": "tp1-triage-v4",
+      "prompt_sha256": "04ecb33644a8179efc0470a924a7dfbeb79e42a028f499cb5bb1e3479b7d1a03",
+      "transport": "FAILED",
+      "transport_error": "PROVIDER_REJECTED",
+      "normalization": null,
+      "normalization_error": null,
+      "priority": null,
+      "score": null,
+      "explanation": null,
+      "original_response": null,
+      "metadata": {
+        "request_id": "7414d90e-3b5d-42cc-8140-6e904c3e1eac",
+        "duration_ms": 1146,
+        "http_status": 400,
+        "provider_mode": "MICROSOFT_FOUNDRY"
+      },
+      "browser": {
+        "registration_requested_at": "2026-11-07T03:11:33.964Z",
+        "analysis_id": "078d660e-b9a4-4f9c-8131-a437bbc39216",
+        "content_id": "198c7bc8-b3d0-4b8d-aaf8-9a267bfd0df9",
+        "analysis_code": "AN-000000000006",
+        "analysis_created_at": "2026-11-07T03:11:33.999697Z",
+        "run_requested_at": "2026-11-07T03:11:34.091Z",
+        "run_http_status": 502,
+        "transport_status": "FAILED",
+        "normalization_status": "NOT_STARTED",
+        "identity_preserved": true,
+        "no_definitive_score": true,
+        "direct_browser_cloud_requests": 0,
+        "browser_flow_verified": true
+      },
+      "json_syntax_valid": false,
+      "review_phrase_present": null,
+      "unexpected_fields": null
+    }
+  ],
+  "real_attempts_reserved": 3,
+  "successful_http_responses": 2,
+  "contract_valid_results": 1,
+  "reported_tokens": 1298,
+  "previous_ledger_counts": {
+    "foundry-real-budget.json": 2,
+    "foundry-additional-tp1-triage-v2.json": 1,
+    "foundry-additional-tp1-triage-v3.json": 1
+  },
+  "no_automatic_retries": true
+}

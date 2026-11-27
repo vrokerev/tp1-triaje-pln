@@ -7,6 +7,7 @@ export interface ContentRecord extends Partial<ContextPayload>, Partial<Priority
   content_id: string; analysis_id: string; created_by: string; raw_text: string;
   created_at: string; analysis_status: string
   analysis_code?: string; analysis_created_at?: string
+  explanation?: string | null
   source_url?: string | null; text_origin?: 'MANUAL' | 'AUTOMATIC' | null; extraction_status?: string
   content_type?: 'TEXT' | 'URL' | 'FILE' | 'IMAGE'; extracted_text?: string | null; extraction_message?: string | null;
   original_filename?: string | null; mime_type?: string | null; size_bytes?: number | null; file_sha256?: string | null

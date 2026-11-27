@@ -32,6 +32,29 @@ def label(value, maximum=120):
     )
 
 
+async def content_filter_rejection(response):
+    """Inspect a bounded error privately; never retain its message or body."""
+    if (
+        response.status_code != 400
+        or response.headers.get("content-encoding", "identity") != "identity"
+    ):
+        return False
+    raw = bytearray()
+    try:
+        async for chunk in response.aiter_raw():
+            raw.extend(chunk)
+            if len(raw) > 16384:
+                return False
+        error = json.loads(raw).get("error", {})
+        return isinstance(error, dict) and (
+            error.get("code") == "content_filter"
+            or isinstance(error.get("innererror"), dict)
+            and error["innererror"].get("code") == "ResponsibleAIPolicyViolation"
+        )
+    except (ValueError, TypeError, AttributeError, RecursionError, httpx.HTTPError):
+        return False
+
+
 class FoundryAdapter:
     mode = "MICROSOFT_FOUNDRY"
 
@@ -74,14 +97,65 @@ class FoundryAdapter:
             "model": s.foundry_deployment,
             "messages": messages,
             "max_tokens": s.foundry_max_output_tokens,
+            "temperature": 0,
             "stream": False,
         }
+        response_format = getattr(s, "foundry_response_format", "text")
+        if response_format == "json_object":
+            body["response_format"] = {"type": "json_object"}
+        elif response_format == "json_schema":
+            from app.inference.normalization import Output
+
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "triage_result",
+                    "strict": True,
+                    "schema": Output.model_json_schema(),
+                },
+            }
         start = time.monotonic()
+        phase = "CONNECTING"
+        request_body_sent = False
+        response_status = None
+        response_request_id = None
+
+        async def trace(event, _info):
+            nonlocal phase, request_body_sent
+            # Never retain trace info: it can include host, headers and secrets.
+            operation, _, state = event.rpartition(".")
+            if operation.endswith("connect_tcp") and state == "complete":
+                phase = "TLS_HANDSHAKE"
+            elif operation.endswith("start_tls") and state == "complete":
+                phase = "SENDING_REQUEST"
+            elif operation.endswith("send_request_body") and state == "complete":
+                phase, request_body_sent = "WAITING_RESPONSE_HEADERS", True
+            elif operation.endswith("receive_response_headers") and state == "complete":
+                phase = "READING_RESPONSE_BODY"
+
+        def failure_metadata():
+            metadata = {
+                "provider_mode": self.mode,
+                "network_phase": phase,
+                "request_body_sent": request_body_sent,
+                "duration_ms": round((time.monotonic() - start) * 1000),
+                "timeout_seconds": s.foundry_timeout_seconds,
+            }
+            if response_status is not None:
+                metadata["http_status"] = response_status
+            if response_request_id:
+                metadata["request_id"] = response_request_id
+            if attempt_id:
+                metadata["budget_attempt_id"] = attempt_id
+            return metadata
+
         try:
             async with asyncio.timeout(s.foundry_timeout_seconds):
                 async with httpx.AsyncClient(
                     transport=self.transport() if callable(self.transport) else self.transport,
-                    timeout=s.foundry_timeout_seconds,
+                    timeout=httpx.Timeout(
+                        s.foundry_timeout_seconds, connect=min(10, s.foundry_timeout_seconds)
+                    ),
                     follow_redirects=False,
                     trust_env=False,
                 ) as client:
@@ -90,7 +164,16 @@ class FoundryAdapter:
                         s.foundry_endpoint.get_secret_value().rstrip("/") + "/chat/completions",
                         json=body,
                         headers={"Authorization": "Bearer " + secret, "Accept": "application/json"},
+                        extensions={"trace": trace},
                     ) as response:
+                        response_status = response.status_code
+                        response_request_id = label(
+                            response.headers.get("x-request-id")
+                            or response.headers.get("apim-request-id")
+                        )
+                        if response_request_id:
+                            response_request_id = response_request_id.replace(secret, "REDACTED")
+                        phase = "READING_RESPONSE_BODY"
                         if response.status_code != 200:
                             code = (
                                 "PROVIDER_AUTH"
@@ -101,6 +184,8 @@ class FoundryAdapter:
                                 if response.status_code >= 500
                                 else "PROVIDER_REJECTED"
                             )
+                            if await content_filter_rejection(response):
+                                code = "PROVIDER_CONTENT_FILTER"
                             identifier = label(
                                 response.headers.get("x-request-id")
                                 or response.headers.get("apim-request-id")
@@ -167,9 +252,21 @@ class FoundryAdapter:
                 metadata,
                 None if choice.get("finish_reason") == "stop" else "INCOMPLETE_RESPONSE",
             )
-        except (TimeoutError, httpx.TimeoutException):
-            raise ProviderFailure("PROVIDER_TIMEOUT") from None
+        except (TimeoutError, httpx.TimeoutException) as error:
+            metadata = failure_metadata()
+            metadata["timeout_kind"] = (
+                "CONNECT"
+                if isinstance(error, httpx.ConnectTimeout)
+                else "READ"
+                if isinstance(error, httpx.ReadTimeout)
+                else "WRITE"
+                if isinstance(error, httpx.WriteTimeout)
+                else "POOL"
+                if isinstance(error, httpx.PoolTimeout)
+                else "TOTAL_DEADLINE"
+            )
+            raise ProviderFailure("PROVIDER_TIMEOUT", metadata) from None
         except httpx.HTTPError:
-            raise ProviderFailure("PROVIDER_NETWORK") from None
+            raise ProviderFailure("PROVIDER_NETWORK", failure_metadata()) from None
         except (ValueError, TypeError, KeyError, IndexError, UnicodeError):
             raise ProviderFailure("INVALID_RESPONSE") from None

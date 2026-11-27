@@ -1,5 +1,7 @@
 """HU-06 collection queries against isolated real PostgreSQL and session middleware."""
 
+from datetime import UTC, datetime
+
 import pytest
 import test_admin
 import test_inference
@@ -87,3 +89,26 @@ def test_valid_priority_score_and_invalid_are_read_from_persisted_state(env):
         row = client.get("/api/v1/analyses/records").json()["items"][0]
         assert row["priority_available"] and row["priority_label"] == "Baja"
         assert row["score_available"] and row["priority_score"] == 0
+
+
+def test_priority_counts_are_global_and_exclude_unvalidated_records(env):
+    with authenticated(env, "VERIFIER") as client:
+        records = [test_inference.create(client, raw=f"Contador {level}") for level in ("HIGH", "MEDIUM", "LOW")]
+        test_inference.create(client, raw="Contador pendiente")
+        with Session(env[0]) as session:
+            for record, level in zip(records, ("HIGH", "MEDIUM", "LOW")):
+                case = session.get(Analysis, record["analysis_id"])
+                case.request_status = "PERSISTED"
+                case.normalization_status = "VALID"
+                case.priority_level = level
+                case.priority_score = 50
+                case.explanation = "Controlado. Requiere revisión humana."
+                case.model_name = "controlled"
+                case.prompt_version = "controlled"
+                case.normalization_schema_version = "controlled"
+                case.normalization_source_sha256 = "0" * 64
+                case.normalization_checked_at = datetime.now(UTC)
+            session.commit()
+        page = client.get("/api/v1/analyses/records?page_size=1").json()
+        assert page["total"] == 4
+        assert page["priority_counts"] == {"HIGH": 1, "MEDIUM": 1, "LOW": 1}

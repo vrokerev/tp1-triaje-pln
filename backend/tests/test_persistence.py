@@ -57,9 +57,30 @@ def test_migration_creates_all_tables_and_foreign_keys(pg_engine):
     with pg_engine.connect() as connection:
         assert (
             connection.scalar(text("SELECT version_num FROM alembic_version"))
-            == "0008_indicator_order"
+                == "0009_hu22_hu23_reviews"
         )
         assert "PostgreSQL" in connection.scalar(text("SELECT version()"))
+
+
+def test_hu17_request_status_domain_accepts_flow_and_rejects_invalid_value(pg_engine):
+    with Session(pg_engine) as session:
+        _, _, analysis = related(session)
+        for status in ("RECEIVED", "NORMALIZING", "REQUESTED"):
+            analysis.request_status = status
+            session.commit()
+        analysis.priority_level = "LOW"
+        analysis.priority_score = 0
+        analysis.explanation = "Explicación controlada. Requiere revisión humana."
+        analysis.model_name = "controlled-test"
+        analysis.prompt_version = "tp1-triage-test"
+        analysis.request_status = "VALIDATED"
+        session.commit()
+        analysis.request_status = "PERSISTED"
+        session.commit()
+        assert session.get(Analysis, analysis.id).request_status == "PERSISTED"
+        analysis.request_status = "INVALID_STATUS"
+        with pytest.raises(IntegrityError):
+            session.commit()
 
 
 def test_commit_and_new_connection_read_related_records(pg_engine):

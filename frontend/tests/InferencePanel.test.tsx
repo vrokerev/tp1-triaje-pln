@@ -7,6 +7,47 @@ const initial = { analysis_id: 'case-12', analysis_code: 'AN-000000000012', requ
 const received = { ...initial, can_run: false, request_status: 'REQUESTED', transport_status: 'RESPONSE_RECEIVED', result_available: true, message: 'Respuesta técnica recibida. Pendiente de normalización HU-13.', model_name: 'Phi-4-mini-instruct', prompt_version: 'tp1-triage-v1' }
 const response = (data: unknown, status = 200) => ({ ok: status < 400, status, json: async () => data })
 
+it('muestra el estado estructurado de rechazo sin perder el caso ni repetir el POST', async () => {
+  const failed = { ...initial, application_status: 'MANUAL_REVIEW_REQUIRED', requires_human_review: true,
+    can_run: false, transport_status: 'FAILED', message: 'El proveedor rechazó la solicitud.', result_available: false }
+  const fetcher = vi.fn().mockResolvedValueOnce(response(initial)).mockResolvedValue(response(failed, 502))
+  vi.stubGlobal('fetch', fetcher)
+  render(<InferencePanel analysisId="case-12" />)
+  const button = await screen.findByRole('button', { name: 'Solicitar procesamiento' })
+  await waitFor(() => expect(button).toBeEnabled()); fireEvent.click(button)
+  expect(await screen.findByRole('alert')).toHaveTextContent('requiere revisión manual')
+  expect(screen.getByTestId('inference-state')).toHaveTextContent('FAILED')
+  expect(fetcher.mock.calls.filter(([, init]) => init.method === 'POST')).toHaveLength(1)
+  expect(screen.getByRole('button', { name: 'Solicitar procesamiento' })).toBeDisabled()
+})
+
+it('HU-18: muestra reintento solo para un fallo recuperable y conserva el análisis', async () => {
+  const failed = { ...initial, can_run: false, can_retry: true, transport_status: 'FAILED', request_status: 'PENDING', error_code: 'PROVIDER_TIMEOUT', message: 'Se agotó el tiempo de espera.' }
+  const retried = { ...failed, can_retry: false, transport_status: 'RESPONSE_RECEIVED', request_status: 'REQUESTED', result_available: true, message: 'Respuesta técnica recibida.' }
+  const fetcher = vi.fn().mockResolvedValueOnce(response(failed)).mockResolvedValue(response(retried)); vi.stubGlobal('fetch', fetcher)
+  render(<InferencePanel analysisId="case-12" />)
+  const retryButton = await screen.findByRole('button', { name: 'Reintentar procesamiento' })
+  fireEvent.click(retryButton)
+  await screen.findByText(/Respuesta técnica recibida/)
+  expect(fetcher.mock.calls[1][0]).toContain('/case-12/retry')
+  expect(fetcher.mock.calls[1][1].method).toBe('POST')
+  expect(screen.getByTestId('inference-state')).toHaveTextContent('RESPONSE_RECEIVED')
+})
+
+it('HU-20: muestra indicador durante solicitud y lo retira al recibir respuesta', async () => {
+  let finish!: (value: unknown) => void
+  const pending = new Promise(resolve => { finish = resolve })
+  const fetcher = vi.fn().mockResolvedValueOnce(response(initial)).mockImplementationOnce(() => pending); vi.stubGlobal('fetch', fetcher)
+  render(<InferencePanel analysisId="case-12" />)
+  const button = await screen.findByRole('button', { name: 'Solicitar procesamiento' })
+  fireEvent.click(button)
+  expect(screen.getByTestId('processing-indicator')).toHaveTextContent('Procesando el análisis')
+  expect(screen.getByRole('region', { name: /Integración de PLN/ })).toHaveAttribute('aria-busy', 'true')
+  finish(response(received))
+  await screen.findByText(/Modelo configurado/)
+  expect(screen.queryByTestId('processing-indicator')).not.toBeInTheDocument()
+})
+
 it('HU-12: abrir o recargar solo consulta estado y nunca invoca PLN', async () => {
   const fetcher = vi.fn().mockResolvedValue(response(initial)); vi.stubGlobal('fetch', fetcher)
   const view = render(<InferencePanel analysisId="case-12" />)

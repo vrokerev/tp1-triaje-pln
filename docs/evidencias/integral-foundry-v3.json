@@ -1,0 +1,50 @@
+{
+  "status": "VERIFIED",
+  "verified_at": "2026-11-07T03:05:42.203182+00:00",
+  "real_cloud_call": true,
+  "real_cloud_attempt_reserved": true,
+  "additional_attempts": 1,
+  "old_ledger_unchanged": true,
+  "analysis_code": "AN-000000000003",
+  "analysis_id": "60ae76eb-6338-4797-ba62-2dd417c6b5b7",
+  "prompt_version": "tp1-triage-v3",
+  "prompt_sha256": "c615953f45755041467d671fff5c1e76357069e30d2a5fa671ed2329bf2b7972",
+  "transport_status": "RESPONSE_RECEIVED",
+  "normalization_status": "INVALID",
+  "normalization_error_code": "NORMALIZATION_JSON_INVALID",
+  "request_status": "FAILED",
+  "priority_level": null,
+  "priority_score": null,
+  "response_sha256": "d773f7455c57158211fd62a8ab0a3640a56febbe249a829d4fb269a89af91af0",
+  "metadata": {
+    "usage": {
+      "total_tokens": 487,
+      "prompt_tokens": 380,
+      "completion_tokens": 107
+    },
+    "request_id": "3a262c31-1dac-44f2-843b-c88fdd44726d",
+    "duration_ms": 3553,
+    "http_status": 200,
+    "response_id": "chatcmpl-3a262c31-1dac-44f2-843b-c88fdd44726d",
+    "finish_reason": "stop",
+    "provider_mode": "MICROSOFT_FOUNDRY",
+    "response_model": "phi4-mini-instruct",
+    "budget_attempt_id": "cefb3c26-fe8d-4151-8370-ae7551aa442b"
+  },
+  "fresh_postgresql_connection_verified": true,
+  "browser": {
+    "registration_requested_at": "2026-11-07T03:05:37.643Z",
+    "analysis_id": "60ae76eb-6338-4797-ba62-2dd417c6b5b7",
+    "content_id": "5bee59d0-028f-421b-9424-021624fd4e79",
+    "analysis_code": "AN-000000000003",
+    "analysis_created_at": "2026-11-07T03:05:37.686549Z",
+    "run_requested_at": "2026-11-07T03:05:37.773Z",
+    "run_http_status": 200,
+    "transport_status": "RESPONSE_RECEIVED",
+    "normalization_status": "INVALID",
+    "identity_preserved": true,
+    "no_definitive_score": true,
+    "direct_browser_cloud_requests": 0,
+    "browser_flow_verified": true
+  }
+}

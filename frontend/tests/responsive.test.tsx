@@ -11,6 +11,12 @@ import TextRegistration from '../src/TextRegistration'
 for (const view of Object.keys(pendingViews) as (keyof typeof pendingViews)[]) {
   it(`HU-06: ${view} identifica su alcance pendiente sin operaciones simuladas`, () => {
     render(<MemoryRouter><PendingView view={view} /></MemoryRouter>)
+    if (view === 'procesamiento' || view === 'resultado') {
+      expect(screen.getByRole('heading', { name: 'Selecciona un análisis' })).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Elegir un análisis en la Bandeja' })).toHaveAttribute('href', '/bandeja')
+      expect(screen.queryByText('Funcionalidad pendiente de implementación')).not.toBeInTheDocument()
+      return
+    }
     expect(screen.getByText('Funcionalidad pendiente de implementación')).toBeInTheDocument()
     for (const button of screen.queryAllByRole('button')) expect(button).toBeDisabled()
     expect(screen.getByRole('link', { name: 'Volver a Inicio' })).toHaveAttribute('href', '/inicio')

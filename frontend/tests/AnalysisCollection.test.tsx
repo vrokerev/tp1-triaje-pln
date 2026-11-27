@@ -8,11 +8,24 @@ beforeEach(() => vi.restoreAllMocks())
 const row = { analysis_id: 'case', content_id: 'content', analysis_code: 'AN-000000000001', analysis_created_at: '2026-11-06T12:00:00Z', analysis_status: 'PERSISTED', content_type: 'TEXT', transport_status: 'RESPONSE_RECEIVED', normalization_status: 'VALID', priority_available: true, priority_label: 'Baja', score_available: true, priority_score: 0 }
 const reply = (data: unknown, status = 200) => ({ ok: status < 400, status, json: async () => data })
 
+it('actualiza un caso en ejecución hasta su estado final sin reenviar el análisis', async () => {
+  const running = { ...row, transport_status: 'RUNNING', analysis_status: 'REQUESTED', normalization_status: 'NOT_STARTED', priority_available: false, score_available: false }
+  const failed = { ...running, transport_status: 'FAILED', analysis_status: 'FAILED' }
+  const fetcher = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(reply({ items: [running], page: 1, page_size: 10, total: 1 }) as Response)
+    .mockResolvedValue(reply({ items: [failed], page: 1, page_size: 10, total: 1 }) as Response)
+  render(<MemoryRouter><AnalysisCollection history /></MemoryRouter>)
+  expect(await screen.findByText('Esperando respuesta')).toBeVisible()
+  await waitFor(() => expect(screen.getByText('Sin respuesta para validar')).toBeVisible(), { timeout: 4200 })
+  expect(fetcher).toHaveBeenCalledTimes(2)
+  expect(fetcher.mock.calls.every(([, init]) => !init?.method || init.method === 'GET')).toBe(true)
+})
+
 it('HU-06: collection uses API, preserves zero, and exposes real consultation links', async () => {
   const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply({ items: [row], page: 1, page_size: 10, total: 1 }) as Response)
   render(<MemoryRouter><AnalysisCollection /></MemoryRouter>)
   expect(await screen.findByText('0 de 100')).toBeVisible()
-  expect(screen.getByText('Baja')).toBeVisible()
+  expect(screen.getByRole('cell', { name: 'Baja' })).toBeVisible()
   expect(screen.getByRole('table', { name: 'Registros propios de Bandeja' })).toBeVisible()
   expect(screen.getByRole('link', { name: `Abrir detalle de ${row.analysis_code}` })).toHaveAttribute('href', '/contenidos/content')
   expect(fetch.mock.calls[0][0]).toContain('/analyses/records?page=1&page_size=10')
@@ -21,8 +34,8 @@ it('HU-06: collection uses API, preserves zero, and exposes real consultation li
 it('HU-06: pending and invalid never receive a default score or priority', async () => {
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply({ items: [{ ...row, priority_available: false, priority_score: null, score_available: false, normalization_status: 'INVALID' }], page: 1, page_size: 10, total: 1 }) as Response)
   render(<MemoryRouter><AnalysisCollection history /></MemoryRouter>)
-  expect(await screen.findByText('Sin puntaje validado')).toBeVisible()
-  expect(screen.getByText('Sin prioridad validada')).toBeVisible()
+  expect(await screen.findByRole('cell', { name: 'Sin puntaje validado' })).toBeVisible()
+  expect(screen.getByRole('cell', { name: 'Sin prioridad validada' })).toBeVisible()
   expect(screen.queryByText('0 de 100')).not.toBeInTheDocument()
   expect(screen.getByText(/no representa revisiones/)).toBeVisible()
 })

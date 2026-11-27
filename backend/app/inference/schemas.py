@@ -8,6 +8,8 @@ from app.inference.score import ScorePresentation, ScoreValue
 
 
 class InferenceState(PriorityPresentation, ScorePresentation):
+    requires_human_review: Literal[True]
+    application_status: Literal["PENDING", "PROCESSING", "ANALYZED", "MANUAL_REVIEW_REQUIRED"]
     content_id: UUID
     analysis_id: UUID
     analysis_code: str
@@ -32,6 +34,7 @@ class InferenceState(PriorityPresentation, ScorePresentation):
     normalized_at: datetime | None
     normalized_result_available: bool
     can_normalize: bool
+    can_retry: bool
 
 
 class TechnicalResult(InferenceState):
@@ -40,6 +43,7 @@ class TechnicalResult(InferenceState):
 
 
 class NormalizedResult(PriorityPresentation, ScorePresentation):
+    requires_human_review: Literal[True]
     analysis_id: UUID
     content_id: UUID
     analysis_code: str

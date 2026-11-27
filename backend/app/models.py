@@ -283,6 +283,36 @@ class FeedbackResponse(Identity, Base):
     response: Mapped[str] = mapped_column(Text)
 
 
+class AnalysisDecision(Identity, Base):
+    __tablename__ = "analysis_decisions"
+    __table_args__ = (
+        UniqueConstraint("idempotency_key"),
+        CheckConstraint("decision IN ('CONFIRM','ADJUST','DISCARD')", name="decision_domain"),
+        CheckConstraint("corrected_priority IS NULL OR corrected_priority IN ('LOW','MEDIUM','HIGH')", name="priority_domain"),
+        CheckConstraint("decision <> 'ADJUST' OR (corrected_priority IS NOT NULL AND length(btrim(justification)) > 0)", name="adjustment_required"),
+    )
+    analysis_id: Mapped[UUID] = mapped_column(ForeignKey("analyses.id", ondelete="RESTRICT"), index=True)
+    author_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
+    idempotency_key: Mapped[UUID] = mapped_column(unique=True)
+    decision: Mapped[str] = mapped_column(String(8))
+    corrected_priority: Mapped[str | None] = mapped_column(String(10))
+    justification: Mapped[str | None] = mapped_column(Text)
+
+
+class ExplanationReview(Identity, Base):
+    __tablename__ = "explanation_reviews"
+    __table_args__ = (
+        UniqueConstraint("idempotency_key"),
+        CheckConstraint("assessment IN ('ADEQUATE','CORRECTION')", name="assessment_domain"),
+        CheckConstraint("assessment <> 'CORRECTION' OR length(btrim(revised_explanation)) > 0", name="revision_required"),
+    )
+    analysis_id: Mapped[UUID] = mapped_column(ForeignKey("analyses.id", ondelete="RESTRICT"), index=True)
+    author_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
+    idempotency_key: Mapped[UUID] = mapped_column(unique=True)
+    assessment: Mapped[str] = mapped_column(String(10))
+    revised_explanation: Mapped[str | None] = mapped_column(Text)
+
+
 class AuditLog(Identity, Base):
     __tablename__ = "audit_logs"
     __table_args__ = (

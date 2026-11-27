@@ -86,7 +86,7 @@ def test_list_change_and_history_require_admin(env, role, expected):
         assert change(client, env).status_code == expected
     with Session(env[0]) as session:
         assert session.get(User, env[2]["VERIFIER"]["id"]).role == "VERIFIER"
-        assert session.scalar(select(func.count(AuditLog.id))) == 0
+        assert session.scalar(select(func.count(AuditLog.id))) == (1 if role else 0)
 
 
 def test_real_list_has_current_roles_states_and_safe_identifiers(env):

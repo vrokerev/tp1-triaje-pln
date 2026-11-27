@@ -1,0 +1,29 @@
+{
+  "browser": {
+    "run_requests": 1,
+    "direct_cloud_requests": 0,
+    "registration_requested_at": "2026-11-07T03:35:42.028Z",
+    "analysis_id": "08011131-5d14-42a0-8ccc-498c08286ca0",
+    "analysis_code": "AN-000000000014",
+    "content_id": "1777b489-91f2-4c80-adc4-e26fdcf03ed9",
+    "run_requested_at": "2026-11-07T03:35:42.185Z",
+    "run_http_status": 504,
+    "application_status": "MANUAL_REVIEW_REQUIRED",
+    "normalization_status": "NOT_STARTED",
+    "automatic_result_navigation": false,
+    "error_code": "PROVIDER_TIMEOUT",
+    "reopen_did_not_resend": true
+  },
+  "response_format_requested": "json_object",
+  "prompt_version": "tp1-triage-v6",
+  "transport": "FAILED",
+  "normalization": null,
+  "priority": null,
+  "score": null,
+  "explanation": null,
+  "metadata": null,
+  "attempt_count": 1,
+  "maximum_additional_attempts": 10,
+  "remaining_attempts": 6,
+  "previous_ledgers_unchanged": true
+}

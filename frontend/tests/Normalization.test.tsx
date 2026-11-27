@@ -7,6 +7,7 @@ import NormalizedResult from '../src/NormalizedResult'
 const state = { analysis_id: 'case13', analysis_code: 'AN-000000000013', request_status: 'REQUESTED', transport_status: 'RESPONSE_RECEIVED', integration_ready: false, provider_mode: 'CONTROLLED_PROVIDER_TEST', can_run: false, result_available: true, message: 'Respuesta técnica recibida.', normalization_status: 'NOT_STARTED', normalization_message: 'Pendiente de validación', can_normalize: true }
 const valid = { ...state, request_status: 'PERSISTED', normalization_status: 'VALID', normalization_message: 'Resultado estructurado válido y persistido.', normalized_result_available: true, can_normalize: false }
 const doc = { priority_available: true, priority_provider_mode: 'CONTROLLED_PROVIDER_TEST', priority_message: 'Prioridad recomendada para revisión humana. No representa una verificación de veracidad.', analysis_id: 'case13', content_id: 'content13', analysis_code: state.analysis_code, analysis_created_at: '2026-11-04T12:00:00Z', normalization_status: 'VALID', request_status: 'PERSISTED', provider_mode: 'CONTROLLED_PROVIDER_TEST', priority_level: 'HIGH', priority_label: 'Alta', priority_score: 83, indicators: [], explanation: '<script>window.bad=true</script> Texto no confiable.', model_name: 'Phi-4-mini-instruct', prompt_version: 'tp1-triage-v1', schema_version: 'tp1-triage-normalization-v1' }
+const docWithIndicator = { ...doc, indicators: [{ indicator_type: 'FUENTE_NO_VERIFICADA', severity: 'MEDIUM', evidence_text: 'anuncia un corte de agua sin fuente oficial' }], explanation: 'La afirmación requiere atención por ausencia de fuente. Requiere revisión humana.' }
 const response = (body: unknown, status = 200) => ({ ok: status < 400, status, json: async () => body })
 it('HU-13: normalizar una respuesta almacenada envía solo {} y no invoca /run', async () => {
   const fetcher = vi.fn().mockResolvedValueOnce(response(state)).mockResolvedValue(response(valid)); vi.stubGlobal('fetch', fetcher)
@@ -39,6 +40,22 @@ it('HU-13: consulta estructurada conserva etiquetas, identidad y HTML como texto
   expect(fetcher).toHaveBeenCalledTimes(1)
   expect(fetcher.mock.calls[0][1]).toMatchObject({ cache: 'no-store', credentials: 'include' })
   expect(fetcher.mock.calls[0][0]).toContain('/normalized-result')
+})
+it('HU-16: Resultado muestra explicación, tipo, severidad y evidencia recibidos del backend', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(docWithIndicator)))
+  render(<MemoryRouter><NormalizedResult analysisId="case13" /></MemoryRouter>)
+  expect(await screen.findByRole('heading', { name: 'Explicación del análisis' })).toBeInTheDocument()
+  expect(screen.getByText(docWithIndicator.explanation)).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Tipo recibido: FUENTE_NO_VERIFICADA' })).toBeInTheDocument()
+  expect(screen.getByRole('article')).toHaveTextContent('Severidad: Media (MEDIUM)')
+  expect(screen.getByText(docWithIndicator.indicators[0].evidence_text)).toBeInTheDocument()
+  expect(screen.getByText(/ayuda para el triaje y requiere revisión humana/)).toBeInTheDocument()
+})
+it('HU-16: Resultado indica cuando el backend entrega cero indicadores', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(doc)))
+  render(<MemoryRouter><NormalizedResult analysisId="case13" /></MemoryRouter>)
+  expect(await screen.findByText('El servicio no proporcionó indicadores para este análisis.')).toBeInTheDocument()
+  expect(screen.getByText(doc.explanation)).toBeInTheDocument()
 })
 it.each([[401,'Inicie sesión'],[403,'Verificador'],[404,'Análisis no disponible'],[409,'No hay un resultado'],[503,'No se pudo consultar']])('HU-13: consulta %i no representa campos inválidos como resultado', async (code, message) => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({ detail: 'No hay resultado' }, code as number)))

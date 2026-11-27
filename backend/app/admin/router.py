@@ -3,14 +3,14 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, aliased
 
 from app.admin.service import ROLE_CHANGE, change_role, user_summary
 from app.admin.supervision import assign_supervisor, list_supervision
 from app.auth.router import check_origin, current_user, db_session
-from app.models import AuditLog, User
+from app.models import Analysis, AuditLog, User
 
 router = APIRouter(prefix="/api/v1/users", tags=["HU-04"])
 Role = Literal["VERIFIER", "SUPERVISOR", "ADMIN"]
@@ -33,6 +33,25 @@ def require_admin(user: User = Depends(current_user)):
     if user.role != "ADMIN":
         raise HTTPException(403, "Solo un administrador puede consultar o modificar usuarios")
     return user
+
+
+@router.get("/audit", tags=["HU-28"])
+def audit_events(limit: int = Query(100, ge=1, le=500), actor: User = Depends(require_admin), session: Session = Depends(db_session)):
+    author = aliased(User)
+    query = select(AuditLog, author.email).outerjoin(author, AuditLog.user_id == author.id).order_by(AuditLog.created_at.desc(), AuditLog.id.desc()).limit(limit)
+    return [{"id": event.id, "action": event.action, "entity_type": event.entity_type, "entity_id": event.entity_id, "user_id": event.user_id, "user_email": email, "created_at": event.created_at, "details": event.details} for event, email in session.execute(query)]
+
+
+@router.get("/metrics", tags=["HU-29"])
+def metrics(actor: User = Depends(require_admin), session: Session = Depends(db_session)):
+    analysis_total = session.scalar(select(func.count(Analysis.id))) or 0
+    by_request = dict(session.execute(select(Analysis.request_status, func.count(Analysis.id)).group_by(Analysis.request_status)).all())
+    by_transport = dict(session.execute(select(Analysis.inference_status, func.count(Analysis.id)).group_by(Analysis.inference_status)).all())
+    user_total = session.scalar(select(func.count(User.id))) or 0
+    active = session.scalar(select(func.count(User.id)).where(User.is_active.is_(True))) or 0
+    inactive = session.scalar(select(func.count(User.id)).where(User.is_active.is_(False))) or 0
+    roles = dict(session.execute(select(User.role, func.count(User.id)).group_by(User.role)).all())
+    return {"analyses": {"total": analysis_total, "by_request_status": by_request, "by_inference_status": by_transport}, "users": {"total": user_total, "active": active, "inactive": inactive, "by_role": roles}}
 
 
 @router.get("/supervision", tags=["HU-05"])

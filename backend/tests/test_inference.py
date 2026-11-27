@@ -72,6 +72,10 @@ def run(client, record, **extra):
     return client.post("/api/v1/analyses/" + record["analysis_id"] + "/run", json=extra)
 
 
+def retry(client, record):
+    return client.post("/api/v1/analyses/" + record["analysis_id"] + "/retry", json={})
+
+
 @pytest.mark.parametrize(
     "mode",
     [
@@ -111,11 +115,17 @@ def test_success_sources_commit_reload_and_contract(storage_env, provider, mode)
         assert call["authorization"].startswith("Bearer CONTROLLED-ONLY")
         assert call["body"]["model"] == "phi-deployment-controlled"
         assert call["body"]["max_tokens"] == 512
+        assert call["body"]["temperature"] == 0
         assert [m["role"] for m in call["body"]["messages"]] == ["system", "user"]
         assert "raw_text" not in result
         detail = client.get("/api/v1/contents/" + record["content_id"]).json()
         expected = detail["raw_text"] if mode in ("text", "url") else detail["extracted_text"]
-        assert json.loads(call["body"]["messages"][1]["content"])["untrusted_content"] == expected
+        assert (
+            json.loads(call["body"]["messages"][1]["content"][len(prompt.TASK) :])[
+                "untrusted_content"
+            ]
+            == expected
+        )
         if mode not in ("text", "url"):
             assert (
                 client.get("/api/v1/contents/" + record["content_id"] + "/file").content
@@ -196,6 +206,11 @@ def test_timeout_with_actual_http_keeps_identity(env, provider):
         response = run(client, record)
         assert response.status_code == 504 and time.monotonic() - start < 3
         assert response.json()["error_code"] == "PROVIDER_TIMEOUT"
+        metadata = response.json()["metadata"]
+        assert metadata["network_phase"] == "WAITING_RESPONSE_HEADERS"
+        assert metadata["request_body_sent"] is True
+        assert metadata["duration_ms"] >= 900
+        assert response.json()["response_received_at"] is None
         assert response.json()["analysis_created_at"] == record["analysis_created_at"]
 
 
@@ -210,6 +225,39 @@ def test_network_error_is_labelled_controlled_transport_double(env, provider):
         response = run(client, create(client))
         assert response.status_code == 502 and response.json()["error_code"] == "PROVIDER_NETWORK"
         assert "PRIVATE-KEY" not in response.text and not provider.calls
+
+
+def test_retry_timeout_reuses_analysis_and_transitions_back_to_processing(env, provider):
+    configure(env, provider, foundry_timeout_seconds=1)
+    provider.delay = 1.5
+    with authenticated(env, "VERIFIER") as client:
+        record = create(client, raw="Texto estable para reintento HU-18.")
+        failed = run(client, record)
+        assert failed.status_code == 504
+        assert failed.json()["request_status"] == "PENDING"
+        provider.delay = 0
+        retried = retry(client, record)
+        assert retried.status_code == 200
+        assert retried.json()["analysis_id"] == record["analysis_id"]
+        assert len(provider.calls) == 2
+
+
+def test_retry_of_valid_result_is_rejected_without_second_provider_call(env, provider):
+    configure(env, provider)
+    provider.payload = {
+        "id": "valid-hu18",
+        "model": "Phi-4-mini-instruct",
+        "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": json.dumps({
+            "priority_level": "LOW", "priority_score": 0, "indicators": [],
+            "explanation": "No hay indicadores estructurados. Requiere revisión humana.",
+        })}}],
+    }
+    with authenticated(env, "VERIFIER") as client:
+        record = create(client, raw="Texto sin indicadores para HU-18.")
+        assert run(client, record).status_code == 200
+        assert client.get(f"/api/v1/analyses/{record['analysis_id']}/normalized-result").status_code == 200
+        assert retry(client, record).status_code == 409
+        assert len(provider.calls) == 1
 
 
 @pytest.mark.parametrize(
@@ -231,6 +279,7 @@ def test_all_inference_routes_require_session_and_role(env, provider, role, expe
         authenticated(env, role) if role else TestClient(env[1], headers={"Origin": ORIGIN})
     ) as client:
         assert run(client, record).status_code == expected
+        assert retry(client, record).status_code == expected
         for suffix in ("status", "technical-result"):
             assert (
                 client.get("/api/v1/analyses/" + record["analysis_id"] + "/" + suffix).status_code
@@ -252,6 +301,7 @@ def test_foreign_and_missing_case_same_404(env, provider):
             b = client.get("/api/v1/analyses/" + str(uuid4()) + "/" + suffix)
             assert a.status_code == b.status_code == 404 and a.json() == b.json()
         assert run(client, record).status_code == 404
+        assert retry(client, record).status_code == 404
     assert not provider.calls
 
 
@@ -264,7 +314,7 @@ def test_missing_configuration_never_starts_a_request(env):
     with Session(env[0]) as session:
         case = session.get(Analysis, record["analysis_id"])
         assert (
-            case.started_at is None and case.attempt_count == 0 and case.request_status == "PENDING"
+            case.started_at is None and case.attempt_count == 0 and case.request_status == "RECEIVED"
         )
 
 
@@ -308,7 +358,9 @@ def test_prompt_injection_is_data_and_prompt_hash_version_is_stable(env, provide
     assert "context_reason" in messages[1]["content"]
     assert (
         prompt.SHA256
-        == hashlib.sha256((prompt.VERSION + "\n" + prompt.SYSTEM).encode()).hexdigest()
+        == hashlib.sha256(
+            (prompt.VERSION + "\n" + prompt.SYSTEM + "\n" + prompt.TASK).encode()
+        ).hexdigest()
     )
 
 

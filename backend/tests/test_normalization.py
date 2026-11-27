@@ -91,6 +91,40 @@ def test_invalid_ambiguous_or_oversize_json(raw):
         validate_output(raw, SOURCE)
 
 
+@pytest.mark.parametrize("language,newline", [("json", "\n"), ("", "\n"), ("json", "\r\n")])
+def test_exact_markdown_envelope_keeps_same_validated_values(language, newline):
+    raw = json.dumps(VALID, ensure_ascii=False)
+    fenced = f"```{language}{newline}{raw}{newline}```"
+    assert validate_output(fenced, SOURCE) == validate_output(raw, SOURCE)
+
+
+@pytest.mark.parametrize(
+    "template",
+    ["Respuesta: ```json\n%s\n```", "```json\n%s\n```\nFin", "```python\n%s\n```",
+     "```json\n%s\n```\n```json\n{}\n```", "```json\n%s", "```json\n%s trailing\n```"],
+)
+def test_markdown_does_not_allow_prose_multiple_blocks_or_broken_json(template):
+    with pytest.raises(NormalizationFailure):
+        validate_output(template % json.dumps(VALID), SOURCE)
+
+
+@pytest.mark.parametrize("score", [True, "10", 101])
+def test_markdown_still_rejects_invalid_fields(score):
+    raw = json.dumps(dict(VALID, priority_score=score))
+    with pytest.raises(NormalizationFailure):
+        validate_output(f"```json\n{raw}\n```", SOURCE)
+
+
+def test_markdown_still_rejects_duplicate_keys_and_invented_evidence():
+    duplicate = json.dumps(VALID)[:-1] + ', "priority_score":10}'
+    with pytest.raises(NormalizationFailure, match="NORMALIZATION_DUPLICATE_KEYS"):
+        validate_output(f"```json\n{duplicate}\n```", SOURCE)
+    invented = copy.deepcopy(VALID)
+    invented["indicators"][0]["evidence_text"] = "Invented evidence absent from the original"
+    with pytest.raises(NormalizationFailure, match="NORMALIZATION_EVIDENCE_MISMATCH"):
+        validate_output("```json\n" + json.dumps(invented) + "\n```", SOURCE)
+
+
 @pytest.mark.parametrize(
     "changes",
     [
@@ -200,7 +234,8 @@ def test_real_http_automatic_normalization_commits_and_preserves_raw(
             and document["analysis_created_at"] == record["analysis_created_at"]
         )
         assert (
-            document["schema_version"] == VERSION and document["prompt_version"] == "tp1-triage-v2"
+            document["schema_version"] == VERSION
+            and document["prompt_version"] == inference.prompt.VERSION
         )
         assert result(client, record).headers["cache-control"] == "no-store"
         raw = client.get("/api/v1/analyses/" + record["analysis_id"] + "/technical-result").json()[

@@ -5,6 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.contents.context import CONTEXT_LIMITS
 from app.inference.normalization import (
     VERSION,
     NormalizationFailure,
@@ -16,6 +17,8 @@ from app.inference.score import score_presentation
 from app.models import RiskIndicator
 
 MESSAGES = {
+    "NORMALIZATION_CONTEXT_MISMATCH": "El contexto repetido por el proveedor no coincide con el original. La recomendación no se acepta.",
+    "NORMALIZATION_REVIEW_POLICY_INVALID": "La explicación no cumple la obligación de revisión humana. Se conserva el original sin aceptar la recomendación.",
     "NORMALIZATION_JSON_INVALID": "La respuesta no es un objeto JSON válido conforme al contrato. No se corrigió automáticamente.",
     "NORMALIZATION_DUPLICATE_KEYS": "La respuesta contiene claves JSON duplicadas y es ambigua.",
     "NORMALIZATION_LIMIT": "La respuesta excede los límites de tamaño o profundidad de normalización.",
@@ -48,7 +51,10 @@ def normalization_state(case):
         normalized_result_available=priority_presentation(case)["priority_available"],
         can_normalize=case.inference_status == "RESPONSE_RECEIVED"
         and case.provider_response is not None
-        and status in ("NOT_STARTED", "ERROR"),
+        and (
+            status in ("NOT_STARTED", "ERROR")
+            or (status == "INVALID" and case.normalization_schema_version != VERSION)
+        ),
     )
 
 
@@ -64,6 +70,8 @@ def normalize(engine, analysis_id, user_id):
                 raise HTTPException(
                     409, "El caso no dispone de una respuesta completa de transporte para validar."
                 )
+            case.request_status = "NORMALIZING"
+            session.flush()
             raw = case.provider_response.get("content")
             digest = source_hash(raw) if isinstance(raw, str) else None
             if (
@@ -82,6 +90,9 @@ def normalize(engine, analysis_id, user_id):
                         else content.raw_text
                     )
                     or "",
+            require_human_review=case.prompt_version
+                    in {"tp1-triage-v4", "tp1-triage-v5", "tp1-triage-v6", "tp1-triage-v7", "tp1-triage-v8"},
+                    expected_context={field: getattr(content, field) for field in CONTEXT_LIMITS},
                 )
                 if (
                     not case.model_name
@@ -112,10 +123,11 @@ def normalize(engine, analysis_id, user_id):
                         for position, item in enumerate(data.indicators)
                     ]
                 )
-                session.flush()
                 case.priority_level = data.priority_level
                 case.priority_score = data.priority_score
                 case.explanation = data.explanation
+                case.request_status = "VALIDATED"
+                session.flush()
                 case.normalization_status = "VALID"
                 case.normalization_error_code = None
                 case.request_status = "PERSISTED"
@@ -156,6 +168,7 @@ def get_result(engine, analysis_id, user_id):
             )
         ).all()
         return dict(
+            requires_human_review=True,
             analysis_id=case.id,
             content_id=content.id,
             analysis_code=case.formal_code,

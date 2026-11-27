@@ -12,6 +12,16 @@ export type PendingViewKey = keyof typeof pendingViews
 
 export default function PendingView({ view, secondaryHeading = false, children }: { view: PendingViewKey; secondaryHeading?: boolean; children?: ReactNode }) {
   const info = pendingViews[view]
+  if (view === 'procesamiento' || view === 'resultado') {
+    return <section className="future-view" aria-label={info.title}>
+      <div className="page-intro">{secondaryHeading ? <h2>{info.title}</h2> : <h1>{info.title}</h1>}<p>{info.detail}</p></div>
+      <section className="surface"><h2>Selecciona un análisis</h2>
+        <p>Abre un caso desde la Bandeja para consultar su procesamiento o resultado. Todavía no has seleccionado un caso en esta pantalla.</p>
+        <div className="record-actions"><Link className="text-link" to="/bandeja">Elegir un análisis en la Bandeja</Link><Link className="text-link" to="/nuevo-analisis">Registrar nuevo contenido</Link></div>
+        <p className="helper-text">Consultar un caso existente no realiza otra llamada a Foundry. Todos los resultados requieren revisión humana.</p>
+      </section>
+    </section>
+  }
   return <section className="future-view" aria-label={info.title}>
     <div className="page-intro"><p className="access-caption">ESPACIO DE TRABAJO</p>{secondaryHeading ? <h2>{info.title}</h2> : <h1>{info.title}</h1>}<p>{info.detail}</p></div>
     {children}
@@ -19,7 +29,7 @@ export default function PendingView({ view, secondaryHeading = false, children }
     <section className="surface"><h2>{info.section}</h2>
       {info.columns.length > 0 ? <><p className="helper-text">Estructura prevista de columnas. La consulta de registros y acciones aún no está implementada.</p>
           <div className="admin-table-scroll" tabIndex={0} role="region" aria-label={`Estructura prevista de ${info.title}, desplazamiento horizontal`}><table className="admin-table"><caption className="sr-only">Presentación futura, sin registros consultados</caption><thead><tr>{info.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead><tbody><tr><td colSpan={info.columns.length}>Consulta pendiente de implementación. No se han cargado registros.</td></tr></tbody></table></div></> :
-          <div className="empty-state"><span aria-hidden="true" className="empty-mark">—</span><h3>{view === 'procesamiento' ? 'No hay una solicitud en procesamiento' : 'No hay un resultado de análisis disponible'}</h3><p>{view === 'procesamiento' ? 'Cuando se implemente el flujo, aquí se mostrará el estado confirmado por el servidor.' : 'No se presenta score, prioridad ni evidencia generada hasta integrar y validar el servicio de análisis.'}</p></div>}
+          <div className="empty-state"><span aria-hidden="true" className="empty-mark">—</span><h3>No hay registros disponibles en esta vista</h3><p>Esta consulta está pendiente de implementación.</p></div>}
     </section><Link className="text-link" to="/inicio">Volver a Inicio</Link>
   </section>
 }
