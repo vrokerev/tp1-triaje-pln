@@ -1,0 +1,362 @@
+"""Bounded, DNS-pinned HTTP(S). No proxy, cookies, JavaScript or secondary resources."""
+
+import ipaddress
+import queue
+import re
+import socket
+import ssl
+import threading
+import time
+from dataclasses import dataclass
+from html.parser import HTMLParser
+from http.client import HTTPException, HTTPResponse
+from urllib.parse import quote, urljoin, urlsplit
+
+MAX_BYTES = 1_048_576
+MAX_TEXT = 100_000
+MAX_HEADERS = 32_768
+TOTAL_SECONDS = 10
+CONNECT_SECONDS = 3
+DNS_SECONDS = 2
+MAX_REDIRECTS = 3
+_dns_slots = threading.BoundedSemaphore(4)
+
+
+class ExtractionFailure(Exception):
+    """Only fixed public messages cross the HTTP boundary."""
+
+
+@dataclass(frozen=True)
+class Target:
+    scheme: str
+    host: str
+    port: int
+    path: str
+    authority: str
+
+
+def validate_url(value: str) -> Target:
+    try:
+        if not isinstance(value, str) or not 1 <= len(value) <= 4096:
+            raise ValueError
+        if re.search(r"[\s\\\x00-\x1f\x7f]", value) or re.search(r"%(?![0-9a-fA-F]{2})", value):
+            raise ValueError
+        parsed = urlsplit(value)
+        if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
+            raise ValueError
+        if parsed.username is not None or parsed.password is not None or "@" in parsed.netloc:
+            raise ValueError
+        host = parsed.hostname
+        if not host or "%" in host or parsed.netloc.endswith(":"):
+            raise ValueError
+        try:
+            address = ipaddress.ip_address(host)
+            host = str(address)
+            authority = f"[{host}]" if address.version == 6 else host
+        except ValueError:
+            host = host.encode("idna").decode("ascii").lower().rstrip(".")
+            if len(host) > 253 or not all(
+                re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+                for label in host.split(".")
+            ):
+                raise ValueError
+            authority = host
+        port = parsed.port or (443 if parsed.scheme.lower() == "https" else 80)
+        if not 1 <= port <= 65535:
+            raise ValueError
+        default = 443 if parsed.scheme.lower() == "https" else 80
+        if port != default:
+            authority += f":{port}"
+        path = quote(parsed.path or "/", safe="/%:@!$&'()*+,;=-._~")
+        if parsed.query:
+            path += "?" + quote(parsed.query, safe="/%?:@!$&'()*+,;=-._~")
+        value.encode("utf-8")
+        return Target(parsed.scheme.lower(), host, port, path, authority)
+    except (ValueError, UnicodeError):
+        raise ValueError("Ingrese una URL HTTP o HTTPS válida, sin credenciales") from None
+
+
+def public_ip(value: str) -> str:
+    try:
+        if "%" in value:
+            raise ValueError
+        ip = ipaddress.ip_address(value)
+        forbidden = (
+            not ip.is_global
+            or ip.is_multicast
+            or ip.is_reserved
+            or ip.is_unspecified
+            or ip.is_loopback
+            or ip.is_link_local
+        )
+        if ip.version == 4:
+            forbidden |= ip in ipaddress.ip_network("192.0.0.0/24")
+            forbidden |= ip in ipaddress.ip_network("192.88.99.0/24")
+            forbidden |= str(ip) == "168.63.129.16"  # Azure platform virtual address.
+        if ip.version == 6:
+            # Reject transition/tunnel forms whose embedded IPv4 may route internally.
+            forbidden |= bool(ip.ipv4_mapped or ip.sixtofour or ip.teredo)
+            forbidden |= ip in ipaddress.ip_network("64:ff9b::/96")
+            forbidden |= ip in ipaddress.ip_network("64:ff9b:1::/48")
+        if forbidden:
+            raise ValueError
+        return str(ip)
+    except ValueError:
+        raise ExtractionFailure("El destino está bloqueado por la política de seguridad.") from None
+
+
+def resolve(host: str, port: int, timeout: float) -> list[str]:
+    # A stuck OS resolver occupies at most one of four daemon slots, never an unbounded pool.
+    if not _dns_slots.acquire(blocking=False):
+        raise ExtractionFailure("La recuperación está ocupada. Intente nuevamente.")
+    result = queue.Queue(maxsize=1)
+
+    def worker():
+        try:
+            result.put(socket.getaddrinfo(host, port, type=socket.SOCK_STREAM))
+        except OSError:
+            result.put(None)
+        finally:
+            _dns_slots.release()
+
+    threading.Thread(target=worker, daemon=True).start()
+    try:
+        answers = result.get(timeout=timeout)
+    except queue.Empty:
+        raise ExtractionFailure("Se agotó el tiempo de resolución del enlace.") from None
+    if not answers:
+        raise ExtractionFailure("No fue posible resolver el enlace.")
+    return list(dict.fromkeys(answer[4][0] for answer in answers))
+
+
+def dial(ip: str, port: int, timeout: float):
+    # Numeric socket.connect only: no second DNS lookup, including IPv6.
+    address = ipaddress.ip_address(ip)
+    sock = socket.socket(
+        socket.AF_INET6 if address.version == 6 else socket.AF_INET, socket.SOCK_STREAM
+    )
+    try:
+        sock.settimeout(timeout)
+        sock.connect((str(address), port))
+        return sock
+    except BaseException:
+        sock.close()
+        raise
+
+
+class _HeaderReader:
+    def __init__(self, file):
+        self.file, self.count = file, 0
+
+    def readline(self, limit=-1):
+        line = self.file.readline(min(limit, 8193) if limit >= 0 else 8193)
+        # Also bounds interim responses, chunk framing and trailers.
+        self.count += len(line)
+        if len(line) > 8192 or self.count > MAX_HEADERS:
+            raise ExtractionFailure("La respuesta excede los límites permitidos.")
+        return line
+
+    def __getattr__(self, name):
+        return getattr(self.file, name)
+
+
+class _ResponseSocket:
+    def __init__(self, sock):
+        self.sock = sock
+
+    def makefile(self, *args, **kwargs):
+        return _HeaderReader(self.sock.makefile(*args, **kwargs))
+
+
+class ReadableHTML(HTMLParser):
+    ignored = {
+        "script",
+        "style",
+        "head",
+        "noscript",
+        "nav",
+        "footer",
+        "aside",
+        "form",
+        "iframe",
+        "svg",
+        "template",
+    }
+    blocks = {"p", "div", "br", "article", "section", "h1", "h2", "h3", "li", "tr", "blockquote"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hidden = []
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.ignored:
+            self.hidden.append(tag)
+        elif tag in self.blocks and not self.hidden:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in self.hidden:
+            # Recover from malformed nesting conservatively.
+            self.hidden = self.hidden[: self.hidden.index(tag)]
+        elif tag in self.blocks and not self.hidden:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
+    def text(self):
+        return "\n".join(
+            line for part in "".join(self.parts).splitlines() if (line := " ".join(part.split()))
+        )
+
+
+class LinkExtractor:
+    def __init__(self, resolver=resolve, connector=dial, tls_context=None, total=TOTAL_SECONDS):
+        self.resolver = resolver
+        self.connector = connector
+        self.tls = tls_context or ssl.create_default_context()
+        if not self.tls.check_hostname or self.tls.verify_mode != ssl.CERT_REQUIRED:
+            raise ValueError("TLS debe verificar certificado y hostname")
+        self.total = total
+        self.slots = threading.BoundedSemaphore(4)
+
+    def extract(self, source_url: str):
+        validate_url(source_url)  # Syntax errors belong to 422, not extraction fallback.
+        if not self.slots.acquire(blocking=False):
+            return {
+                "status": "FAILED",
+                "message": "La recuperación está ocupada. Intente nuevamente.",
+                "text": None,
+            }
+        try:
+            return self._extract(source_url)
+        except ExtractionFailure as failure:
+            return {"status": "FAILED", "message": str(failure), "text": None}
+        except (OSError, HTTPException, UnicodeError, ValueError, LookupError):
+            return {
+                "status": "FAILED",
+                "message": "No se pudo recuperar el enlace (red, tiempo o TLS). Puede aportar texto manualmente.",
+                "text": None,
+            }
+        finally:
+            self.slots.release()
+
+    def _extract(self, url):
+        deadline = time.monotonic() + self.total
+        for hop in range(MAX_REDIRECTS + 1):
+            try:
+                target = validate_url(url)
+            except ValueError:
+                raise ExtractionFailure("La redirección no tiene un destino permitido.") from None
+            if target.port != (443 if target.scheme == "https" else 80):
+                raise ExtractionFailure(
+                    "La recuperación admite únicamente los puertos web estándar."
+                )
+            if ("." not in target.host and ":" not in target.host) or target.host.endswith(
+                (".localhost", ".local", ".internal", ".lan", ".home", ".test", ".invalid")
+            ):
+                raise ExtractionFailure("El destino está bloqueado por la política de seguridad.")
+            addresses = self.resolver(
+                target.host, target.port, min(DNS_SECONDS, self._remaining(deadline))
+            )
+            if not addresses:
+                raise ExtractionFailure("No fue posible resolver el enlace.")
+            validated = [
+                public_ip(value) for value in addresses
+            ]  # Reject mixed public/private answers.
+            sock = self.connector(
+                validated[0], target.port, min(CONNECT_SECONDS, self._remaining(deadline))
+            )
+            timer = None
+            response = None
+            try:
+                if target.scheme == "https":
+                    sock.settimeout(min(CONNECT_SECONDS, self._remaining(deadline)))
+                    sock = self.tls.wrap_socket(sock, server_hostname=target.host)
+
+                def expire():
+                    try:
+                        sock.shutdown(socket.SHUT_RDWR)
+                    except OSError:
+                        pass
+
+                timer = threading.Timer(self._remaining(deadline), expire)
+                timer.daemon = True
+                timer.start()
+                sock.settimeout(self._remaining(deadline))
+                request = f"GET {target.path} HTTP/1.1\r\nHost: {target.authority}\r\nUser-Agent: TP1-LinkReader/1.0\r\nAccept: text/html, application/xhtml+xml, text/plain\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n"
+                sock.sendall(request.encode("ascii"))
+                response = HTTPResponse(_ResponseSocket(sock), method="GET")
+                response.begin()
+                if response.status in {301, 302, 303, 307, 308}:
+                    location = response.getheader("Location")
+                    if not location or hop == MAX_REDIRECTS:
+                        raise ExtractionFailure(
+                            "El enlace excede el límite de redirecciones o no indica un destino."
+                        )
+                    url = urljoin(url, location)
+                    continue
+                if response.status != 200:
+                    raise ExtractionFailure(
+                        "La página no está disponible o impide su recuperación."
+                    )
+                if response.getheader("Content-Encoding", "identity").lower() != "identity":
+                    raise ExtractionFailure("La página utiliza una compresión no admitida.")
+                mime = response.getheader("Content-Type", "").split(";", 1)[0].strip().lower()
+                if mime not in {"text/html", "application/xhtml+xml", "text/plain"}:
+                    raise ExtractionFailure("El enlace no devuelve un formato textual admitido.")
+                length = response.getheader("Content-Length")
+                if length and (not length.isdecimal() or int(length) > MAX_BYTES):
+                    raise ExtractionFailure("La página supera el tamaño máximo permitido (1 MiB).")
+                body = bytearray()
+                while True:
+                    self._remaining(deadline)
+                    chunk = response.read(min(8192, MAX_BYTES + 1 - len(body)))
+                    if not chunk:
+                        break
+                    body.extend(chunk)
+                    if len(body) > MAX_BYTES:
+                        raise ExtractionFailure(
+                            "La página supera el tamaño máximo permitido (1 MiB)."
+                        )
+                self._remaining(deadline)
+                decoded = body.decode(
+                    response.headers.get_content_charset() or "utf-8", errors="strict"
+                )
+                if "\x00" in decoded or any(ord(c) < 32 and c not in "\t\r\n" for c in decoded):
+                    raise ExtractionFailure("La página contiene datos no textuales.")
+                if mime == "text/plain":
+                    text = decoded.strip()
+                else:
+                    parser = ReadableHTML()
+                    parser.feed(decoded)
+                    parser.close()
+                    text = parser.text()
+                if len(text) > MAX_TEXT:
+                    raise ExtractionFailure("El texto recuperado supera los 100 000 caracteres.")
+                if not text.strip():
+                    return {
+                        "status": "NO_TEXT",
+                        "message": "No se encontró texto legible. Puede aportar texto manualmente.",
+                        "text": None,
+                    }
+                return {
+                    "status": "READY",
+                    "message": "Texto recuperado. Revíselo antes de utilizarlo.",
+                    "text": text,
+                }
+            finally:
+                if timer:
+                    timer.cancel()
+                if response:
+                    response.close()
+                sock.close()
+
+    @staticmethod
+    def _remaining(deadline):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ExtractionFailure("Se agotó el tiempo de recuperación del enlace.")
+        return remaining
