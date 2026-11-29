@@ -293,14 +293,31 @@ class ReadableHTML(HTMLParser):
             line for part in "".join(parts).splitlines() if (line := " ".join(part.split()))
         )
 
+    _UI_NOISE_LINES = {
+        "video",
+        "fin de video",
+        "descubre más",
+        "principales noticias",
+        "no te lo pierdas",
+        "lecturas más populares",
+        "final de más leídas",
+        "fin de anuncio app",
+        "todas las noticias que necesitas están en bbc world service",
+        "descárgala aquí",
+    }
+
     def text(self):
-        prose_text = self._clean(self.prose_parts)
-        if len(prose_text) >= 200:
-            return prose_text
-        main_text = self._clean(self.main_parts)
-        if len(main_text) >= 200:
-            return main_text
-        return self._clean(self.all_parts)
+        for parts in (self.prose_parts, self.main_parts, self.all_parts):
+            cleaned = self._clean(parts)
+            lines = [
+                line
+                for line in cleaned.splitlines()
+                if line.strip().lower() not in self._UI_NOISE_LINES
+            ]
+            filtered = "\n".join(lines).strip()
+            if len(filtered) >= 200 or parts is self.all_parts:
+                return filtered
+        return ""
 
 
 class LinkExtractor:
