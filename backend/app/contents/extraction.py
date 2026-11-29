@@ -275,11 +275,17 @@ class ReadableHTML(HTMLParser):
 
     def handle_data(self, data):
         if self.ignore_depth == 0:
-            self.all_parts.append(data)
-            if self.main_depth > 0:
-                self.main_parts.append(data)
+            # Skip standalone link/menu text outside prose tags (<p>, <h1>-<h3>, <blockquote>)
+            in_link = any(t == "a" for t, _, _, _ in self.stack)
             if self.prose_depth > 0:
                 self.prose_parts.append(data)
+                self.all_parts.append(data)
+                if self.main_depth > 0:
+                    self.main_parts.append(data)
+            elif not in_link:
+                self.all_parts.append(data)
+                if self.main_depth > 0:
+                    self.main_parts.append(data)
 
     @staticmethod
     def _clean(parts):
