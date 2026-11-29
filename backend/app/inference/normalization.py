@@ -73,6 +73,11 @@ def validate_output(
         envelope = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", document, re.DOTALL)
         if envelope:
             document = envelope.group(1)
+        elif not document.startswith("{"):
+            start = document.find("{")
+            end = document.rfind("}")
+            if start != -1 and end > start:
+                document = document[start : end + 1]
         # Bound nesting BEFORE json.loads. Brackets within strings are not structure.
         depth, quoted, escaped = 0, False, False
         for char in document:
