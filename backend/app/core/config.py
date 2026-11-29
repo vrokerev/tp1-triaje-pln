@@ -140,8 +140,16 @@ class ConfigurationError(RuntimeError):
 def load_settings() -> Settings:
     try:
         return Settings()
-    except Exception:
+    except Exception as exc:
+        detail = ""
+        if hasattr(exc, "errors"):
+            fields = [
+                f"{'.'.join(str(p) for p in err.get('loc', ()))} ({err.get('msg', '')})"
+                for err in exc.errors()
+            ]
+            if fields:
+                detail = f" Campos: {', '.join(fields)}."
         raise ConfigurationError(
             "Configuración inválida: revise DATABASE_URL y CORS_ORIGINS en .env o el entorno. "
-            "No se muestran valores sensibles."
+            f"No se muestran valores sensibles.{detail}"
         ) from None
