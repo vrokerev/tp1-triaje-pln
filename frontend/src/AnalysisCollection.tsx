@@ -82,6 +82,25 @@ export default function AnalysisCollection({ history = false }: { history?: bool
     setSearchInput('')
     setQuery(new URLSearchParams({ pagina: '1' }))
   }
+  function toggleSort(column: string) {
+    setQuery(previous => {
+      const updated = new URLSearchParams(previous)
+      const currentCol = updated.get('orden') || 'created_at'
+      const currentDir = updated.get('dir') === 'asc' ? 'asc' : 'desc'
+      const nextDir = currentCol === column && currentDir === 'desc' ? 'asc' : 'desc'
+      updated.set('orden', column)
+      updated.set('dir', nextDir)
+      updated.set('pagina', '1')
+      return updated
+    })
+  }
+  const sortColumns: Record<string, string> = {
+    'Código': 'code',
+    'Fecha de registro': 'created_at',
+    'Estado del caso': 'status',
+    'Prioridad': 'priority',
+    'Puntaje': 'score',
+  }
   return <section aria-labelledby="collection-title">
     <div className="page-intro"><p className="access-caption">CONSULTA PRIVADA</p><h1 id="collection-title">{title}</h1>
       <p>{history ? 'Registro cronológico de tus análisis, del más reciente al más antiguo. Se muestran estados técnicos existentes; no representa revisiones ni decisiones editoriales.' : 'Análisis propios recuperados del servidor. La prioridad y el puntaje solo se muestran cuando el resultado está validado.'}</p></div>
@@ -118,7 +137,17 @@ export default function AnalysisCollection({ history = false }: { history?: bool
         {data.items.length === 0 ? <p>{hasFilters ? 'No se encontraron análisis que coincidan con los filtros aplicados.' : data.total ? 'No hay registros en esta página.' : 'Aún no tiene análisis registrados.'}</p> :
           <div className="admin-table-scroll collection-scroll" tabIndex={0} role="region" aria-describedby="collection-scroll-help" aria-label={`Tabla de ${title}, desplazamiento horizontal`}>
             <table className="admin-table collection-table"><caption>{history ? 'Cronología de registros propios' : 'Registros propios de Bandeja'}</caption>
-              <thead><tr>{['Código', 'Fecha de registro', 'Tipo', 'Estado del caso', 'Transporte PLN', 'Normalización', 'Prioridad', 'Puntaje', 'Acciones'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+              <thead><tr>{['Código', 'Fecha de registro', 'Tipo', 'Estado del caso', 'Transporte PLN', 'Normalización', 'Prioridad', 'Puntaje', 'Acciones'].map(label => {
+                const colKey = sortColumns[label]
+                const active = colKey && sortBy === colKey
+                return <th scope="col" key={label}>
+                  {colKey ? (
+                    <button type="button" className="secondary-button" onClick={() => toggleSort(colKey)}>
+                      {label}{active ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
+                    </button>
+                  ) : label}
+                </th>
+              })}</tr></thead>
               <tbody>{data.items.map(row => <tr key={row.analysis_id}>
                 <th scope="row">{row.analysis_code}</th>
                 <td><time dateTime={row.analysis_created_at}>{new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', dateStyle: 'short', timeStyle: 'short' }).format(new Date(row.analysis_created_at))} (Perú)</time></td>

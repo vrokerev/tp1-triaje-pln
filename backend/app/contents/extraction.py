@@ -181,37 +181,103 @@ class ReadableHTML(HTMLParser):
         "form",
         "iframe",
         "svg",
-        "svg",
         "template",
+        "button",
+        "input",
+        "select",
+        "label",
+        "menu",
+        "dialog",
     }
+    void_tags = {
+        "area", "base", "br", "col", "embed", "hr", "img", "input",
+        "link", "meta", "param", "source", "track", "wbr",
+    }
+    boilerplate_re = re.compile(
+        r"(?:^|[-_\s])(nav|navbar|header|footer|sidebar|aside|menu|login|signin|signup|auth|"
+        r"newsletter|subscribe|suscrib|club|promo|banner|cookie|modal|popup|social|share|"
+        r"related|recommend|comment|breadcrumb|paywall|ads?|widget|toolbar|search|"
+        r"colecciones|masthead|topbar|megamenu|drawer|skip-link)(?:$|[-_\s])",
+        re.IGNORECASE,
+    )
     blocks = {"p", "div", "br", "article", "section", "h1", "h2", "h3", "li", "tr", "blockquote"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.hidden = []
-        self.parts = []
+        self.stack = []  # list of (tag, is_ignored, is_main)
+        self.ignore_depth = 0
+        self.main_depth = 0
+        self.all_parts = []
+        self.main_parts = []
+
+    def _is_boilerplate(self, attrs):
+        for k, v in attrs:
+            if k in {"class", "id", "role", "aria-label"} and v:
+                if k == "role" and v.lower() in {"navigation", "banner", "contentinfo", "complementary", "search", "dialog"}:
+                    return True
+                if self.boilerplate_re.search(v):
+                    return True
+        return False
+
+    def _is_main_container(self, tag, attrs):
+        if tag in {"article", "main"}:
+            return True
+        for k, v in attrs:
+            if k == "role" and v and v.lower() == "main":
+                return True
+        return False
 
     def handle_starttag(self, tag, attrs):
-        if tag in self.ignored:
-            self.hidden.append(tag)
-        elif tag in self.blocks and not self.hidden:
-            self.parts.append("\n")
+        is_void = tag in self.void_tags
+        is_ignored = tag in self.ignored or self._is_boilerplate(attrs)
+        is_main = not is_ignored and self._is_main_container(tag, attrs)
+        if not is_void:
+            self.stack.append((tag, is_ignored, is_main))
+            if is_ignored:
+                self.ignore_depth += 1
+            if is_main:
+                self.main_depth += 1
+        if tag in self.blocks and self.ignore_depth == 0:
+            self.all_parts.append("\n")
+            if self.main_depth > 0:
+                self.main_parts.append("\n")
 
     def handle_endtag(self, tag):
-        if tag in self.hidden:
-            # Recover from malformed nesting conservatively.
-            self.hidden = self.hidden[: self.hidden.index(tag)]
-        elif tag in self.blocks and not self.hidden:
-            self.parts.append("\n")
+        if tag in self.void_tags:
+            return
+        # Find matching tag from top of stack
+        for idx in range(len(self.stack) - 1, -1, -1):
+            if self.stack[idx][0] == tag:
+                popped = self.stack[idx:]
+                self.stack = self.stack[:idx]
+                for _, was_ignored, was_main in popped:
+                    if was_ignored:
+                        self.ignore_depth = max(0, self.ignore_depth - 1)
+                    if was_main:
+                        self.main_depth = max(0, self.main_depth - 1)
+                break
+        if tag in self.blocks and self.ignore_depth == 0:
+            self.all_parts.append("\n")
+            if self.main_depth > 0:
+                self.main_parts.append("\n")
 
     def handle_data(self, data):
-        if not self.hidden:
-            self.parts.append(data)
+        if self.ignore_depth == 0:
+            self.all_parts.append(data)
+            if self.main_depth > 0:
+                self.main_parts.append(data)
+
+    @staticmethod
+    def _clean(parts):
+        return "\n".join(
+            line for part in "".join(parts).splitlines() if (line := " ".join(part.split()))
+        )
 
     def text(self):
-        return "\n".join(
-            line for part in "".join(self.parts).splitlines() if (line := " ".join(part.split()))
-        )
+        main_text = self._clean(self.main_parts)
+        if len(main_text) >= 200:
+            return main_text
+        return self._clean(self.all_parts)
 
 
 class LinkExtractor:

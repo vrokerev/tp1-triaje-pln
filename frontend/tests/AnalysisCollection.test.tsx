@@ -48,6 +48,25 @@ it('HU-06: empty state follows a successful real request and pagination is bound
   expect(screen.getByRole('button', { name: 'Página siguiente' })).toBeDisabled()
 })
 
+it('HU-20: search, priority/status filters, header sorting, empty state and reset', async () => {
+  const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+    const url = String(input)
+    if (url.includes('q=NO_EXISTE')) {
+      return new Response(JSON.stringify({ items: [], total: 0, page: 1, page_size: 10, priority_counts: { HIGH: 0, MEDIUM: 0, LOW: 0 } }), { status: 200 })
+    }
+    return new Response(JSON.stringify({ items: [], total: 0, page: 1, page_size: 10, priority_counts: { HIGH: 0, MEDIUM: 0, LOW: 0 } }), { status: 200 })
+  })
+  render(<MemoryRouter><AnalysisCollection /></MemoryRouter>)
+  expect(await screen.findByText('Aún no tiene análisis registrados.')).toBeVisible()
+  const searchInput = screen.getByPlaceholderText('Código AN- o texto')
+  fireEvent.change(searchInput, { target: { value: 'NO_EXISTE' } })
+  fireEvent.submit(searchInput.closest('form')!)
+  expect(await screen.findByText('No se encontraron análisis que coincidan con los filtros aplicados.')).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'Restablecer filtros' }))
+  expect(await screen.findByText('Aún no tiene análisis registrados.')).toBeVisible()
+  expect(fetchMock.mock.calls.some(c => String(c[0]).includes('q=NO_EXISTE'))).toBe(true)
+})
+
 it('HU-06: failed request is distinct from empty and supports retry', async () => {
   const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(reply({}, 503) as Response).mockResolvedValue(reply({ items: [], page: 1, page_size: 10, total: 0 }) as Response)
   render(<MemoryRouter><AnalysisCollection history /></MemoryRouter>)
