@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     foundry_timeout_seconds: float = Field(default=30, ge=1, le=60)
     foundry_response_format: Literal["text", "json_object", "json_schema"] = "text"
     foundry_max_concurrent: int = Field(default=2, ge=1, le=4)
-    foundry_daily_request_limit: int = Field(default=10, ge=1, le=100)
+    foundry_daily_request_limit: int = Field(default=10, ge=1, le=1000)
 
     @field_validator(
         "foundry_endpoint",
