@@ -45,7 +45,18 @@ export default function UrlRegistration() {
     const controller = new AbortController(); active.current = controller; setRecovering(true)
     try {
       const result = await contentRequest<Extraction>('/contents/url/extract', { method: 'POST', body: JSON.stringify({ source_url: url }), signal: controller.signal })
-      if (!controller.signal.aborted && current === version.current) setPreview(result)
+      if (!controller.signal.aborted && current === version.current) {
+        setPreview(result)
+        if (result.status === 'READY' && result.text) {
+          setText(prev => {
+            if (!prev.trim()) {
+              setOrigin('AUTOMATIC')
+              return result.text!
+            }
+            return prev
+          })
+        }
+      }
     } catch (failure) {
       if (!controller.signal.aborted && current === version.current) setError(failure instanceof Error ? failure.message : 'No se pudo recuperar el enlace. Puede aportar texto manual.')
     } finally { if (current === version.current) { active.current = null; setRecovering(false) } }

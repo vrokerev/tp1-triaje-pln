@@ -175,10 +175,12 @@ class ReadableHTML(HTMLParser):
         "head",
         "noscript",
         "nav",
+        "header",
         "footer",
         "aside",
         "form",
         "iframe",
+        "svg",
         "svg",
         "template",
     }
