@@ -35,6 +35,7 @@ def active_paths(settings=None):
             "tp1-manual-2026-11-13",
             "tp1-manual-2026-11-14",
             "tp1-manual-2026-11-26",
+            "tp1-manual-2026-11-29",
         }:
             raise ProviderFailure("REAL_BUDGET_UNAVAILABLE")
         return path.with_name(f"foundry-additional-{campaign}.json"), lock.with_name(
@@ -47,11 +48,11 @@ def call_limit(settings):
     if getattr(settings, "foundry_additional_budget", None):
         if not getattr(settings, "foundry_additional_consumption_approved", False):
             raise ProviderFailure("REAL_CALL_LIMIT")
-        if settings.foundry_additional_budget in {"tp1-manual-2026-11-07", "tp1-manual-2026-11-13", "tp1-manual-2026-11-14", "tp1-manual-2026-11-26"}:
+        if settings.foundry_additional_budget in {"tp1-manual-2026-11-07", "tp1-manual-2026-11-13", "tp1-manual-2026-11-14", "tp1-manual-2026-11-26", "tp1-manual-2026-11-29"}:
             allowed_date = settings.foundry_additional_budget.removeprefix("tp1-manual-")
             if datetime.now(ZoneInfo("America/Lima")).date().isoformat() != allowed_date:
                 raise ProviderFailure("REAL_CALL_LIMIT")
-            return 10 if allowed_date == "2026-11-14" else 20
+            return 10 if allowed_date in {"2026-11-14", "2026-11-29"} else 20
         return {"tp1-triage-v4": 3, "tp1-interactive-10": 10, "tp1-manual-5": 5, "tp1-manual-5b": 5, "tp1-manual-5c": 5, "tp1-manual-5d": 5, "tp1-manual-2e": 2, "tp1-manual-2f": 2}.get(
             settings.foundry_additional_budget, 1
         )
