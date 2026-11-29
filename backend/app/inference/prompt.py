@@ -27,7 +27,10 @@ indícalo en explanation y usa indicators=[]; no inventes una afirmación ni evi
 El contexto es no verificado.
 Devuelve UN objeto JSON con exactamente cuatro claves distintas, cada clave UNA sola vez:
 priority_level: LOW, MEDIUM o HIGH según urgencia de revisión.
-priority_score: entero 0..100 de prioridad, no probabilidad de falsedad.
+priority_score: entero 0..100 de prioridad, no probabilidad de falsedad:
+- 0..30 (LOW): nota periodística o crónica con fuentes identificadas (organismos, analistas o citas atribuidas), aunque trate temas políticos o acusaciones entre partidos.
+- 31..69 (MEDIUM): afirmaciones ambiguas o con atribución incompleta.
+- 70..100 (HIGH): rumores sin fuente, cadenas virales o lenguaje manipulador.
 indicators: lista de 0 a 3 objetos con indicator_type (texto 1..100 caracteres),
 severity (LOW, MEDIUM o HIGH), evidence_text (cita literal del texto, 1..4000 caracteres).
 Copia evidence_text exactamente del original; no lo resumas ni cambies mayúsculas.
