@@ -81,8 +81,8 @@ def prepare(content, settings):
     # Deliberately conservative admission budget, NOT a measured tokenizer count.
     budget = len(encoded) + 4096 + settings.foundry_max_output_tokens
     if (
-        len(value) > 12000
-        or len(encoded) > 24000
+        len(value) > 24000
+        or len(encoded) > 48000
         or (settings.foundry_context_tokens and budget > settings.foundry_context_tokens)
     ):
         raise HTTPException(
