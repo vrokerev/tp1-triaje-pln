@@ -136,6 +136,15 @@ def validate_output(
             for indicator in result.indicators
             if " ".join(indicator.evidence_text.split()) in source_literal
         ]
+        # Keep priority_level and priority_score coherent with the validated indicators
+        # when a small model over-scores neutral/cited reporting.
+        severities = [ind.severity for ind in result.indicators]
+        if not severities or all(s == "LOW" for s in severities):
+            result.priority_level = "LOW"
+            result.priority_score = min(result.priority_score, 30)
+        elif "HIGH" not in severities and severities.count("LOW") > severities.count("MEDIUM"):
+            result.priority_level = "LOW"
+            result.priority_score = min(result.priority_score, 35)
         return result
     except ValidationError as failure:
         fields = {
