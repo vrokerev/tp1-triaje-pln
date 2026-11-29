@@ -7,6 +7,7 @@ import socket
 import ssl
 import threading
 import time
+import zlib
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from http.client import HTTPException, HTTPResponse
@@ -204,11 +205,13 @@ class ReadableHTML(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.stack = []  # list of (tag, is_ignored, is_main)
+        self.stack = []  # list of (tag, is_ignored, is_main, is_prose)
         self.ignore_depth = 0
         self.main_depth = 0
+        self.prose_depth = 0
         self.all_parts = []
         self.main_parts = []
+        self.prose_parts = []
 
     def _is_boilerplate(self, attrs):
         for k, v in attrs:
@@ -231,16 +234,21 @@ class ReadableHTML(HTMLParser):
         is_void = tag in self.void_tags
         is_ignored = tag in self.ignored or self._is_boilerplate(attrs)
         is_main = not is_ignored and self._is_main_container(tag, attrs)
+        is_prose = not is_ignored and tag in {"p", "h1", "h2", "h3", "blockquote"}
         if not is_void:
-            self.stack.append((tag, is_ignored, is_main))
+            self.stack.append((tag, is_ignored, is_main, is_prose))
             if is_ignored:
                 self.ignore_depth += 1
             if is_main:
                 self.main_depth += 1
+            if is_prose:
+                self.prose_depth += 1
         if tag in self.blocks and self.ignore_depth == 0:
             self.all_parts.append("\n")
             if self.main_depth > 0:
                 self.main_parts.append("\n")
+            if self.prose_depth > 0 or is_prose:
+                self.prose_parts.append("\n")
 
     def handle_endtag(self, tag):
         if tag in self.void_tags:
@@ -250,22 +258,28 @@ class ReadableHTML(HTMLParser):
             if self.stack[idx][0] == tag:
                 popped = self.stack[idx:]
                 self.stack = self.stack[:idx]
-                for _, was_ignored, was_main in popped:
+                for _, was_ignored, was_main, was_prose in popped:
                     if was_ignored:
                         self.ignore_depth = max(0, self.ignore_depth - 1)
                     if was_main:
                         self.main_depth = max(0, self.main_depth - 1)
+                    if was_prose:
+                        self.prose_depth = max(0, self.prose_depth - 1)
                 break
         if tag in self.blocks and self.ignore_depth == 0:
             self.all_parts.append("\n")
             if self.main_depth > 0:
                 self.main_parts.append("\n")
+            if self.prose_depth > 0:
+                self.prose_parts.append("\n")
 
     def handle_data(self, data):
         if self.ignore_depth == 0:
             self.all_parts.append(data)
             if self.main_depth > 0:
                 self.main_parts.append(data)
+            if self.prose_depth > 0:
+                self.prose_parts.append(data)
 
     @staticmethod
     def _clean(parts):
@@ -274,6 +288,9 @@ class ReadableHTML(HTMLParser):
         )
 
     def text(self):
+        prose_text = self._clean(self.prose_parts)
+        if len(prose_text) >= 200:
+            return prose_text
         main_text = self._clean(self.main_parts)
         if len(main_text) >= 200:
             return main_text
@@ -354,7 +371,15 @@ class LinkExtractor:
                 timer.daemon = True
                 timer.start()
                 sock.settimeout(self._remaining(deadline))
-                request = f"GET {target.path} HTTP/1.1\r\nHost: {target.authority}\r\nUser-Agent: TP1-LinkReader/1.0\r\nAccept: text/html, application/xhtml+xml, text/plain\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n"
+                request = (
+                    f"GET {target.path} HTTP/1.1\r\n"
+                    f"Host: {target.authority}\r\n"
+                    "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\r\n"
+                    "Accept: text/html, application/xhtml+xml, text/plain\r\n"
+                    "Accept-Language: es-PE,es;q=0.9,en;q=0.8\r\n"
+                    "Accept-Encoding: gzip, deflate\r\n"
+                    "Connection: close\r\n\r\n"
+                )
                 sock.sendall(request.encode("ascii"))
                 response = HTTPResponse(_ResponseSocket(sock), method="GET")
                 response.begin()
@@ -370,7 +395,8 @@ class LinkExtractor:
                     raise ExtractionFailure(
                         "La página no está disponible o impide su recuperación."
                     )
-                if response.getheader("Content-Encoding", "identity").lower() != "identity":
+                encoding = response.getheader("Content-Encoding", "identity").strip().lower()
+                if encoding not in {"identity", "gzip", "deflate", ""}:
                     raise ExtractionFailure("La página utiliza una compresión no admitida.")
                 mime = response.getheader("Content-Type", "").split(";", 1)[0].strip().lower()
                 if mime not in {"text/html", "application/xhtml+xml", "text/plain"}:
@@ -390,8 +416,13 @@ class LinkExtractor:
                             "La página supera el tamaño máximo permitido (1 MiB)."
                         )
                 self._remaining(deadline)
-                decoded = body.decode(
-                    response.headers.get_content_charset() or "utf-8", errors="strict"
+                raw_bytes = bytes(body)
+                if encoding == "gzip":
+                    raw_bytes = zlib.decompress(raw_bytes, 16 + zlib.MAX_WBITS)[:MAX_BYTES]
+                elif encoding == "deflate":
+                    raw_bytes = zlib.decompress(raw_bytes, -zlib.MAX_WBITS)[:MAX_BYTES]
+                decoded = raw_bytes.decode(
+                    response.headers.get_content_charset() or "utf-8", errors="replace"
                 )
                 if "\x00" in decoded or any(ord(c) < 32 and c not in "\t\r\n" for c in decoded):
                     raise ExtractionFailure("La página contiene datos no textuales.")
