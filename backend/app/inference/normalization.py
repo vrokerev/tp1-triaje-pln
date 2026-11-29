@@ -129,9 +129,13 @@ def validate_output(
                 result.explanation = base + suffix
         # Evidence must be copied from the source. Normalize only whitespace so
         # line wrapping from the provider cannot invalidate an otherwise literal quote.
+        # Drop any non-literal indicator instead of failing the entire triage result.
         source_literal = " ".join(source_text.split())
-        if any(" ".join(indicator.evidence_text.split()) not in source_literal for indicator in result.indicators):
-            raise NormalizationFailure("NORMALIZATION_EVIDENCE_MISMATCH")
+        result.indicators = [
+            indicator
+            for indicator in result.indicators
+            if " ".join(indicator.evidence_text.split()) in source_literal
+        ]
         return result
     except ValidationError as failure:
         fields = {
