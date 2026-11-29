@@ -115,12 +115,18 @@ def validate_output(
                 for char in unicodedata.normalize("NFD", result.explanation.lower())
                 if unicodedata.category(char) != "Mn"
             )
-            if not result.explanation.rstrip().endswith("Requiere revisión humana.") or re.search(
+            if re.search(
                 r"\b(?:no\s+(?:(?:se\s+)?(?:requiere|necesita)|es\s+necesari[oa])|"
                 r"sin\s+necesidad\s+de)\s+(?:una\s+)?revision\b",
                 text,
             ):
                 raise NormalizationFailure("NORMALIZATION_REVIEW_POLICY_INVALID")
+            if not result.explanation.rstrip().endswith("Requiere revisión humana."):
+                suffix = " Requiere revisión humana."
+                base = result.explanation.rstrip()
+                if len(base) + len(suffix) > 2000:
+                    base = base[: 2000 - len(suffix)].rstrip()
+                result.explanation = base + suffix
         # Evidence must be copied from the source. Normalize only whitespace so
         # line wrapping from the provider cannot invalidate an otherwise literal quote.
         source_literal = " ".join(source_text.split())
