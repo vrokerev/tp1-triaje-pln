@@ -51,9 +51,8 @@ def reject_constant(value):
 def unique_object(pairs):
     result = {}
     for key, value in pairs:
-        if key in result:
-            raise NormalizationFailure("NORMALIZATION_DUPLICATE_KEYS")
-        result[key] = value
+        if key not in result:
+            result[key] = value
     return result
 
 
