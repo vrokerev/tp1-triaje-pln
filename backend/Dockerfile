@@ -16,4 +16,4 @@ RUN pip install --no-cache-dir --no-deps -e /app/backend
 
 ENV PYTHONPATH=/app/backend
 
-CMD ["sh", "-c", "uvicorn app.main:create_app --factory --app-dir backend --host 0.0.0.0 --port ${PORT:-10000}"]
+CMD ["sh", "-c", "alembic -c /app/backend/alembic.ini upgrade head && python -m app.demo_credentials && python -m app.demo_supervisor && uvicorn app.main:create_app --factory --app-dir backend --host 0.0.0.0 --port ${PORT:-10000}"]
