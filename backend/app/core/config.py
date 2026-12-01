@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     foundry_consumption_approved: bool = False
     foundry_real_call_limit: int | None = Field(default=None, ge=1, le=2)
     foundry_additional_budget: (
-        Literal["tp1-triage-v2", "tp1-triage-v3", "tp1-triage-v4", "tp1-interactive-10", "tp1-manual-5", "tp1-manual-5b", "tp1-manual-5c", "tp1-manual-5d", "tp1-manual-2e", "tp1-manual-2f", "tp1-manual-2026-11-07", "tp1-manual-2026-11-13", "tp1-manual-2026-11-14", "tp1-manual-2026-11-26", "tp1-manual-2026-11-29"] | None
+        Literal["tp1-triage-v2", "tp1-triage-v3", "tp1-triage-v4", "tp1-interactive-10", "tp1-manual-5", "tp1-manual-5b", "tp1-manual-5c", "tp1-manual-5d", "tp1-manual-2e", "tp1-manual-2f", "tp1-manual-2026-11-07", "tp1-manual-2026-11-13", "tp1-manual-2026-11-14", "tp1-manual-2026-11-26", "tp1-manual-2026-11-29", "tp1-manual-2026-11-30"] | None
     ) = None
     foundry_additional_consumption_approved: bool = False
     foundry_context_tokens: int | None = Field(default=None, ge=8192, le=131072)

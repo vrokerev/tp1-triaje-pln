@@ -90,6 +90,7 @@ export function Login() {
         {errors.password && <p id="password-error" className="field-error">{errors.password}</p>}
         {message && <p role="alert" className="login-error">{message}</p>}
         <button type="submit" disabled={busy}>{busy ? 'Ingresando…' : 'Ingresar'}</button>
+        <button type="button" className="secondary-button" onClick={() => {}}>Crear cuenta</button>
         <small>* Campos obligatorios</small>
       </form>
     </div>

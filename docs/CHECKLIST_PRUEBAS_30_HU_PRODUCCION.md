@@ -1,7 +1,7 @@
 # Checklist de Pruebas en Producción — 30 Historias de Usuario (TP1 Grupo 5)
 
-- **Frontend (Vercel)**: https://tp1-triaje-pln.vercel.app/
-- **Backend (Render)**: https://tp1-triaje-pln.onrender.com
+- [ ] **Frontend (Vercel)**: https://tp1-triaje-pln.vercel.app/
+- [ ] **Backend (Render)**: https://tp1-triaje-pln.onrender.com
 
 ## Cuentas de Prueba (Supabase)
 
